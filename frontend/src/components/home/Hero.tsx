@@ -26,7 +26,10 @@ export function Hero() {
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           {hasPhoto ? (
             <>
-              <Image src={site.heroBackground!} alt="" fill preload sizes="100vw" className="animate-hero-photo object-cover will-change-transform" />
+              {/* taller than the card so the photo can drift down (parallax) as the page scrolls */}
+              <div data-parallax="0.2" className="absolute inset-x-0 bottom-0 h-[125%] will-change-transform">
+                <Image src={site.heroBackground!} alt="" fill preload sizes="100vw" className="animate-hero-photo object-cover will-change-transform" />
+              </div>
               {/* soft fades: top (header), bottom (info bar), left (text) — the photo stays clear on the right */}
               <div className="absolute inset-x-0 top-0 h-2/5 bg-linear-to-b from-black/50 via-black/15 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 h-4/5 bg-linear-to-t from-black/75 via-black/35 to-transparent lg:h-3/5 lg:from-black/65 lg:via-black/20" />
@@ -73,7 +76,7 @@ export function Hero() {
 
               <h1
                 id="hero-title"
-                className="mt-5 font-display text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.025em] [text-wrap:balance] sm:text-[3.25rem] lg:text-[3.9rem]"
+                className="mt-5 font-display text-[2.1rem] font-medium leading-[1.1] tracking-[-0.02em] [text-wrap:balance] sm:text-[2.75rem] lg:text-[3.25rem]"
               >
                 {titleWords.map((w, i) => (
                   <span key={i}>
@@ -93,7 +96,7 @@ export function Hero() {
 
               <div className="mt-8 flex animate-fade-up flex-col gap-3 [animation-delay:750ms] sm:flex-row">
                 <Link
-                  href="#enquire"
+                  href="#contact"
                   className="group relative inline-flex items-center justify-between gap-5 overflow-hidden rounded-full bg-accent py-1.5 pl-7 pr-1.5 font-semibold text-brand-dark transition hover:bg-accent-dark"
                 >
                   <span className="relative">Enroll Now</span>

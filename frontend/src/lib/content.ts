@@ -91,14 +91,81 @@ export const reasons = [
   },
 ];
 
-export const shortTermCourses = [
-  // [SHORT_TERM_COURSES] — replace with confirmed course names, durations and descriptions.
-  { name: "[SHORT_TERM_COURSE_1]", duration: "[DURATION]", detail: "[ONE_LINE_DESCRIPTION]" },
-  { name: "[SHORT_TERM_COURSE_2]", duration: "[DURATION]", detail: "[ONE_LINE_DESCRIPTION]" },
-  { name: "[SHORT_TERM_COURSE_3]", duration: "[DURATION]", detail: "[ONE_LINE_DESCRIPTION]" },
-  { name: "[SHORT_TERM_COURSE_4]", duration: "[DURATION]", detail: "[ONE_LINE_DESCRIPTION]" },
-  { name: "[SHORT_TERM_COURSE_5]", duration: "[DURATION]", detail: "[ONE_LINE_DESCRIPTION]" },
-  { name: "[SHORT_TERM_COURSE_6]", duration: "[DURATION]", detail: "[ONE_LINE_DESCRIPTION]" },
+export type ShortTermCategory = "Accounting" | "Software & office" | "Foundation";
+
+/**
+ * Short-term courses, as listed on capitus.in/short-term-courses (names + one-line descriptions verbatim;
+ * names converted from ALL CAPS to title case). Durations, fees and syllabi are not published there —
+ * add them here once Capitus confirms them.
+ */
+export const shortTermCourses: { slug: string; name: string; category: ShortTermCategory; detail: string }[] = [
+  {
+    slug: "certification-in-indian-accounting",
+    name: "Certification in Indian Accounting",
+    category: "Accounting",
+    detail: "Learn Indian accounting, GST, TDS, and payroll with practical training for real-world careers.",
+  },
+  {
+    slug: "diploma-in-financial-accounting",
+    name: "Diploma in Financial Accounting",
+    category: "Accounting",
+    detail: "Build strong financial accounting skills with hands-on training in taxation and reporting.",
+  },
+  {
+    slug: "certification-in-gulf-accounting",
+    name: "Certification in Gulf Accounting",
+    category: "Accounting",
+    detail: "Master Gulf accounting and VAT practices for career opportunities across GCC countries.",
+  },
+  {
+    slug: "masters-in-indian-and-foreign-accounting",
+    name: "Masters in Indian and Foreign Accounting",
+    category: "Accounting",
+    detail: "Learn Indian and international accounting practices for global career opportunities.",
+  },
+  {
+    slug: "masters-in-financial-accounting",
+    name: "Masters in Financial Accounting",
+    category: "Accounting",
+    detail: "Develop advanced accounting, taxation, and financial management skills with expert guidance.",
+  },
+  {
+    slug: "international-accounting-professional",
+    name: "International Accounting Professional",
+    category: "Accounting",
+    detail: "Gain global accounting skills and professional expertise for international career growth.",
+  },
+  {
+    slug: "ms-office",
+    name: "MS Office",
+    category: "Software & office",
+    detail: "Learn Word, Excel, PowerPoint, and Outlook for professional office productivity.",
+  },
+  {
+    slug: "zoho",
+    name: "Zoho",
+    category: "Software & office",
+    detail: "Learn Zoho tools for accounting, CRM, automation, and business management.",
+  },
+  {
+    slug: "tally",
+    name: "Tally",
+    category: "Software & office",
+    detail: "Master Tally with practical training in GST, payroll, inventory, and financial accounting.",
+  },
+  {
+    slug: "office-administration",
+    name: "Office Administration",
+    category: "Software & office",
+    detail: "Build essential office management and communication skills for modern workplaces.",
+  },
+  {
+    slug: "cat",
+    name: "CAT",
+    category: "Foundation",
+    detail:
+      "Start your accounting journey with CAT. Build strong fundamentals and step confidently into ACCA or other advanced finance programs.",
+  },
 ];
 
 /** "Your path" steps — generic process wording; adjust to Capitus's real admission process. */
@@ -149,7 +216,7 @@ export type Testimonial = {
   name: string;
   course: string; // e.g. "ACCA · 2025 batch"
   location?: string; // e.g. "Kozhikode, Kerala"
-  title: string; // short headline in the student's words
+  title?: string; // short headline in the student's words (optional)
   quote: string;
   rating?: number; // only the student's own rating (1–5); omit if not given
   photo?: string; // /images/students/... (with consent)
@@ -157,11 +224,96 @@ export type Testimonial = {
 };
 
 /**
- * REAL testimonials only, each with the student's written consent. Add them to `realTestimonials`.
- * The SAMPLE entries exist only to preview the card design during development: they carry a
- * visible "Sample" badge and are filtered out of production builds automatically.
+ * REAL testimonials, copied verbatim (names, text, photos) from the testimonials section of capitus.in.
+ * They carry no star ratings or headlines there, so none are shown. Add new ones only with the student's consent.
+ * The SAMPLE entries below are a dev-only design preview, used only when this list is empty.
  */
-const realTestimonials: Testimonial[] = [];
+const realTestimonials: Testimonial[] = [
+  {
+    name: "Nihal T",
+    course: "Student",
+    quote:
+      "The study materials and online resources offered by capitus are outstanding. From detailed notes to practice exams, everything is designed to help students succeed on their CMA exams.",
+    photo: "/images/students/nihal-t.webp",
+  },
+  {
+    name: "Nashath",
+    course: "Student",
+    quote:
+      "I can confidently say this CMA coaching center stands out from all other institute in providing quality education. The workshop system is very helpful, and the classes are well-structured. They focus on conceptual clarity and exam-oriented preparation. Highly recommended for CMA aspirants!- “The best CMA institute”",
+    photo: "/images/students/nashath.webp",
+  },
+  {
+    name: "Habeer Hussain",
+    course: "Student",
+    quote:
+      "The CMA USA institution provides an exceptionally well-structured curriculum that is both comprehensive and easy to follow. The course material is up-to-date and relevant, making it a perfect fit for anyone aiming for a global career in management accounting.",
+    photo: "/images/students/habeer-hussain.webp",
+  },
+  {
+    name: "Vaheeda Sulfi",
+    course: "Student",
+    quote:
+      "One of the best institute for cma studies in calicut , Their teaching method and their mentorship will help us to get conceptual clarity and it will help us to attend the exam confidently",
+    photo: "/images/students/vaheeda-sulfi.webp",
+  },
+  {
+    name: "Farseena K",
+    course: "Student",
+    quote:
+      "In my personal opinion…. capitus is the best institution… capitus The knowledge Hub provides the best quality class with experienced friendly facilities….it is a best choice for those who pursuing CMA or looking forward to.. Capitus is a comfort zone that provides the best to students with all facilities. I Am so proud as an student.",
+    photo: "/images/students/farseena-k.webp",
+  },
+  {
+    name: "sreelakshmi BV",
+    course: "Student",
+    quote:
+      "There was a lot of tension when choosing to study a difficult course like CMA. I decided to join Capitus based on the knowledge I heard about it. Now I feel that it was a good decision taken in life. Especially if we talk about the faculties there, the classes are taken in such a way that you don’t feel that you are taking such a tough course.",
+    photo: "/images/students/sreelakshmi-bv.webp",
+  },
+  {
+    name: "Abija Jishu",
+    course: "Student",
+    quote:
+      "Capitus institution is very good. There are faculties that support learning in a good way. Working, homework and exams are very helpful. There are teachers there who understand all the difficulties of children.",
+    photo: "/images/students/abija-jishu.webp",
+  },
+  {
+    name: "Muhammed Ramshad Ck",
+    course: "Student",
+    quote:
+      "In my personal opinion..Capitus is the best institution in calicut with lowest coaching fee and Best classes…Their Faculty pool is very muchhh🩶💯 am so proud as an student",
+    photo: "/images/students/muhammed-ramshad-ck.webp",
+  },
+  {
+    name: "Sandra vs",
+    course: "Student",
+    quote:
+      "The faculties in Capitus Institution are very friendly. Classes are taken very well here, everything is explained and understood. The facilities here are good.",
+    photo: "/images/students/sandra-vs.webp",
+  },
+  {
+    name: "Liya Fathima",
+    course: "Student",
+    quote:
+      "First of all heartfully thankyou.. I hope the hands of capitus lead to me success Management and faculties are nice I am totally satisfied ☺️🤝",
+    photo: "/images/students/liya-fathima.webp",
+  },
+  {
+    name: "Aneesha Siddiq",
+    course: "Student",
+    quote:
+      "The only institute in Kerala which sticks to its words and provides high quality classes and study sessions!!. Best at everything!!👍🏻 it is the authorized institution formed for CA &CMA with good faculty and staff support.",
+    photo: "/images/students/aneesha-siddiq.webp",
+  },
+  {
+    name: "Muzammil Mavoor",
+    course: "Student",
+    quote:
+      "For better coching for CA, CMA and CS, best option in calicut which i suggest is capitus the knowledge hub They are superb in providing proper monitoring and the ambience. they are best to lead their students in to success❤️",
+    photo: "/images/students/muzammil-mavoor.webp",
+  },
+];
 
 const sample = (course: string): Testimonial => ({
   name: "[Student name]",
@@ -209,10 +361,69 @@ export const faqs = [
   },
   {
     q: "Where is Capitus Global Business School located?",
-    a: "We are located in Calicut (Kozhikode), Kerala. See the address and contact details at the bottom of this page, or send us an enquiry and our team will get in touch.",
+    a: "We are located in Calicut (Kozhikode), Kerala. See the address and contact details at the bottom of this page, or call us and our team will help.",
   },
   {
     q: "How do I enrol or get details about fees and batch timings?",
-    a: "Fill in the enquiry form on this page, call us, or message us on WhatsApp. Our team will share current batch timings, fees and admission steps.",
+    a: "Call us or message us on WhatsApp. Our team will share current batch timings, fees and admission steps.",
+  },
+];
+
+/**
+ * REAL blog posts, copied from capitus.in/blog (titles and listing excerpts verbatim; the site truncates
+ * excerpts with "…"). Links go to the live posts until this site has its own /blog pages.
+ * Images: the posts' featured images, converted to webp in /public/images/blog.
+ */
+export type BlogPost = { title: string; excerpt: string; url: string; image: string; topic: string };
+export const blogIndexUrl = "https://capitus.in/blog/";
+export const blogPosts: BlogPost[] = [
+  {
+    title: "CMA USA Jobs in India: Roles, Skills and Career Opportunities",
+    excerpt: "CMA USA Jobs in India are becoming an important career option for commerce graduates and…",
+    url: "https://capitus.in/cma-usa-jobs-in-india-roles-skills-and-career-opportunities/",
+    image: "/images/blog/cma-usa-jobs-in-india.webp",
+    topic: "CMA USA",
+  },
+  {
+    title: "From Accounting to Financial Analysis: Career Paths for CA, CMA & ACCA Aspirants",
+    excerpt: "When students choose a CA, CMA, or ACCA, accounting or accountant is…",
+    url: "https://capitus.in/from-accounting-to-financial-analysis-career-paths-for-ca-cma-acca-aspirants/",
+    image: "/images/blog/accounting-to-financial-analysis.webp",
+    topic: "Career paths",
+  },
+  {
+    title: "CMA USA: The Best Decision That Defines Your Career Path",
+    excerpt: "The prestigious CMA USA certification, awarded by the Institute of Management Accountants…",
+    url: "https://capitus.in/cma-usa-the-best-decision-that-defines-your-career-path/",
+    image: "/images/blog/cma-usa-career-path.webp",
+    topic: "CMA USA",
+  },
+  {
+    title: "How to Build a Successful Global Accounting Career with the Best Professional Certificates",
+    excerpt: "Accounting careers aren’t tied to a single country anymore. The global…",
+    url: "https://capitus.in/how-to-build-a-successful-global-accounting-career-with-the-best-professional-certificates/",
+    image: "/images/blog/global-accounting-career.webp",
+    topic: "Global careers",
+  },
+  {
+    title: "Best Professional Accounting Courses After Plus Two Commerce in Kerala",
+    excerpt: "The real question that all students, parents and career counsellors who have…",
+    url: "https://capitus.in/best-professional-accounting-courses-after-plus-two-commerce-in-kerala/",
+    image: "/images/blog/courses-after-plus-two-commerce.webp",
+    topic: "Course guide",
+  },
+  {
+    title: "Top 7 Skills Every Finance Professional Must Have",
+    excerpt: "A successful career in finance requires more than just a degree or…",
+    url: "https://capitus.in/top-7-skills-every-finance-professional-must-have/",
+    image: "/images/blog/finance-professional-skills.webp",
+    topic: "Skills",
+  },
+  {
+    title: "CMA vs ACCA: Which Course is Right for You?",
+    excerpt: "If you are a commerce student or someone passionate about building a…",
+    url: "https://capitus.in/cma-vs-acca-comparison-guide/",
+    image: "/images/blog/cma-vs-acca.webp",
+    topic: "ACCA",
   },
 ];

@@ -1,176 +1,161 @@
 import Link from "next/link";
-import { courses, heroStats, photos } from "@/lib/content";
+import { courses, heroResults, heroStats, photos } from "@/lib/content";
 import { site } from "@/lib/site";
-import { ArrowRightIcon, CheckIcon, ShieldCheckIcon } from "../icons";
+import { Eyebrow } from "../Eyebrow";
+import { ArrowRightIcon, BookIcon, ChartIcon, PhoneIcon, ShieldCheckIcon, UsersIcon } from "../icons";
 import { ImageSlot } from "../ImageSlot";
 import { CountUp } from "./CountUp";
 
-/** Stats still waiting for real figures (e.g. "[YEARS]") are hidden rather than shown as placeholders. */
+/** Approved "Who we are" copy, verbatim. */
+const STATEMENT =
+  "At Capitus Global Business School, we are committed to shaping the future of aspiring finance and accounting professionals through industry-focused education and expert mentorship. Recognized as the Best CA, CMA (USA & IND), ACCA Institute in Calicut, Kerala, Capitus has become a trusted destination for students seeking globally recognized professional accounting qualifications.";
+const DETAIL =
+  "With a strong academic foundation and a career-oriented approach, Capitus offers comprehensive coaching for prestigious courses, including Chartered Accountancy (CA), Association of Chartered Certified Accountants (ACCA), Certified Management Accountant CMA, CMA USA, and CMA IND. In addition, we provide specialized short-term accounting courses designed to help students and job seekers build practical accounting skills and improve career opportunities in today's competitive market.";
+
 const isReady = (v: string) => !v.startsWith("[");
 
+const find = <T extends { label: string }>(list: T[], label: string) => list.find((x) => x.label === label);
+const students = find(heroStats, "Students mentored");
+const success = find(heroResults, "Success Rate");
+const tracks = find(heroStats, "Professional course tracks");
+
+/** Key figures — only numbers the client has confirmed (placeholders such as [YEARS] are skipped). */
+const figures = [
+  students && { icon: UsersIcon, value: students.value, count: Number(students.value), suffix: students.suffix, label: "Students mentored" },
+  success && { icon: ChartIcon, value: success.value, count: Number(success.value), suffix: success.suffix, label: "Success rate" },
+  tracks && { icon: BookIcon, value: tracks.value, count: 0, suffix: tracks.suffix, label: "Professional course tracks" },
+  { icon: ShieldCheckIcon, value: "ISO", count: 0, suffix: "", label: "9001:2015 certified" },
+].filter((f): f is NonNullable<typeof f> => Boolean(f) && isReady(f!.value));
+
 /**
- * "Who We Are", bento layout:
- *  header  — eyebrow + headline (left) · approved copy, verbatim + CTAs (right)
- *  bento   — big photo with ISO badge · students stat · course-tracks stat · programmes card · photos
+ * "About Capitus", editorial layout:
+ *  1. statement — the approved intro set large; its words light up one by one as it scrolls through the
+ *     viewport (CSS scroll-driven animation, see .scroll-words in globals.css; static text where unsupported)
+ *  2. photo (parallax) with ISO glass card · detail copy + numbered programme links + CTAs
+ *  3. key figures — slim bar, four in a row
  */
 export function About() {
-  const [main, second, third] = photos.intro;
-  const students = heroStats.find((s) => s.label === "Students mentored");
-  const tracks = heroStats.find((s) => s.label === "Professional course tracks");
-  const extraStats = heroStats.filter((s) => s !== students && s !== tracks && isReady(s.value));
+  const [main] = photos.intro;
+  const words = STATEMENT.split(" ");
 
   return (
-    <section id="about" aria-labelledby="about-title" className="py-16 sm:py-24">
+    <section id="about" aria-labelledby="about-title" className="relative pb-12 pt-6 sm:pb-16 sm:pt-10 lg:pb-20">
       <div className="mx-auto w-full px-8 sm:px-14 lg:px-16">
-        {/* header */}
-        <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-secondary">
-              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-secondary" />
-              Who we are
-            </p>
-            <h2
-              id="about-title"
-              className="mt-5 font-display text-[1.85rem] font-semibold leading-[1.15] tracking-tight text-ink [text-wrap:balance] sm:text-[2.6rem]"
-            >
-              Committed to shaping the future of aspiring finance and accounting professionals through{" "}
-              <span className="text-secondary">industry-focused education and expert mentorship.</span>
+        {/* 1 ── statement */}
+        <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-3">
+            <Eyebrow>About Capitus</Eyebrow>
+            <h2 id="about-title" className="mt-4 font-display text-lg font-semibold text-ink lg:mt-5 lg:max-w-56">
+              Shaping the future of finance &amp; accounting professionals
             </h2>
           </div>
+          <p
+            data-no-reveal
+            className="scroll-words font-display text-xl font-medium leading-[1.45] tracking-[-0.01em] text-ink sm:text-2xl sm:leading-[1.4] lg:col-span-9 lg:text-[1.8rem]"
+          >
+            {words.map((w, i) => (
+              <span key={i} style={{ "--p": (i / words.length).toFixed(3) } as React.CSSProperties}>
+                {w}{" "}
+              </span>
+            ))}
+          </p>
+        </div>
 
-          <div data-reveal className="space-y-4 leading-relaxed text-muted lg:pt-12">
-            <p>
-              At Capitus Global Business School, we are committed to shaping the future of aspiring finance and
-              accounting professionals through industry-focused education and expert mentorship. Recognized as the Best
-              CA, CMA (USA &amp; IND), ACCA Institute in Calicut, Kerala, Capitus has become a trusted destination for
-              students seeking globally recognized professional accounting qualifications.
+        {/* 2 ── photo + detail */}
+        <div className="mt-12 grid items-stretch gap-10 sm:mt-14 lg:grid-cols-12 lg:gap-14">
+          <div data-reveal="clip" className="relative h-80 overflow-hidden rounded-[2rem] sm:h-[28rem] lg:col-span-6 lg:h-auto lg:min-h-[32rem]">
+            {/* taller than the frame so it can drift (parallax) */}
+            <div data-parallax="0.1" className="absolute inset-x-0 -inset-y-[12%]">
+              <ImageSlot photo={main} sizes="(min-width: 1024px) 50vw, 100vw" />
+            </div>
+            <div aria-hidden className="absolute inset-0 bg-linear-to-t from-brand-dark/60 via-transparent to-transparent" />
+            <div className="absolute bottom-5 left-5 right-5 flex items-center gap-3 rounded-2xl bg-white/15 p-3 pr-5 text-white ring-1 ring-white/25 backdrop-blur-md sm:right-auto">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-secondary">
+                <ShieldCheckIcon className="h-6 w-6" />
+              </span>
+              <span className="leading-tight">
+                <span className="block font-semibold">{site.certification}</span>
+                <span className="block text-xs text-white/75">Quality management system</span>
+              </span>
+            </div>
+          </div>
+
+          <div className="flex flex-col lg:col-span-6">
+            <p data-reveal className="leading-relaxed text-muted">
+              {DETAIL}
             </p>
-            <p>
-              With a strong academic foundation and a career-oriented approach, Capitus offers comprehensive coaching
-              for prestigious courses, including Chartered Accountancy (CA), Association of Chartered Certified
-              Accountants (ACCA), Certified Management Accountant CMA, CMA USA, and CMA IND. In addition, we provide
-              specialized short-term accounting courses designed to help students and job seekers build practical
-              accounting skills and improve career opportunities in today&apos;s competitive market.
-            </p>
-            <div className="flex flex-col gap-3 pt-3 sm:flex-row">
+
+            <ol aria-label="Programmes we coach" className="mt-8 border-b border-line">
+              {courses.map((c, i) => (
+                <li key={c.slug} data-reveal className="border-t border-line transition-colors duration-300 hover:border-secondary">
+                  <Link href={`/courses/${c.slug}`} className="group flex items-center gap-5 py-4 sm:py-[1.1rem]">
+                  <span className="font-display text-sm font-semibold tabular-nums text-secondary">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="flex-1 font-display text-lg font-medium text-ink transition-transform duration-300 group-hover:translate-x-1.5 sm:text-xl">
+                    {c.title}
+                  </span>
+                  <span
+                    aria-hidden
+                    className="grid h-9 w-9 place-items-center rounded-full bg-brand-soft text-secondary opacity-0 transition duration-300 group-hover:bg-secondary group-hover:text-white group-hover:opacity-100"
+                  >
+                    <ArrowRightIcon className="h-4 w-4 -rotate-45" />
+                  </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+
+            <div data-reveal className="mt-auto flex flex-col gap-6 pt-9 sm:flex-row sm:items-center sm:gap-8">
               <Link
                 href="#courses"
-                className="group inline-flex items-center justify-between gap-5 rounded-full bg-brand py-1.5 pl-6 pr-1.5 font-semibold text-white transition hover:bg-brand-dark"
+                className="group inline-flex w-fit items-center gap-5 rounded-full bg-brand py-1.5 pl-6 pr-1.5 font-semibold text-white transition hover:bg-brand-dark"
               >
-                Explore our courses
+                Explore Courses
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-accent text-brand-dark transition group-hover:translate-x-0.5">
                   <ArrowRightIcon className="h-4 w-4" />
                 </span>
               </Link>
-              <Link
-                href="#enquire"
-                className="inline-flex items-center justify-center rounded-full border border-line px-6 py-3 font-semibold text-ink transition hover:border-secondary hover:text-secondary"
+              <a href={`tel:${site.phone.tel}`} className="group flex items-center gap-3">
+                <span className="grid h-12 w-12 place-items-center rounded-full bg-brand-soft text-secondary transition group-hover:bg-secondary group-hover:text-white">
+                  <PhoneIcon className="h-5 w-5" />
+                </span>
+                <span className="leading-tight">
+                  <span className="block text-xs font-medium uppercase tracking-wider text-muted">Talk to a counsellor</span>
+                  <span className="block font-display text-lg font-semibold text-ink group-hover:text-secondary">
+                    {site.phone.display}
+                  </span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* 3 ── key figures: one slim bar, four in a row (2 × 2 on phones) */}
+        <dl className="mt-10 grid grid-cols-2 overflow-hidden rounded-[1.5rem] bg-surface ring-1 ring-line sm:mt-12 lg:grid-cols-4">
+          {figures.map((f, i) => (
+            <div
+              key={f.label}
+              className={`group flex items-center gap-3 p-4 transition-colors duration-300 hover:bg-white sm:gap-4 sm:p-6 ${
+                i % 2 === 0 ? "border-r border-line" : ""
+              } ${i < 2 ? "border-b border-line lg:border-b-0" : ""} ${i === 1 ? "lg:border-r" : ""}`}
+            >
+              <span
+                aria-hidden
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-secondary ring-1 ring-line transition duration-300 group-hover:bg-secondary group-hover:text-white group-hover:ring-secondary sm:h-12 sm:w-12"
               >
-                Talk to a counsellor
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* bento */}
-        <div className="mt-12 grid grid-cols-2 gap-4 lg:mt-16 lg:grid-cols-4 lg:grid-rows-[minmax(15rem,auto)_minmax(15rem,auto)]">
-          {/* big photo */}
-          <div
-            data-reveal
-            className="group relative col-span-2 h-80 overflow-hidden rounded-[1.75rem] lg:row-span-2 lg:h-auto"
-          >
-            <ImageSlot photo={main} sizes="(min-width: 1024px) 50vw, 100vw" className="transition duration-700 group-hover:scale-105" />
-            <div aria-hidden className="absolute inset-0 bg-linear-to-t from-brand-dark/70 via-transparent to-transparent" />
-            <div className="absolute bottom-4 left-4 right-4 flex items-center gap-3 rounded-2xl bg-white/95 p-3 pr-5 shadow-lg backdrop-blur sm:right-auto">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-secondary text-white">
-                <ShieldCheckIcon className="h-6 w-6" />
+                <f.icon className="h-5 w-5" />
               </span>
-              <span className="leading-tight">
-                <span className="block font-semibold text-ink">{site.certification}</span>
-                <span className="block text-xs text-muted">Quality management system</span>
-              </span>
-            </div>
-          </div>
-
-          {/* students stat */}
-          {students && (
-            <div
-              data-reveal
-              className="relative flex flex-col justify-between overflow-hidden min-h-40 rounded-[1.75rem] bg-brand p-5 text-white sm:p-7 transition duration-300 hover:-translate-y-1"
-            >
-              <div aria-hidden className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-secondary/40 blur-2xl" />
-              <p className="relative text-sm font-medium text-white/70">{students.label}</p>
-              <p className="relative font-display text-5xl font-bold tracking-tight sm:text-6xl">
-                {isReady(students.value) ? <CountUp to={Number(students.value)} delay={200} /> : students.value}
-                <span className="text-accent">{students.suffix}</span>
-              </p>
-            </div>
-          )}
-
-          {/* course tracks stat */}
-          {tracks && (
-            <div
-              data-reveal
-              className="relative flex flex-col justify-between overflow-hidden min-h-40 rounded-[1.75rem] bg-secondary p-5 text-white sm:p-7 transition duration-300 hover:-translate-y-1"
-            >
-              <div aria-hidden className="bg-grid-light absolute inset-0 opacity-40" />
-              <p className="relative text-sm font-medium text-white/80">{tracks.label}</p>
-              <p className="relative font-display text-5xl font-bold tracking-tight sm:text-6xl">
-                {tracks.value}
-                <span className="text-accent">{tracks.suffix}</span>
-              </p>
-            </div>
-          )}
-
-          {/* programmes */}
-          <div data-reveal className="col-span-2 rounded-[1.75rem] bg-surface p-6 ring-1 ring-line sm:p-7">
-            <div className="flex items-center justify-between gap-4">
-              <h3 className="font-display text-xl font-semibold text-ink">Programmes we coach</h3>
-              <Link href="#courses" className="inline-flex items-center gap-1.5 text-sm font-semibold text-secondary hover:underline">
-                View all
-                <ArrowRightIcon className="h-4 w-4" />
-              </Link>
-            </div>
-            <ul data-no-reveal className="mt-5 flex flex-wrap gap-2.5">
-              {courses.map((c) => (
-                <li key={c.slug}>
-                  <Link
-                    href={`/courses/${c.slug}`}
-                    className="group inline-flex items-center gap-2 rounded-full bg-white py-2 pl-2 pr-4 text-sm font-medium text-ink ring-1 ring-line transition hover:-translate-y-0.5 hover:bg-brand hover:text-white hover:ring-brand"
-                  >
-                    <span className="grid h-6 w-6 place-items-center rounded-full bg-secondary/10 text-secondary transition group-hover:bg-accent group-hover:text-brand-dark">
-                      <CheckIcon className="h-3.5 w-3.5" />
-                    </span>
-                    {c.title.replace(" Coaching", "")}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            {/* supporting photos */}
-            <div className="mt-5 hidden grid-cols-2 gap-3 sm:grid">
-              {[second, third].map((p) => (
-                <div key={p.label} className="group relative h-16 overflow-hidden rounded-xl">
-                  <ImageSlot photo={p} sizes="15rem" className="transition duration-500 group-hover:scale-110" />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* any further confirmed stats (e.g. years, faculty) appear here once filled in content.ts */}
-        {extraStats.length > 0 && (
-          <dl className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {extraStats.map((s) => (
-              <div key={s.label} className="flex flex-col-reverse rounded-[1.75rem] bg-surface p-6 ring-1 ring-line">
-                <dt className="mt-1 text-sm text-muted">{s.label}</dt>
-                <dd className="font-display text-4xl font-bold tracking-tight text-brand">
-                  {s.value}
-                  <span className="text-secondary">{s.suffix}</span>
+              <div className="flex min-w-0 flex-col-reverse">
+                <dt className="text-xs text-muted sm:text-sm">{f.label}</dt>
+                <dd className="font-display text-2xl font-semibold tracking-tight text-brand sm:text-3xl">
+                  {f.count ? <CountUp to={f.count} delay={i * 150} /> : f.value}
+                  <span className="text-secondary">{f.suffix}</span>
                 </dd>
               </div>
-            ))}
-          </dl>
-        )}
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

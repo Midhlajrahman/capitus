@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
 import { ArrowRightIcon, MenuIcon, PhoneIcon } from "./icons";
 import { Logo } from "./Logo";
@@ -13,16 +13,22 @@ import { Logo } from "./Logo";
  *  - Once the user scrolls it MORPHS (same element, animated) into a white frosted-glass bar with
  *    navy text, rounded bottom corners, a phone link and a reading-progress line.
  * Pages must start with a dark card (hero / page banner) that reserves space for it.
- * Nav items are intentionally inert for now (only Home and the CTA navigate).
- * TODO: turn into <Link> to /about, /courses, /blog (insights) once those pages exist.
  */
-const nav = ["About Us", "Courses", "Insights"];
+const nav = [
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Courses", href: "/courses" },
+  { label: "Insights", href: "/blog" },
+];
 const MORPH_AFTER = 24; // px scrolled
 
 export function Header() {
-  const homeActive = usePathname() === "/";
+  const pathname = usePathname();
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
+  const menuRef = useRef<HTMLDetailsElement>(null);
+  const closeMenu = () => menuRef.current?.removeAttribute("open");
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const progressRef = useRef<HTMLDivElement>(null); // written directly: no re-render per scroll frame
 
   useEffect(() => {
     let frame = 0;
@@ -30,8 +36,8 @@ export function Header() {
       frame = 0;
       const y = window.scrollY;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      setScrolled(y > MORPH_AFTER);
-      setProgress(max > 0 ? Math.min(1, y / max) : 0);
+      setScrolled(y > MORPH_AFTER); // React skips the re-render when the value is unchanged
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -56,7 +62,7 @@ export function Header() {
       <div
         className={`relative rounded-b-[2rem] border border-t-0 transition-[background-color,border-color,box-shadow,padding] ${ease} ${
           scrolled
-            ? "border-line/80 bg-white/75 pt-0 shadow-[0_18px_40px_-22px_rgba(4,0,76,0.35)] backdrop-blur-xl backdrop-saturate-150"
+            ? "border-line/80 bg-white/75 pt-0 shadow-[0_18px_40px_-22px_rgba(4,0,76,0.35)] backdrop-blur-lg backdrop-saturate-150"
             : "border-transparent bg-transparent pt-8 shadow-none sm:pt-10"
         }`}
       >
@@ -84,26 +90,24 @@ export function Header() {
                 scrolled ? "bg-surface ring-line" : "bg-white/10 ring-white/15 backdrop-blur-md"
               }`}
             >
-              <li>
-                <Link
-                  href="/"
-                  aria-current={homeActive ? "page" : undefined}
-                  className={`block ${
-                    homeActive
-                      ? `rounded-full px-5 py-2 text-[15px] font-medium shadow-sm transition ${ease} ${scrolled ? "bg-brand text-white" : "bg-white text-ink"}`
-                      : navItem
-                  }`}
-                >
-                  Home
-                </Link>
-              </li>
-              {nav.map((l) => (
-                <li key={l}>
-                  <button type="button" className={navItem}>
-                    {l}
-                  </button>
-                </li>
-              ))}
+              {nav.map((l) => {
+                const active = isActive(l.href);
+                return (
+                  <li key={l.href}>
+                    <Link
+                      href={l.href}
+                      aria-current={active ? "page" : undefined}
+                      className={`block ${
+                        active
+                          ? `rounded-full px-5 py-2 text-[15px] font-medium shadow-sm transition ${ease} ${scrolled ? "bg-brand text-white" : "bg-white text-ink"}`
+                          : navItem
+                      }`}
+                    >
+                      {l.label}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
@@ -127,7 +131,7 @@ export function Header() {
             </a>
 
             <Link
-              href="/#enquire"
+              href="/contact"
               className={`group inline-flex items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-4 pr-1.5 text-sm font-semibold transition sm:gap-3 sm:pl-5 sm:text-[15px] ${ease} ${
                 "bg-accent text-brand-dark hover:bg-accent-dark"
               }`}
@@ -142,7 +146,7 @@ export function Header() {
               </span>
             </Link>
 
-            <details className="relative lg:hidden">
+            <details ref={menuRef} className="relative lg:hidden">
               <summary
                 className={`list-none cursor-pointer rounded-full p-2 transition ${ease} ${
                   scrolled ? "text-ink hover:bg-brand-soft" : "text-white hover:bg-white/10"
@@ -153,16 +157,18 @@ export function Header() {
               </summary>
               <nav aria-label="Mobile" className="absolute right-0 z-30 mt-3 w-56 rounded-2xl bg-white p-2 shadow-xl ring-1 ring-line">
                 <ul>
-                  <li>
-                    <Link href="/" className="block rounded-xl px-4 py-2.5 text-sm font-medium text-ink hover:bg-brand-soft">
-                      Home
-                    </Link>
-                  </li>
-                  {nav.map((l) => (
-                    <li key={l}>
-                      <button type="button" className="block w-full rounded-xl px-4 py-2.5 text-left text-sm font-medium text-ink hover:bg-brand-soft">
-                        {l}
-                      </button>
+                  {[...nav, { label: "Contact Us", href: "/contact" }].map((l) => (
+                    <li key={l.href}>
+                      <Link
+                        href={l.href}
+                        onClick={closeMenu}
+                        aria-current={isActive(l.href) ? "page" : undefined}
+                        className={`block rounded-xl px-4 py-2.5 text-sm font-medium hover:bg-brand-soft ${
+                          isActive(l.href) ? "bg-brand-soft text-secondary" : "text-ink"
+                        }`}
+                      >
+                        {l.label}
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -179,8 +185,8 @@ export function Header() {
           }`}
         >
           <div
-            className="h-full origin-left rounded-full bg-linear-to-r from-secondary to-secondary-light"
-            style={{ transform: `scaleX(${progress})` }}
+            ref={progressRef}
+            className="h-full origin-left scale-x-0 rounded-full bg-linear-to-r from-secondary to-secondary-light"
           />
         </div>
       </div>

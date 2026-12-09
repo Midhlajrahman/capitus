@@ -5,6 +5,7 @@ import { StickyContact } from "@/components/StickyContact";
 import { Header } from "@/components/Header";
 import { PageLoader } from "@/components/PageLoader";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <StickyContact />
         <RevealOnScroll />
+        <SmoothScroll />
       </body>
     </html>
   );

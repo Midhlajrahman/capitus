@@ -80,6 +80,7 @@
   --animate-loader-pop: loader-pop 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both;
   --animate-loader-wipe: loader-wipe 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
   --animate-loader-breathe: loader-breathe 1.6s ease-in-out infinite;
+  --animate-loader-fade-in: loader-fade-in 0.25s ease-out both;
 
   @keyframes loader-pop {
     from { transform: scale(0.3) rotate(-25deg); opacity: 0; }
@@ -88,6 +89,11 @@
   @keyframes loader-wipe {
     from { clip-path: inset(0 100% 0 0); transform: translateX(-8px); }
     to { clip-path: inset(0 0 0 0); transform: none; }
+  }
+  @keyframes loader-fade-in {
+    from {
+      opacity: 0;
+    }
   }
   @keyframes loader-breathe {
     0%, 100% { transform: scale(1); }
@@ -148,6 +154,10 @@ html {
   /* keep anchored headings clear of the sticky header */
   scroll-padding-top: 6.5rem;
 }
+/* Lenis (components/SmoothScroll.tsx) animates the scroll itself; native smooth scrolling would fight it */
+html.lenis {
+  scroll-behavior: auto;
+}
 
 /* Used by the reduced-motion fallback below. Defined outside @theme because Tailwind only emits
    @theme keyframes that an --animate-* token references. */
@@ -205,12 +215,40 @@ body {
   background-size: 32px 32px;
 }
 
+/* dotted pattern in the current text colour (decoration) */
+.bg-dots {
+  background-image: radial-gradient(currentColor 2px, transparent 2.5px);
+  background-size: 16px 16px;
+}
+
 /* FAQ accordion marker rotation (native <details>, no JS) */
 details[open] > summary .faq-icon {
   transform: rotate(45deg);
 }
 summary::-webkit-details-marker {
   display: none;
+}
+
+/* FAQ: smooth open/close where ::details-content + interpolate-size are supported; instant elsewhere */
+@supports selector(::details-content) {
+  .faq-item {
+    interpolate-size: allow-keywords;
+  }
+  .faq-item::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow-y: clip;
+    transition: block-size 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, content-visibility 0.4s allow-discrete;
+  }
+  .faq-item[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-item::details-content {
+    transition: none;
+  }
 }
 
 /* Logo-blue gradient text with a slow light sweep (hero highlight). Falls back to solid colour. */
@@ -235,19 +273,61 @@ html:not([data-loaded]) .anim-gate * {
   visibility: hidden;
 }
 
-/* Scroll reveal (see components/RevealOnScroll.tsx). Only active once JS has tagged the elements. */
+/* Scroll-linked word highlight: each word of a .scroll-words paragraph brightens as the paragraph scrolls
+   up the viewport (word order from its --p = 0…1). Pure CSS scroll-driven animation; browsers without
+   support simply show the text normally. */
+@supports (animation-timeline: view()) {
+  .scroll-words {
+    view-timeline-name: --words;
+  }
+  .scroll-words > span {
+    opacity: 0.16;
+    animation: word-light linear both;
+    animation-timeline: --words;
+    animation-range: cover calc(12% + var(--p) * 42%) cover calc(18% + var(--p) * 42%);
+  }
+}
+@keyframes word-light {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Scroll reveal (see components/RevealOnScroll.tsx). Only active once JS has tagged the elements.
+   Variants (data-reveal-variant): up (default) · left · right · zoom · blur (headings) · clip (photos). */
 html[data-reveal-ready] [data-reveal-state] {
   transition:
-    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
-    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    filter 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+    clip-path 1.1s cubic-bezier(0.65, 0, 0.35, 1) var(--reveal-delay, 0ms);
 }
 html[data-reveal-ready] [data-reveal-state="hidden"] {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(40px);
+}
+html[data-reveal-ready] [data-reveal-state="hidden"][data-reveal-variant="left"] {
+  transform: translateX(-64px);
+}
+html[data-reveal-ready] [data-reveal-state="hidden"][data-reveal-variant="right"] {
+  transform: translateX(64px);
+}
+html[data-reveal-ready] [data-reveal-state="hidden"][data-reveal-variant="zoom"] {
+  transform: scale(0.9);
+}
+html[data-reveal-ready] [data-reveal-state="hidden"][data-reveal-variant="blur"] {
+  transform: translateY(24px);
+  filter: blur(12px);
+}
+html[data-reveal-ready] [data-reveal-state="hidden"][data-reveal-variant="clip"] {
+  opacity: 1;
+  transform: translateY(48px) scale(0.96);
+  clip-path: inset(18% 6% 0 6% round 1.5rem);
 }
 @media (prefers-reduced-motion: reduce) {
-  /* fade only, no movement */
-  html[data-reveal-ready] [data-reveal-state="hidden"] {
+  /* no movement: fades, blur and clip wipes only */
+  html[data-reveal-ready] [data-reveal-state="hidden"],
+  html[data-reveal-ready] [data-reveal-state="hidden"][data-reveal-variant] {
     transform: none;
   }
 }

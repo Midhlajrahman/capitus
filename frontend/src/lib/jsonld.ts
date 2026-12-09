@@ -57,3 +57,18 @@ export function faqJsonLd() {
     })),
   };
 }
+
+/** BreadcrumbList for inner pages. `path` is site-relative ("/about"); Home is added automatically. */
+export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  const all = [{ name: "Home", path: "/" }, ...items];
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: all.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      item: `${site.url}${it.path === "/" ? "" : it.path}`,
+    })),
+  };
+}

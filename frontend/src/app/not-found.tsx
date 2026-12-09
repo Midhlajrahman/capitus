@@ -24,7 +24,7 @@ export default function NotFound() {
         <Link href="/" className="rounded-md bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-dark">
           Go to home page
         </Link>
-        <Link href="/#enquire" className="rounded-md border border-brand px-6 py-3 font-semibold text-brand hover:bg-brand-soft">
+        <Link href="/contact" className="rounded-md border border-brand px-6 py-3 font-semibold text-brand hover:bg-brand-soft">
           Enquire now
         </Link>
       </div>

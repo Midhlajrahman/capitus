@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
 
 /** Fired on window (and flagged as <html data-loaded>) once the loader has gone. */
@@ -10,6 +11,8 @@ export const APP_LOADED_EVENT = "app:loaded";
 const MIN_VISIBLE_MS = 1600; // mark pop + wordmark wipe complete, then a beat of the full logo
 const MAX_WAIT_MS = 3000; // never hold the page longer than this
 const FADE_MS = 600;
+const ROUTE_MIN_MS = 1000; // page change: let the logo animation play
+const ROUTE_MAX_MS = 5000; // page change: never hold longer than this
 const WORDMARK = { width: 1115, height: 222 }; // public/brand/capitus-wordmark.png (logo text without the mark)
 
 /** Run `cb` once the loading screen has finished (immediately if it already has). */
@@ -26,9 +29,56 @@ export function onAppLoaded(cb: () => void): () => void {
  * Branded loading screen shown on a full page load: plain white background with only the logo —
  * the mark pops in, the wordmark wipes in beside it, then the logo gently breathes. Server-rendered so it covers the
  * very first paint; removed after the page has loaded. Without JS a <noscript> rule hides it.
+ *
+ * Page changes: clicking an internal link to another page fades the same loader in (quickly), and it
+ * leaves once the new route has rendered (at least ROUTE_MIN_MS, at most ROUTE_MAX_MS). While it is up,
+ * <html data-loaded> is removed so entrance / reveal animations on the new page wait for it, exactly as on
+ * a first load.
  */
 export function PageLoader() {
   const [phase, setPhase] = useState<"show" | "hide" | "gone">("show");
+  const [routeMode, setRouteMode] = useState(false); // true while shown for a page change (fades in)
+  const pathname = usePathname();
+  const navStart = useRef<number | null>(null);
+  const routeTimers = useRef<number[]>([]);
+
+  const reveal = () => {
+    navStart.current = null;
+    routeTimers.current.forEach(clearTimeout);
+    routeTimers.current = [];
+    setPhase("hide");
+    document.documentElement.dataset.loaded = "true";
+    window.dispatchEvent(new Event(APP_LOADED_EVENT));
+    routeTimers.current.push(window.setTimeout(() => setPhase("gone"), FADE_MS));
+  };
+
+  // start: internal link to a different page (left click, no modifier keys, same tab)
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest?.("a");
+      if (!a || !a.href || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || url.pathname === location.pathname) return;
+      routeTimers.current.forEach(clearTimeout);
+      routeTimers.current = [];
+      navStart.current = performance.now();
+      delete document.documentElement.dataset.loaded;
+      setRouteMode(true);
+      setPhase("show");
+      routeTimers.current.push(window.setTimeout(reveal, ROUTE_MAX_MS)); // safety net
+    };
+    // capture phase: runs before next/link's own handler (which calls preventDefault)
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
+
+  // finish: the new route has rendered
+  useEffect(() => {
+    if (navStart.current === null) return;
+    const wait = Math.max(0, ROUTE_MIN_MS - (performance.now() - navStart.current));
+    routeTimers.current.push(window.setTimeout(reveal, wait));
+  }, [pathname]);
 
   useEffect(() => {
     let done = false;
@@ -63,7 +113,7 @@ export function PageLoader() {
       data-page-loader
       className={`fixed inset-0 z-[100] grid place-items-center bg-white transition-[opacity,visibility] duration-[600ms] ease-out ${
         phase === "hide" ? "invisible opacity-0" : "opacity-100"
-      }`}
+      } ${routeMode && phase === "show" ? "animate-loader-fade-in" : ""}`}
     >
       {/* logo only: the mark pops in, the wordmark wipes in beside it, then the whole logo breathes */}
       <div className={`transition-transform duration-[600ms] ${phase === "hide" ? "scale-105" : ""}`}>

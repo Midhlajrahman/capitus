@@ -1,52 +1,110 @@
 import Image from "next/image";
 import { Eyebrow } from "../Eyebrow";
 import { faqs } from "@/lib/content";
-import { ChevronDownIcon } from "../icons";
+import { site, whatsappHref } from "@/lib/site";
+import { MailIcon, PhoneIcon, PlusIcon, WhatsAppIcon } from "../icons";
 
-/** Dark FAQ card: heading + visual on the left, native <details> accordion on the right (no JS). */
+/**
+ * FAQ: sticky intro + "still have questions" card on the left, numbered accordion on the right.
+ * Native <details name="faq"> = exclusive accordion with no JS; content stays in the HTML for SEO.
+ * Opening animates via ::details-content where supported (see .faq-item in globals.css).
+ */
 export function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="pb-16 sm:pb-24">
-      <div className="mx-auto w-full px-3 sm:px-4">
-        <div className="grid gap-8 rounded-[2rem] bg-brand-dark px-5 py-8 sm:px-10 sm:py-12 lg:px-12 lg:grid-cols-[1fr_1.35fr] lg:gap-12">
-          <div className="flex flex-col">
-            <Eyebrow tone="dark">FAQ</Eyebrow>
-            <h2 id="faq-title" className="mt-4 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Frequently Asked Questions
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-300">
-              Got questions about CA, ACCA or CMA coaching in Calicut? Here are answers to the questions students ask us
-              most.
-            </p>
-            <div className="relative mt-8 hidden min-h-64 flex-1 overflow-hidden rounded-2xl bg-linear-to-br from-secondary to-brand lg:block">
-              <div aria-hidden className="bg-grid-light absolute inset-0" />
+    <section id="faq" aria-labelledby="faq-title" className="pb-12 sm:pb-16 lg:pb-20">
+      <div className="mx-auto grid w-full gap-10 px-8 sm:px-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:px-16">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <Eyebrow>FAQ</Eyebrow>
+          <h2 id="faq-title" className="mt-4 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+            Questions students <span className="text-secondary">ask us most</span>
+          </h2>
+          <p className="mt-3 max-w-md text-sm leading-relaxed text-muted sm:text-base">
+            Got questions about CA, ACCA or CMA coaching in Calicut? Start here — and if your question isn&apos;t
+            listed, our counsellors are happy to help.
+          </p>
+
+          <div
+            data-reveal="up"
+            className="relative mt-10 rounded-[1.75rem] sm:mt-14 bg-white p-6 ring-1 ring-line shadow-[0_30px_60px_-45px_rgba(16,24,80,0.45)] sm:p-7"
+          >
+            {/* counsellor cut-out popping out of the card over a lime circle */}
+            <div aria-hidden className="pointer-events-none absolute bottom-[3.75rem] right-3 h-44 w-36 sm:bottom-16 sm:right-6 sm:h-72 sm:w-56">
+              <span className="absolute bottom-6 left-1/2 h-32 w-32 -translate-x-1/2 rounded-full bg-accent sm:bottom-10 sm:h-52 sm:w-52" />
+              <span className="absolute bottom-6 left-1/2 h-32 w-32 -translate-x-1/2 translate-y-2 rounded-full ring-1 ring-ink/10 sm:bottom-10 sm:h-52 sm:w-52 sm:translate-y-3" />
               <Image
                 src="/images/hero-student.webp"
                 alt=""
-                aria-hidden
                 width={838}
                 height={1081}
-                sizes="20rem"
-                className="absolute bottom-0 left-1/2 h-[92%] w-auto max-w-none -translate-x-1/2"
+                sizes="14rem"
+                className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2"
               />
             </div>
-          </div>
 
-          <div className="space-y-3">
-            {faqs.map((f, i) => (
-              <details key={f.q} className="group rounded-xl bg-white open:ring-2 open:ring-secondary" open={i === 0}>
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-4 text-left">
-                  <h3 className="text-sm font-semibold text-ink sm:text-base">{f.q}</h3>
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-soft text-secondary transition group-open:rotate-180 group-open:bg-secondary group-open:text-white">
-                    <ChevronDownIcon className="h-4 w-4" />
-                  </span>
-                </summary>
-                <div className="px-5 pb-5 text-sm leading-relaxed text-muted">
-                  <p>{f.a}</p>
-                </div>
-              </details>
-            ))}
+            <div className="relative max-w-[55%] sm:max-w-[52%]">
+              <p className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.14em] text-secondary">Talk to a counsellor</p>
+              <p className="mt-2 font-display text-2xl font-semibold leading-tight text-ink">Still have questions?</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                Get clear answers on courses, eligibility, batches and fees.
+              </p>
+            </div>
+
+            <div className="relative mt-6 flex max-w-[55%] flex-col gap-2.5 sm:max-w-[15rem]">
+              <a
+                href={`tel:${site.phone.tel}`}
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-brand px-4 py-3 text-sm font-semibold text-white transition hover:bg-secondary"
+              >
+                <PhoneIcon className="h-4 w-4" /> Call us
+              </a>
+              <a
+                href={whatsappHref()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-white px-4 py-3 text-sm font-semibold text-ink ring-1 ring-line transition hover:ring-[#25d366]"
+              >
+                <WhatsAppIcon className="h-4 w-4 text-[#25d366]" /> WhatsApp
+              </a>
+            </div>
+
+            <div className="relative mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4 text-sm">
+              <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 text-muted hover:text-ink">
+                <MailIcon className="h-4 w-4 text-secondary" /> {site.email}
+              </a>
+              <a href={`tel:${site.phone.tel}`} className="inline-flex items-center gap-2 font-semibold text-ink hover:text-secondary">
+                <PhoneIcon className="h-4 w-4 text-secondary" /> {site.phone.display}
+              </a>
+            </div>
           </div>
+        </div>
+
+        <div className="space-y-3">
+          {faqs.map((f, i) => (
+            <details
+              key={f.q}
+              name="faq"
+              open={i === 0}
+              className="faq-item group rounded-[1.25rem] bg-white ring-1 ring-line transition-[background-color,box-shadow] duration-300 hover:ring-secondary/40 open:bg-brand-soft/60 open:ring-secondary/30"
+            >
+              <summary className="flex cursor-pointer list-none items-center gap-4 rounded-[1.25rem] px-5 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary sm:px-6 sm:py-5">
+                <span
+                  aria-hidden
+                  className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-surface font-display text-sm font-semibold text-muted transition-colors group-open:bg-secondary group-open:text-white"
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="flex-1 text-[0.95rem] font-semibold leading-snug text-ink sm:text-base">{f.q}</h3>
+                <span
+                  aria-hidden
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full ring-1 ring-line transition duration-300 group-hover:ring-secondary/40 group-open:rotate-45 group-open:bg-brand group-open:text-white group-open:ring-brand"
+                >
+                  <PlusIcon className="h-4 w-4" />
+                </span>
+              </summary>
+              <div className="px-5 pb-5 pl-[4.25rem] text-sm leading-relaxed text-muted sm:px-6 sm:pb-6 sm:pl-[4.75rem]">
+                <p>{f.a}</p>
+              </div>
+            </details>
+          ))}
         </div>
       </div>
     </section>

@@ -37,7 +37,8 @@ export const site = {
   certification: "ISO 9001:2015 Certified",
   // Overall student rating shown in the hero. Must match a real, checkable source (e.g. the Google
   // Business Profile rating) and be kept up to date. Set to null to hide. Not emitted as structured data.
-  rating: { value: 4.9, outOf: 5 } as { value: number; outOf: number } | null,
+  // capitus.in currently states "4.9/5 From 100+ Reviews" (no platform named) — confirm the source.
+  rating: { value: 4.9, outOf: 5, reviews: "100+" } as { value: number; outOf: number; reviews?: string } | null,
   // [BROCHURE_PDF] place the file at public/brochure/capitus-brochure.pdf
   brochureUrl: "/brochure/capitus-brochure.pdf",
   // Optional full-bleed hero photo (wide, >= 2000px, e.g. classroom/campus). null = gradient background.

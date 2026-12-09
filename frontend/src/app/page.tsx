@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { About } from "@/components/home/About";
+import { Blog } from "@/components/home/Blog";
 import { Courses } from "@/components/home/Courses";
-import { Enquiry } from "@/components/home/Enquiry";
 import { Faq } from "@/components/home/Faq";
 import { Gallery } from "@/components/home/Gallery";
 import { Hero } from "@/components/home/Hero";
@@ -39,7 +39,7 @@ export default function HomePage() {
       <Gallery />
       <Testimonials />
       <Faq />
-      <Enquiry />
+      <Blog />
     </>
   );
 }
