@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+/*
+ * THEME — the only place colours are defined. Swap these values to re-theme the site.
+ * Capitus brand palette (priority order): 1. dark blue #04004c, 2. logo blue, 3. yellow #e9ff7a.
+ * Logo blue is sampled from public/brand/capitus-mark.png (gradient #1860d0 -> #5898e8, average #3475d7).
+ *   brand           #04004c  primary: headings, dark sections (white text 18:1)
+ *   brand-dark      #020020  hero/footer backgrounds, body text
+ *   secondary       #1f63d2  logo blue: highlights, icons, links on WHITE (5.6:1, AA)
+ *   secondary-light #5b9bf0  logo highlight blue for text on DARK/photo backgrounds (7:1 on dark)
+ *   accent      #e9ff7a  lime CTAs (always with brand-dark text) and highlights on dark
+ *   accent-ink  #1f63d2  "accent" text on WHITE (lime fails contrast on white)
+ * Tints (soft/surface/line/accent-dark) are derived from the palette.
+ */
+@theme {
+  --color-brand: #04004c;
+  --color-brand-dark: #020020;
+  --color-brand-soft: #ecedfa;
+  --color-secondary: #1f63d2;
+  --color-secondary-light: #5b9bf0;
+  --color-accent: #e9ff7a;
+  --color-accent-dark: #d4f03c;
+  --color-accent-ink: #1f63d2;
+  --color-ink: #020020;
+  --color-muted: #4a4f6a;
+  --color-surface: #f5f6fc;
+  --color-line: #dfe1f0;
+  --color-whatsapp: #128c3f;
+
+  --font-sans: var(--font-anek), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anek), ui-sans-serif, system-ui, sans-serif;
+
+  /* Hero animations (all disabled under prefers-reduced-motion, see below) */
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-rise: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; /* transform only: keeps LCP fast */
+  --animate-spin-slow: turn 18s linear infinite;
+  --animate-spin-slower: turn 40s linear infinite;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-twinkle: twinkle 2.6s ease-in-out infinite;
+  --animate-draw: draw 1.6s 0.6s ease-out both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes rise {
+    from { transform: translateY(48px) scale(0.97); }
+    to { transform: none; }
+  }
+  --animate-marquee: marquee 35s linear infinite;
+  --animate-ping-soft: ping-soft 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+
+  --animate-zoom-out: zoom-out 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  /* hero: photo settles in, then drifts very slowly (Ken Burns) */
+  --animate-hero-photo: zoom-out 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both, ken-burns 26s 1.8s ease-in-out infinite alternate;
+  /* hero: title words slide up from behind a mask (transform only, text stays crawlable/LCP-safe) */
+  --animate-word-up: word-up 0.9s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+  /* hero: avatars pop in one by one */
+  --animate-pop: pop 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+  /* hero: results card bobs gently */
+  --animate-float-soft: float-soft 6s ease-in-out infinite;
+  /* hero: light sweep across the highlighted words / primary button */
+  --animate-shine: shine 5s linear infinite;
+  --animate-sweep: sweep 3.2s ease-in-out infinite;
+
+  /* primary button: soft lime pulse ring + arrow nudge */
+  --animate-glow: glow 2.4s ease-out infinite;
+  --animate-nudge: nudge 1.6s ease-in-out infinite;
+
+  @keyframes glow {
+    0% { box-shadow: 0 0 0 0 rgb(233 255 122 / 0.55); }
+    80%, 100% { box-shadow: 0 0 0 14px rgb(233 255 122 / 0); }
+  }
+  @keyframes nudge {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(4px); }
+  }
+  /* page loader: mark pops in, wordmark wipes in, then the logo breathes */
+  --animate-loader-pop: loader-pop 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  --animate-loader-wipe: loader-wipe 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
+  --animate-loader-breathe: loader-breathe 1.6s ease-in-out infinite;
+
+  @keyframes loader-pop {
+    from { transform: scale(0.3) rotate(-25deg); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes loader-wipe {
+    from { clip-path: inset(0 100% 0 0); transform: translateX(-8px); }
+    to { clip-path: inset(0 0 0 0); transform: none; }
+  }
+  @keyframes loader-breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+  @keyframes ken-burns {
+    from { transform: scale(1) translate3d(0, 0, 0); }
+    to { transform: scale(1.07) translate3d(-1.2%, -1%, 0); }
+  }
+  @keyframes word-up {
+    from { transform: translateY(105%); }
+    to { transform: none; }
+  }
+  @keyframes pop {
+    from { transform: scale(0.4); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes float-soft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes shine {
+    to { background-position: -200% 0; }
+  }
+  @keyframes sweep {
+    0% { transform: translateX(-120%) skewX(-20deg); }
+    55%, 100% { transform: translateX(320%) skewX(-20deg); }
+  }
+  @keyframes zoom-out {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
+  }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes ping-soft {
+    75%, 100% { transform: scale(2.2); opacity: 0; }
+  }
+  @keyframes turn {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.75); }
+  }
+  @keyframes draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  /* keep anchored headings clear of the sticky header */
+  scroll-padding-top: 6.5rem;
+}
+
+/* Used by the reduced-motion fallback below. Defined outside @theme because Tailwind only emits
+   @theme keyframes that an --animate-* token references. */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  /* Only LARGE movement is removed (panning, floating, sliding, spinning, marquee) — these can trigger
+     motion sensitivity. Small, gentle effects (fades, count-up, button glint/glow, avatar pop) still play:
+     Windows ships with "Animation effects" off on many PCs, which would otherwise hide all motion. */
+  .animate-hero-photo,
+  .animate-zoom-out,
+  .animate-float,
+  .animate-float-soft,
+  .animate-word-up,
+  .animate-rise,
+  .animate-spin-slow,
+  .animate-spin-slower,
+  .animate-marquee,
+  .animate-draw {
+    animation: none !important;
+  }
+  .animate-fade-up {
+    animation-name: fade-in !important;
+  }
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+}
+
+/* Visible, consistent keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+/* Subtle blueprint grid used as a modern section background */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(4 0 76 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(4 0 76 / 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.bg-grid-light {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* FAQ accordion marker rotation (native <details>, no JS) */
+details[open] > summary .faq-icon {
+  transform: rotate(45deg);
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Logo-blue gradient text with a slow light sweep (hero highlight). Falls back to solid colour. */
+.text-shine {
+  color: var(--color-secondary-light);
+  background: linear-gradient(90deg, var(--color-secondary-light) 0%, #b9d4ff 25%, var(--color-secondary-light) 50%, var(--color-secondary-light) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Entrance animations inside .anim-gate wait (paused on their first frame) until the page loader
+   has gone, so they play as the page is revealed rather than hidden behind the loader. */
+html:not([data-loaded]) .anim-gate,
+html:not([data-loaded]) .anim-gate * {
+  animation-play-state: paused !important;
+}
+
+/* Count-up numbers stay hidden until the CountUp component takes over (no flash of the final value). */
+[data-countup]:not([data-ready]) {
+  visibility: hidden;
+}
+
+/* Scroll reveal (see components/RevealOnScroll.tsx). Only active once JS has tagged the elements. */
+html[data-reveal-ready] [data-reveal-state] {
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
+}
+html[data-reveal-ready] [data-reveal-state="hidden"] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+@media (prefers-reduced-motion: reduce) {
+  /* fade only, no movement */
+  html[data-reveal-ready] [data-reveal-state="hidden"] {
+    transform: none;
+  }
+}

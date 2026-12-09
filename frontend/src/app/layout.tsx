@@ -1,0 +1,60 @@
+import type { Metadata, Viewport } from "next";
+import { Anek_Bangla } from "next/font/google";
+import { Footer } from "@/components/Footer";
+import { StickyContact } from "@/components/StickyContact";
+import { Header } from "@/components/Header";
+import { PageLoader } from "@/components/PageLoader";
+import { RevealOnScroll } from "@/components/RevealOnScroll";
+import { site } from "@/lib/site";
+import "./globals.css";
+
+// Brand font: Anek Bangla (variable weight), self-hosted by next/font. Used for body and headings.
+const anek = Anek_Bangla({ variable: "--font-anek", subsets: ["latin"], display: "swap" });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: { default: `${site.name} | CA, CMA & ACCA Coaching in Calicut`, template: `%s | ${site.name}` },
+  description: site.description,
+  applicationName: site.name,
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: site.name,
+    url: "/",
+  },
+  twitter: { card: "summary_large_image" },
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#04004c",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    // suppressHydrationWarning: browser extensions (e.g. GitMind, Grammarly, dark-mode tools) add attributes
+    // to <html> before React loads. This only silences attribute diffs on this one element, not its children.
+    <html lang="en-IN" className={`${anek.variable} h-full antialiased`} suppressHydrationWarning>
+      <body className="flex min-h-full flex-col font-sans">
+        <noscript>
+          {/* without JS: no loader, and entrance animations run normally */}
+          <style>{"[data-page-loader]{display:none!important}.anim-gate,.anim-gate *{animation-play-state:running!important}[data-countup]{visibility:visible!important}"}</style>
+        </noscript>
+        <PageLoader />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-brand focus:shadow"
+        >
+          Skip to content
+        </a>
+        <Header />
+        <main className="flex-1">
+          {children}
+        </main>
+        <Footer />
+        <StickyContact />
+        <RevealOnScroll />
+      </body>
+    </html>
+  );
+}
