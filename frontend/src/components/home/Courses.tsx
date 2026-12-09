@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { courses, photos, type CourseCard } from "@/lib/content";
+import { getCourses, type Course } from "@/lib/cms";
+import { photos } from "@/lib/content";
 import { Eyebrow } from "../Eyebrow";
 import { ArrowRightIcon, CheckIcon } from "../icons";
 import { ImageSlot } from "../ImageSlot";
@@ -7,12 +8,12 @@ import { ImageSlot } from "../ImageSlot";
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /** Standard course card: photo with tag + arrow, title, summary, footer link. Whole card is clickable. */
-function CourseTile({ c, i }: { c: CourseCard; i: number }) {
+export function CourseTile({ c, i }: { c: Course; i: number }) {
   return (
     <li className="group relative flex flex-col rounded-[1.75rem] bg-white p-3 ring-1 ring-line transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_-32px_rgba(31,99,210,0.55)] hover:ring-secondary/40">
       <div className="relative h-52 overflow-hidden rounded-[1.25rem] sm:h-56">
         <ImageSlot
-          photo={photos.courses[c.slug]}
+          photo={c.photo}
           sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
           className="transition duration-700 group-hover:scale-110"
         />
@@ -54,10 +55,11 @@ function CourseTile({ c, i }: { c: CourseCard; i: number }) {
  * "Our Courses": header (heading left · intro + CTA right), then
  *   row 1 — CA · ACCA · CMA USA cards
  *   row 2 — CMA India card · wide navy feature card for the short-term courses
+ * Professional courses and the short-term count come from Django admin (Courses).
  */
-export function Courses() {
-  const professional = courses.filter((c) => c.slug !== "short-term-accounting");
-  const shortTerm = courses.find((c) => c.slug === "short-term-accounting");
+export async function Courses() {
+  const { professional, shortTerm } = await getCourses();
+  if (professional.length === 0 && shortTerm.length === 0) return null;
 
   return (
     <section id="courses" aria-labelledby="courses-title" className="pb-12 sm:pb-16 lg:pb-20">
@@ -96,21 +98,24 @@ export function Courses() {
             <CourseTile key={c.slug} c={c} i={i} />
           ))}
 
-          {shortTerm && (
+          {shortTerm.length > 0 && (
             <li className="group relative isolate grid overflow-hidden rounded-[1.75rem] bg-brand text-white sm:col-span-2 lg:grid-cols-[1.1fr_1fr]">
               <div aria-hidden className="bg-grid-light absolute inset-0 -z-10 opacity-60" />
               <div aria-hidden className="absolute -left-16 -top-16 -z-10 h-64 w-64 rounded-full bg-secondary/50 blur-3xl" />
 
               <div className="flex flex-col p-7 sm:p-9">
                 <span className="w-fit rounded-full bg-accent px-3 py-1 text-xs font-semibold text-brand-dark">
-                  Job-oriented · {shortTerm.shortTitle}
+                  Job-oriented · {shortTerm.length} {shortTerm.length === 1 ? "course" : "courses"}
                 </span>
                 <h3 className="mt-5 font-display text-2xl font-semibold leading-snug sm:text-3xl">
-                  <Link href={`/courses/${shortTerm.slug}`} className="after:absolute after:inset-0">
-                    {shortTerm.title}
+                  <Link href="#short-term-courses" className="after:absolute after:inset-0">
+                    Short-term Accounting Courses
                   </Link>
                 </h3>
-                <p className="mt-3 max-w-md text-sm leading-relaxed text-white/75">{shortTerm.summary}</p>
+                <p className="mt-3 max-w-md text-sm leading-relaxed text-white/75">
+                  Practical, job-oriented accounting courses for students and job seekers who want employable skills
+                  quickly.
+                </p>
                 <ul className="mt-5 space-y-2 text-sm text-white/85">
                   {["Practical accounting skills", "For students & job seekers"].map((t) => (
                     <li key={t} className="flex items-center gap-2.5">
@@ -131,7 +136,7 @@ export function Courses() {
 
               <div className="relative m-3 mt-0 h-56 overflow-hidden rounded-[1.25rem] lg:ml-0 lg:mt-3 lg:h-auto">
                 <ImageSlot
-                  photo={photos.courses[shortTerm.slug]}
+                  photo={photos.shortTermFeature}
                   sizes="(min-width: 1024px) 30vw, 100vw"
                   className="transition duration-700 group-hover:scale-105"
                 />

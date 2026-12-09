@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { courses, heroResults, heroStats, photos } from "@/lib/content";
+import { getCourses } from "@/lib/cms";
+import { heroResults, heroStats, photos } from "@/lib/content";
 import { site } from "@/lib/site";
 import { Eyebrow } from "../Eyebrow";
 import { ArrowRightIcon, BookIcon, ChartIcon, PhoneIcon, ShieldCheckIcon, UsersIcon } from "../icons";
@@ -34,8 +35,15 @@ const figures = [
  *  2. photo (parallax) with ISO glass card · detail copy + numbered programme links + CTAs
  *  3. key figures — slim bar, four in a row
  */
-export function About() {
+export async function About() {
   const [main] = photos.intro;
+  const { professional, shortTerm } = await getCourses();
+  const programmes = [
+    ...professional.map((c) => ({ key: c.slug, href: `/courses/${c.slug}`, title: c.title })),
+    ...(shortTerm.length > 0
+      ? [{ key: "short-term", href: "/courses/short-term", title: "Short-term Accounting Courses" }]
+      : []),
+  ];
   const words = STATEMENT.split(" ");
 
   return (
@@ -86,9 +94,9 @@ export function About() {
             </p>
 
             <ol aria-label="Programmes we coach" className="mt-8 border-b border-line">
-              {courses.map((c, i) => (
-                <li key={c.slug} data-reveal className="border-t border-line transition-colors duration-300 hover:border-secondary">
-                  <Link href={`/courses/${c.slug}`} className="group flex items-center gap-5 py-4 sm:py-[1.1rem]">
+              {programmes.map((c, i) => (
+                <li key={c.key} data-reveal className="border-t border-line transition-colors duration-300 hover:border-secondary">
+                  <Link href={c.href} className="group flex items-center gap-5 py-4 sm:py-[1.1rem]">
                   <span className="font-display text-sm font-semibold tabular-nums text-secondary">
                     {String(i + 1).padStart(2, "0")}
                   </span>

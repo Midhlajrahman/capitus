@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
+import { PathnameListener } from "./PathnameListener";
 
 /** Fired on window (and flagged as <html data-loaded>) once the loader has gone. */
 export const APP_LOADED_EVENT = "app:loaded";
@@ -38,7 +38,6 @@ export function onAppLoaded(cb: () => void): () => void {
 export function PageLoader() {
   const [phase, setPhase] = useState<"show" | "hide" | "gone">("show");
   const [routeMode, setRouteMode] = useState(false); // true while shown for a page change (fades in)
-  const pathname = usePathname();
   const navStart = useRef<number | null>(null);
   const routeTimers = useRef<number[]>([]);
 
@@ -73,12 +72,12 @@ export function PageLoader() {
     return () => document.removeEventListener("click", onClick, true);
   }, []);
 
-  // finish: the new route has rendered
-  useEffect(() => {
+  // finish: the new route has rendered (called by <PathnameListener> when the path changes)
+  const onPathChange = () => {
     if (navStart.current === null) return;
     const wait = Math.max(0, ROUTE_MIN_MS - (performance.now() - navStart.current));
     routeTimers.current.push(window.setTimeout(reveal, wait));
-  }, [pathname]);
+  };
 
   useEffect(() => {
     let done = false;
@@ -104,40 +103,44 @@ export function PageLoader() {
     };
   }, []);
 
-  if (phase === "gone") return null;
+  const listener = <PathnameListener onChange={onPathChange} />;
+  if (phase === "gone") return listener;
 
   return (
-    <div
-      role="status"
-      aria-label={`Loading ${site.name}`}
-      data-page-loader
-      className={`fixed inset-0 z-[100] grid place-items-center bg-white transition-[opacity,visibility] duration-[600ms] ease-out ${
-        phase === "hide" ? "invisible opacity-0" : "opacity-100"
-      } ${routeMode && phase === "show" ? "animate-loader-fade-in" : ""}`}
-    >
-      {/* logo only: the mark pops in, the wordmark wipes in beside it, then the whole logo breathes */}
-      <div className={`transition-transform duration-[600ms] ${phase === "hide" ? "scale-105" : ""}`}>
-        <div className="flex animate-loader-breathe items-center gap-3 [animation-delay:900ms]">
-          <Image
-            src="/brand/capitus-mark.png"
-            alt=""
-            width={272}
-            height={272}
-            unoptimized
-            preload
-            className="h-12 w-12 animate-loader-pop object-contain sm:h-14 sm:w-14"
-          />
-          <Image
-            src="/brand/capitus-wordmark.png"
-            alt=""
-            width={WORDMARK.width}
-            height={WORDMARK.height}
-            unoptimized
-            preload
-            className="h-8 w-auto animate-loader-wipe [animation-delay:250ms] sm:h-9"
-          />
+    <>
+      {listener}
+      <div
+        role="status"
+        aria-label={`Loading ${site.name}`}
+        data-page-loader
+        className={`fixed inset-0 z-[100] grid place-items-center bg-white transition-[opacity,visibility] duration-[600ms] ease-out ${
+          phase === "hide" ? "invisible opacity-0" : "opacity-100"
+        } ${routeMode && phase === "show" ? "animate-loader-fade-in" : ""}`}
+      >
+        {/* logo only: the mark pops in, the wordmark wipes in beside it, then the whole logo breathes */}
+        <div className={`transition-transform duration-[600ms] ${phase === "hide" ? "scale-105" : ""}`}>
+          <div className="flex animate-loader-breathe items-center gap-3 [animation-delay:900ms]">
+            <Image
+              src="/brand/capitus-mark.png"
+              alt=""
+              width={272}
+              height={272}
+              unoptimized
+              preload
+              className="h-12 w-12 animate-loader-pop object-contain sm:h-14 sm:w-14"
+            />
+            <Image
+              src="/brand/capitus-wordmark.png"
+              alt=""
+              width={WORDMARK.width}
+              height={WORDMARK.height}
+              unoptimized
+              preload
+              className="h-8 w-auto animate-loader-wipe [animation-delay:250ms] sm:h-9"
+            />
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }

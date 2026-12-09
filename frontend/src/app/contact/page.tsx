@@ -4,7 +4,6 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageBanner } from "@/components/PageBanner";
 import { Faq } from "@/components/home/Faq";
 import { ArrowRightIcon, ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/icons";
-import { photos } from "@/lib/content";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { fullAddress, site, whatsappHref } from "@/lib/site";
 
@@ -66,7 +65,6 @@ export default function ContactPage() {
         title="Let’s talk about your"
         highlight="career goals"
         intro="Questions about courses, eligibility, batches or fees? Call, WhatsApp or visit us — our counsellors are happy to help."
-        image={photos.intro[1].src}
       />
 
       {/* contact channels */}

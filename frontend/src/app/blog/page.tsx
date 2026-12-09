@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { PageBanner } from "@/components/PageBanner";
 import { BlogCard, BlogFeatured } from "@/components/home/Blog";
-import { blogPosts, photos } from "@/lib/content";
+import { blogPosts } from "@/lib/content";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
@@ -23,7 +23,6 @@ export default function BlogPage() {
         title="Career guides &"
         highlight="course advice"
         intro="Articles to help you choose the right path in accounting and finance — from CMA USA careers to the best courses after Plus Two."
-        image={photos.gallery[2].src}
       />
       <section aria-label="Articles" className="pb-12 pt-6 sm:pb-16 sm:pt-10 lg:pb-20">
         <div className="mx-auto w-full px-8 sm:px-14 lg:px-16">

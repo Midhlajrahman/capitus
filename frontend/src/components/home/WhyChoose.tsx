@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { courses, heroResults, reasons } from "@/lib/content";
+import { getCourses } from "@/lib/cms";
+import { heroResults, reasons } from "@/lib/content";
 import { Eyebrow } from "../Eyebrow";
 import { ArrowRightIcon, BriefcaseIcon, GlobeIcon, TargetIcon, UsersIcon } from "../icons";
 import { CountUp } from "./CountUp";
@@ -51,7 +52,8 @@ function TileText({ i, tone = "light" }: { i: number; tone?: "light" | "dark" })
  *   [04 wide, navy, with qualifications ]  [03]
  * Phone / tablet: the photo tile first, then the tiles stacked (two per row on tablets).
  */
-export function WhyChoose() {
+export async function WhyChoose() {
+  const { professional } = await getCourses();
   return (
     <section id="why-capitus" aria-labelledby="why-title" className="pb-12 sm:pb-16 lg:pb-20">
       <ul className="mx-auto grid w-full gap-4 px-8 sm:grid-cols-2 sm:px-14 lg:grid-cols-3 lg:grid-rows-[minmax(15rem,auto)_minmax(15rem,auto)_auto] lg:px-16">
@@ -134,17 +136,15 @@ export function WhyChoose() {
             <TileText i={3} tone="dark" />
           </div>
           <div className="flex flex-wrap gap-2 lg:max-w-xs lg:justify-end">
-            {courses
-              .filter((c) => c.slug !== "short-term-accounting")
-              .map((c) => (
-                <Link
-                  key={c.slug}
-                  href={`/courses/${c.slug}`}
-                  className="rounded-full bg-white/10 px-4 py-2 text-sm font-medium ring-1 ring-white/20 transition hover:bg-accent hover:text-brand-dark hover:ring-accent"
-                >
-                  {c.title.replace(" Coaching", "").replace("Chartered Accountancy (CA)", "CA")}
-                </Link>
-              ))}
+            {professional.map((c) => (
+              <Link
+                key={c.slug}
+                href={`/courses/${c.slug}`}
+                className="rounded-full bg-white/10 px-4 py-2 text-sm font-medium ring-1 ring-white/20 transition hover:bg-accent hover:text-brand-dark hover:ring-accent"
+              >
+                {c.shortTitle}
+              </Link>
+            ))}
           </div>
           </div>
         </li>

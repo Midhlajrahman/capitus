@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { courses } from "@/lib/content";
+import { getCourses } from "@/lib/cms";
 import { fullAddress, site, whatsappHref } from "@/lib/site";
 import { ArrowRightIcon, ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "./icons";
 import { Logo } from "./Logo";
@@ -14,7 +14,6 @@ const isSet = (v: string) => !v.startsWith("[");
 
 const explore = [
   { label: "About Us", href: "/about" },
-  { label: "Courses", href: "/courses" },
   { label: "Insights", href: "/blog" },
   { label: "Contact Us", href: "/contact" },
   { label: "Campus life", href: "/#gallery" },
@@ -47,6 +46,7 @@ function ContactItem({ icon, label, children }: { icon: React.ReactNode; label: 
 /** Site footer — also the page's contact section (#contact): CTA band, link columns, NAP, wordmark, legal bar. */
 export async function Footer() {
   const year = await copyrightYear();
+  const { professional, shortTerm } = await getCourses();
   return (
     <footer id="contact" className="mx-auto w-full scroll-mt-24 p-3 sm:p-4">
       <div className="relative isolate overflow-hidden rounded-[2rem] bg-brand-dark text-slate-300">
@@ -134,13 +134,18 @@ export async function Footer() {
               Courses
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
-              {courses.map((c) => (
+              {professional.map((c) => (
                 <li key={c.slug}>
                   <FooterLink href={`/courses/${c.slug}`}>
-                    {c.shortTitle === "Short-term" ? "Short-term Accounting" : `${c.shortTitle} Coaching`}
+                    {c.shortTitle !== c.title ? `${c.shortTitle} Coaching` : c.title}
                   </FooterLink>
                 </li>
               ))}
+              {shortTerm.length > 0 && (
+                <li>
+                  <FooterLink href="/courses/short-term">Short-term Accounting</FooterLink>
+                </li>
+              )}
             </ul>
           </nav>
 

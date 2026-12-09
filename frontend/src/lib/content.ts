@@ -1,59 +1,6 @@
 /**
- * Static home-page content (Phase 1). In Phase 3 courses, FAQs and
- * testimonials will come from the Django API with this as the fallback.
- * Course specifics marked [..] are placeholders awaiting confirmation.
+ * Static site content. Courses are NOT here: they come only from the Django backend (see lib/cms.ts).
  */
-
-export type CourseCard = {
-  slug: string;
-  title: string;
-  shortTitle: string;
-  summary: string;
-  levels: string;
-};
-
-export const courses: CourseCard[] = [
-  {
-    slug: "ca",
-    title: "Chartered Accountancy (CA) Coaching",
-    shortTitle: "CA",
-    summary:
-      "Structured coaching for the ICAI Chartered Accountancy pathway, with concept-focused classes and regular practice.",
-    levels: "[CA_LEVELS_OFFERED]",
-  },
-  {
-    slug: "acca",
-    title: "ACCA Coaching",
-    shortTitle: "ACCA",
-    summary:
-      "Preparation for the globally recognised Association of Chartered Certified Accountants qualification.",
-    levels: "[ACCA_LEVELS_OFFERED]",
-  },
-  {
-    slug: "cma-usa",
-    title: "CMA USA Coaching",
-    shortTitle: "CMA USA",
-    summary:
-      "Coaching for the US Certified Management Accountant credential, focused on management accounting and financial strategy.",
-    levels: "[CMA_USA_PARTS_OFFERED]",
-  },
-  {
-    slug: "cma-india",
-    title: "CMA India Coaching",
-    shortTitle: "CMA India",
-    summary:
-      "Coaching for the Cost and Management Accountant qualification in India, built around cost, management and financial accounting.",
-    levels: "[CMA_INDIA_LEVELS_OFFERED]",
-  },
-  {
-    slug: "short-term-accounting",
-    title: "Short-term Accounting Courses",
-    shortTitle: "Short-term",
-    summary:
-      "Practical, job-oriented accounting courses for students and job seekers who want employable skills quickly.",
-    levels: "[SHORT_TERM_COURSE_LIST]",
-  },
-];
 
 /**
  * Hero stats bar. Only real, verifiable numbers — [..] values are placeholders
@@ -91,82 +38,66 @@ export const reasons = [
   },
 ];
 
-export type ShortTermCategory = "Accounting" | "Software & office" | "Foundation";
-
 /**
- * Short-term courses, as listed on capitus.in/short-term-courses (names + one-line descriptions verbatim;
- * names converted from ALL CAPS to title case). Durations, fees and syllabi are not published there —
- * add them here once Capitus confirms them.
+ * "What makes us special" on course pages (from the capitus.in course pages). capitus.in repeats two
+ * descriptions under the wrong titles, so those two are matched to the right point here.
  */
-export const shortTermCourses: { slug: string; name: string; category: ShortTermCategory; detail: string }[] = [
+export const strengths = [
   {
-    slug: "certification-in-indian-accounting",
-    name: "Certification in Indian Accounting",
-    category: "Accounting",
-    detail: "Learn Indian accounting, GST, TDS, and payroll with practical training for real-world careers.",
+    title: "Proven success rate – 80%",
+    body: "We take pride in maintaining an impressive 80% success rate, reflecting our commitment to quality education and consistent student achievements.",
+    icon: "chart",
   },
   {
-    slug: "diploma-in-financial-accounting",
-    name: "Diploma in Financial Accounting",
-    category: "Accounting",
-    detail: "Build strong financial accounting skills with hands-on training in taxation and reporting.",
+    title: "Expert faculty",
+    body: "Experienced faculty guide you at every step, from building strong concepts to exam preparation.",
+    icon: "users",
   },
   {
-    slug: "certification-in-gulf-accounting",
-    name: "Certification in Gulf Accounting",
-    category: "Accounting",
-    detail: "Master Gulf accounting and VAT practices for career opportunities across GCC countries.",
+    title: "Kerala’s 1st lab-equipped commerce institute",
+    body: "We’re Kerala’s first commerce institute with a dedicated practical accounting lab, giving students hands-on learning and real-world exposure.",
+    icon: "calculator",
   },
   {
-    slug: "masters-in-indian-and-foreign-accounting",
-    name: "Masters in Indian and Foreign Accounting",
-    category: "Accounting",
-    detail: "Learn Indian and international accounting practices for global career opportunities.",
+    title: "Professional & short-term accounting courses",
+    body: "Coaching for CA, ACCA, CMA USA and CMA India, plus job-oriented short-term accounting courses, under one roof.",
+    icon: "book",
   },
   {
-    slug: "masters-in-financial-accounting",
-    name: "Masters in Financial Accounting",
-    category: "Accounting",
-    detail: "Develop advanced accounting, taxation, and financial management skills with expert guidance.",
+    title: "100% result-oriented training",
+    body: "Our training approach is fully focused on results, combining structured learning, regular assessments and personalised support to ensure student success.",
+    icon: "target",
   },
   {
-    slug: "international-accounting-professional",
-    name: "International Accounting Professional",
-    category: "Accounting",
-    detail: "Gain global accounting skills and professional expertise for international career growth.",
+    title: "Globally recognised certification",
+    body: "Our courses offer certifications that are widely recognised, helping students build credible careers and unlock opportunities in India and internationally.",
+    icon: "globe",
+  },
+] as const;
+
+/** "Recognition & beyond" on course pages (images from capitus.in). */
+export const recognitions = [
+  {
+    src: "/images/recognition/hock-partner-2024.png",
+    width: 946,
+    height: 512,
+    alt: "2024 HOCK partner: Hock international and Capitus, partner since 2024",
+    title: "HOCK international partner",
+    body: "Partner of HOCK international since 2024.",
+    tag: "Partner since 2024",
+    icon: "globe",
   },
   {
-    slug: "ms-office",
-    name: "MS Office",
-    category: "Software & office",
-    detail: "Learn Word, Excel, PowerPoint, and Outlook for professional office productivity.",
+    src: "/images/recognition/iso-9001-2015.png",
+    width: 992,
+    height: 506,
+    alt: "ISO 9001:2015 certified company seal",
+    title: "ISO 9001:2015 certified",
+    body: "Our institute is ISO 9001:2015 certified for quality management.",
+    tag: "Certified",
+    icon: "shield",
   },
-  {
-    slug: "zoho",
-    name: "Zoho",
-    category: "Software & office",
-    detail: "Learn Zoho tools for accounting, CRM, automation, and business management.",
-  },
-  {
-    slug: "tally",
-    name: "Tally",
-    category: "Software & office",
-    detail: "Master Tally with practical training in GST, payroll, inventory, and financial accounting.",
-  },
-  {
-    slug: "office-administration",
-    name: "Office Administration",
-    category: "Software & office",
-    detail: "Build essential office management and communication skills for modern workplaces.",
-  },
-  {
-    slug: "cat",
-    name: "CAT",
-    category: "Foundation",
-    detail:
-      "Start your accounting journey with CAT. Build strong fundamentals and step confidently into ACCA or other advanced finance programs.",
-  },
-];
+] as const;
 
 /** "Your path" steps — generic process wording; adjust to Capitus's real admission process. */
 export const steps = [
@@ -196,13 +127,8 @@ export const photos = {
     samplePhoto("Mentoring", "intro-mentoring", "Two students working through a problem together on a laptop"),
     samplePhoto("Study group", "intro-study-group", "Three students studying together with laptops"),
   ],
-  courses: {
-    ca: samplePhoto("CA class", "course-ca", "Tax forms and a calculator on a desk"),
-    acca: samplePhoto("ACCA class", "course-acca", "Accounting documents and a calculator"),
-    "cma-usa": samplePhoto("CMA USA class", "course-cma-usa", "Business analytics dashboard with performance charts"),
-    "cma-india": samplePhoto("CMA India class", "course-cma-india", "Person reviewing and signing financial documents"),
-    "short-term-accounting": samplePhoto("Accounting lab", "course-short-term", "Students working on laptops around a shared desk"),
-  } as Record<string, Photo>,
+  /** Decorative photo on the short-term feature card in "Our courses". */
+  shortTermFeature: samplePhoto("Accounting lab", "course-short-term", "Students working on laptops around a shared desk"),
   gallery: [
     samplePhoto("Campus", "gallery-campus", "University building with a green lawn"),
     samplePhoto("Classroom", "gallery-classroom", "Large lecture hall set up for a session"),

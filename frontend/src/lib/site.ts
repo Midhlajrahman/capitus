@@ -49,8 +49,8 @@ export const site = {
   ] as { name: string; url: string }[],
 } as const;
 
-export function whatsappHref(): string {
-  return `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(site.whatsapp.message)}`;
+export function whatsappHref(message: string = site.whatsapp.message): string {
+  return `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(message)}`;
 }
 
 export function fullAddress(): string {

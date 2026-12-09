@@ -297,32 +297,36 @@ html:not([data-loaded]) .anim-gate * {
    Variants (data-reveal-variant): up (default) · left · right · zoom · blur (headings) · clip (photos). */
 html[data-reveal-ready] [data-reveal-state] {
   transition:
-    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
-    transform 1s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-    filter 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
-    clip-path 1.1s cubic-bezier(0.65, 0, 0.35, 1) var(--reveal-delay, 0ms);
+    opacity 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    filter 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+    clip-path 0.75s cubic-bezier(0.65, 0, 0.35, 1) var(--reveal-delay, 0ms);
+}
+/* scrolled past before it could animate: just show it */
+html[data-reveal-ready] [data-reveal-instant] {
+  transition: none !important;
 }
 html[data-reveal-ready] [data-reveal-state="hidden"] {
   opacity: 0;
-  transform: translateY(40px);
+  transform: translateY(28px);
 }
 html[data-reveal-ready] [data-reveal-state="hidden"][data-reveal-variant="left"] {
-  transform: translateX(-64px);
+  transform: translateX(-40px);
 }
 html[data-reveal-ready] [data-reveal-state="hidden"][data-reveal-variant="right"] {
-  transform: translateX(64px);
+  transform: translateX(40px);
 }
 html[data-reveal-ready] [data-reveal-state="hidden"][data-reveal-variant="zoom"] {
-  transform: scale(0.9);
+  transform: scale(0.94);
 }
 html[data-reveal-ready] [data-reveal-state="hidden"][data-reveal-variant="blur"] {
-  transform: translateY(24px);
-  filter: blur(12px);
+  transform: translateY(16px);
+  filter: blur(8px);
 }
 html[data-reveal-ready] [data-reveal-state="hidden"][data-reveal-variant="clip"] {
   opacity: 1;
-  transform: translateY(48px) scale(0.96);
-  clip-path: inset(18% 6% 0 6% round 1.5rem);
+  transform: translateY(32px) scale(0.97);
+  clip-path: inset(14% 5% 0 5% round 1.5rem);
 }
 @media (prefers-reduced-motion: reduce) {
   /* no movement: fades, blur and clip wipes only */

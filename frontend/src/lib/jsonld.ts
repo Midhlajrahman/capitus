@@ -1,3 +1,4 @@
+import type { CourseDetail } from "./cms";
 import { faqs } from "./content";
 import { site } from "./site";
 
@@ -46,15 +47,31 @@ export function websiteJsonLd() {
   };
 }
 
-export function faqJsonLd() {
+/** FAQPage for the given questions (defaults to the site-wide FAQ). */
+export function faqJsonLd(items: { q: string; a: string }[] = faqs) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
+    mainEntity: items.map((f) => ({
       "@type": "Question",
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },
     })),
+  };
+}
+
+/** Course (schema.org) for a course page. Only facts entered in the admin are included. */
+export function courseJsonLd(c: CourseDetail) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: c.title,
+    description: c.seoDescription || c.summary,
+    url: `${site.url}/courses/${c.slug}`,
+    inLanguage: "en-IN",
+    provider: { "@type": "EducationalOrganization", "@id": `${site.url}/#organization`, name: site.name, url: site.url },
+    ...(c.photo.src ? { image: c.photo.src } : {}),
+    ...(c.modules.length ? { syllabusSections: c.modules.map((m) => ({ "@type": "Syllabus", name: m.title, ...(m.description ? { description: m.description } : {}) })) } : {}),
   };
 }
 

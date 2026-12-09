@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Anek_Bangla } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { StickyContact } from "@/components/StickyContact";
-import { Header } from "@/components/Header";
+import { Header, type CourseMenu } from "@/components/Header";
+import { courseTypes, getCourses } from "@/lib/cms";
 import { PageLoader } from "@/components/PageLoader";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { SmoothScroll } from "@/components/SmoothScroll";
@@ -31,7 +32,24 @@ export const viewport: Viewport = {
   themeColor: "#04004c",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+/** "Courses" dropdown in the header: one entry per course type that has active courses (from Django). */
+async function courseMenu(): Promise<CourseMenu> {
+  const { professional, shortTerm } = await getCourses();
+  return [
+    { ...courseTypes.professional, list: professional },
+    { ...courseTypes.short_term, list: shortTerm },
+  ]
+    .filter((t) => t.list.length > 0)
+    .map((t) => ({
+      type: t.label,
+      href: t.href,
+      blurb: t.blurb,
+      courses: t.list.map((c) => ({ title: c.title, href: `/courses/${c.slug}` })),
+    }));
+}
+
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const menu = await courseMenu();
   return (
     // suppressHydrationWarning: browser extensions (e.g. GitMind, Grammarly, dark-mode tools) add attributes
     // to <html> before React loads. This only silences attribute diffs on this one element, not its children.
@@ -48,7 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Header />
+        <Header courseMenu={menu} />
         <main className="flex-1">
           {children}
         </main>
