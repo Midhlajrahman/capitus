@@ -65,7 +65,7 @@ export async function CourseTypePage({ type }: { type: CourseType }) {
       />
 
       <section aria-labelledby="type-courses-title" className="py-12 sm:py-16 lg:py-20">
-        <div className="mx-auto w-full px-8 sm:px-14 lg:px-16">
+        <div className="mx-auto w-full px-4 sm:px-14 lg:px-16">
           <h2 id="type-courses-title" className="sr-only">
             {t.label}
           </h2>

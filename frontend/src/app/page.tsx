@@ -3,13 +3,13 @@ import { About } from "@/components/home/About";
 import { Blog } from "@/components/home/Blog";
 import { Courses } from "@/components/home/Courses";
 import { Faq } from "@/components/home/Faq";
-import { Gallery } from "@/components/home/Gallery";
-import { Hero } from "@/components/home/Hero";
+import { GallerySection } from "@/components/home/GallerySection";
+import { HeroEditorial } from "@/components/home/HeroEditorial";
 import { ShortTerm } from "@/components/home/ShortTerm";
 import { Steps } from "@/components/home/Steps";
-import { Testimonials } from "@/components/home/Testimonials";
+import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { WhyChoose } from "@/components/home/WhyChoose";
-import { faqJsonLd, organizationJsonLd, serializeJsonLd, websiteJsonLd } from "@/lib/jsonld";
+import { organizationJsonLd, serializeJsonLd, websiteJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   title: { absolute: "CA, ACCA & CMA Coaching Institute in Calicut, Kerala | Capitus" },
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  const jsonLd = [organizationJsonLd(), websiteJsonLd(), faqJsonLd()];
+  const jsonLd = [organizationJsonLd(), websiteJsonLd()];
   return (
     <>
       {jsonLd.map((data, i) => (
@@ -30,15 +30,16 @@ export default function HomePage() {
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(data) }}
         />
       ))}
-      <Hero />
+      {/* previous photo-slider hero: <Hero /> from "@/components/home/Hero" */}
+      <HeroEditorial />
       <About />
       <WhyChoose />
       <Courses />
       <Steps />
       <ShortTerm />
-      <Gallery />
-      <Testimonials />
-      <Faq />
+      <GallerySection />
+      <TestimonialsSection />
+      <Faq jsonLd />
       <Blog />
     </>
   );

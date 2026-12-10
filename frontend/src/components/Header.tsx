@@ -160,7 +160,7 @@ function HeaderBar({ pathname, courseMenu }: { pathname: string | null; courseMe
   }`;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 sm:px-4">
+    <header className="fixed inset-x-0 top-0 z-50 sm:px-4">
       <div
         className={`relative rounded-b-[2rem] border border-t-0 transition-[background-color,border-color,box-shadow,padding] ${ease} ${
           solid
@@ -169,7 +169,7 @@ function HeaderBar({ pathname, courseMenu }: { pathname: string | null; courseMe
         }`}
       >
         <div
-          className={`flex items-center justify-between gap-3 px-5 transition-[height] sm:px-10 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-12 ${ease} ${
+          className={`flex items-center justify-between gap-3 px-4 transition-[height] sm:px-10 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-12 ${ease} ${
             solid ? "h-[4.75rem] lg:h-[5.25rem]" : "h-14"
           }`}
         >

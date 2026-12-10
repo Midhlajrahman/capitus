@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { Eyebrow } from "../Eyebrow";
-import { faqs } from "@/lib/content";
+import { sectionTitle } from "../SectionHead";
+import { getFaqs } from "@/lib/cms";
+import { faqJsonLd, serializeJsonLd } from "@/lib/jsonld";
 import { site, whatsappHref } from "@/lib/site";
 import { MailIcon, PhoneIcon, PlusIcon, WhatsAppIcon } from "../icons";
 
@@ -8,17 +10,28 @@ import { MailIcon, PhoneIcon, PlusIcon, WhatsAppIcon } from "../icons";
  * FAQ: sticky intro + "still have questions" card on the left, numbered accordion on the right.
  * Native <details name="faq"> = exclusive accordion with no JS; content stays in the HTML for SEO.
  * Opening animates via ::details-content where supported (see .faq-item in globals.css).
+ * Questions come from Django admin (FAQs) via getFaqs(); with none active the section is hidden.
+ * `jsonLd` adds FAQPage structured data built from the same questions (use it on one page only: the home page).
  */
-export function Faq() {
+export async function Faq({ jsonLd = false }: { jsonLd?: boolean } = {}) {
+  const faqs = await getFaqs();
+  if (faqs.length === 0) return null;
   return (
     <section id="faq" aria-labelledby="faq-title" className="pb-12 sm:pb-16 lg:pb-20">
-      <div className="mx-auto grid w-full gap-10 px-8 sm:px-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:px-16">
+      {jsonLd && (
+        <script
+          type="application/ld+json"
+          // Server-generated from the admin's FAQs; serializeJsonLd escapes "<".
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd(faqs)) }}
+        />
+      )}
+      <div className="mx-auto grid w-full gap-10 px-4 sm:px-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:px-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Eyebrow>FAQ</Eyebrow>
-          <h2 id="faq-title" className="mt-4 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          <h2 id="faq-title" className={`mt-4 text-ink ${sectionTitle}`}>
             Questions students <span className="text-secondary">ask us most</span>
           </h2>
-          <p className="mt-3 max-w-md text-sm leading-relaxed text-muted sm:text-base">
+          <p className="mt-3 max-w-md text-[15px] leading-relaxed text-pretty text-muted sm:text-base">
             Got questions about CA, ACCA or CMA coaching in Calicut? Start here — and if your question isn&apos;t
             listed, our counsellors are happy to help.
           </p>
@@ -80,7 +93,7 @@ export function Faq() {
         <div className="space-y-3">
           {faqs.map((f, i) => (
             <details
-              key={f.q}
+              key={`${i}-${f.q}`}
               name="faq"
               open={i === 0}
               className="faq-item group rounded-[1.25rem] bg-white ring-1 ring-line transition-[background-color,box-shadow] duration-300 hover:ring-secondary/40 open:bg-brand-soft/60 open:ring-secondary/30"

@@ -1,6 +1,7 @@
 import io
 import shutil
 import tempfile
+from pathlib import Path
 from unittest import mock
 
 from django.core.exceptions import ValidationError
@@ -227,6 +228,12 @@ class EnquiryApiTests(TestCase):
         e = self.Enquiry.objects.get()
         self.assertEqual((e.name, e.course_title, e.message, e.status), ("Asha K", "CA Coaching", "Fees?", "new"))
 
+    def test_general_enquiry_from_contact_page_needs_no_course(self):
+        res = self.post({"name": "Ravi", "phone": "9847012345", "course": None, "message": "Batch timings?"})
+        self.assertEqual(res.status_code, 201)
+        e = self.Enquiry.objects.get()
+        self.assertEqual((e.course, e.course_title, str(e)), (None, "", "Ravi – general"))
+
     def test_rejects_bad_phone_name_email_and_inactive_course(self):
         res = self.post({"name": "A", "phone": "12ab", "email": "nope", "course": "old"})
         self.assertEqual(res.status_code, 400)
@@ -253,3 +260,190 @@ class EnquiryApiTests(TestCase):
         for i in range(5):
             self.assertEqual(self.post(ok, **{"X-Client-IP": f"3.3.3.{i}"}).status_code, 201)
         self.assertEqual(self.post(ok, **{"X-Client-IP": "4.4.4.4"}).status_code, 429)
+
+
+@override_settings(MEDIA_ROOT=MEDIA, FRONTEND_REVALIDATE_URL="", REVALIDATE_SECRET="")
+class GalleryApiTests(TestCase):
+    def setUp(self):
+        from .models import Gallery
+
+        self.Gallery = Gallery
+
+    def add(self, **kw):
+        data = {"title": "Classroom", "image": make_image("g.jpg"), "image_alt": "Students in a classroom at Capitus"}
+        data.update(kw)
+        return self.Gallery.objects.create(**data)
+
+    def test_active_photos_in_order_with_alt_and_size(self):
+        self.add(title="Second", order=2)
+        self.add(title="First", order=1)
+        self.add(title="Hidden", order=0, is_active=False)
+        data = self.client.get("/api/v1/gallery/").json()
+        self.assertEqual([p["title"] for p in data], ["First", "Second"])
+        img = data[0]["image"]
+        self.assertTrue(img["url"].startswith("http://testserver/media/gallery/"))
+        self.assertEqual((img["width"], img["height"], img["alt"]), (64, 32, "Students in a classroom at Capitus"))
+
+    def test_title_image_and_description_required(self):
+        with self.assertRaises(ValidationError) as ctx:
+            self.Gallery().full_clean()
+        self.assertTrue({"title", "image", "image_alt"} <= set(ctx.exception.message_dict))
+
+    def test_read_only(self):
+        self.assertEqual(self.client.post("/api/v1/gallery/", {}).status_code, 405)
+
+    @override_settings(FRONTEND_REVALIDATE_URL="http://frontend/api/revalidate", REVALIDATE_SECRET="s3cret")
+    def test_save_revalidates_gallery(self):
+        with mock.patch("content.revalidate.threading.Thread") as thread:
+            with self.captureOnCommitCallbacks(execute=True):
+                self.add()
+        self.assertEqual(thread.call_args.kwargs["args"], (["gallery"],))
+
+
+@override_settings(MEDIA_ROOT=MEDIA, FRONTEND_REVALIDATE_URL="", REVALIDATE_SECRET="")
+class TestimonialApiTests(TestCase):
+    def setUp(self):
+        from .models import Testimonial
+
+        self.Testimonial = Testimonial
+
+    def test_active_reviews_in_order_with_photo_url(self):
+        self.Testimonial.objects.create(name="B", quote="Two", order=2)
+        self.Testimonial.objects.create(name="A", quote="One", order=1, photo=make_image("a.jpg"), rating=5)
+        self.Testimonial.objects.create(name="Hidden", quote="x", order=0, is_active=False)
+        data = self.client.get("/api/v1/testimonials/").json()
+        self.assertEqual([t["name"] for t in data], ["A", "B"])
+        self.assertTrue(data[0]["photo"].startswith("http://testserver/media/testimonials/"))
+        self.assertEqual((data[0]["rating"], data[1]["photo"], data[1]["designation"]), (5, None, "Student"))
+
+    def test_rating_must_be_1_to_5(self):
+        with self.assertRaises(ValidationError):
+            self.Testimonial(name="A", quote="x", rating=6).full_clean()
+
+    def test_read_only(self):
+        self.assertEqual(self.client.post("/api/v1/testimonials/", {}).status_code, 405)
+
+    def test_import_adds_once_and_keeps_admin_edits(self):
+        from django.core.management import call_command
+
+        photos = tempfile.mkdtemp()
+        try:
+            call_command("import_testimonials", photos=Path(photos), stdout=io.StringIO())
+            self.assertEqual(self.Testimonial.objects.count(), 12)
+            first = self.Testimonial.objects.order_by("order").first()
+            first.quote = "Edited in admin"
+            first.save()
+            call_command("import_testimonials", photos=Path(photos), stdout=io.StringIO())
+            self.assertEqual(self.Testimonial.objects.count(), 12)
+            self.assertEqual(self.Testimonial.objects.get(pk=first.pk).quote, "Edited in admin")
+        finally:
+            shutil.rmtree(photos, ignore_errors=True)
+
+
+@override_settings(FRONTEND_REVALIDATE_URL="", REVALIDATE_SECRET="")
+class FaqApiTests(TestCase):
+    def setUp(self):
+        from .models import Faq
+
+        self.Faq = Faq
+
+    def test_seeded_with_the_sites_questions(self):
+        self.assertEqual(self.Faq.objects.count(), 6)
+        self.assertEqual(self.Faq.objects.first().question, "Which course is right for me: CA, ACCA or CMA?")
+
+    def test_active_faqs_in_order(self):
+        self.Faq.objects.all().delete()
+        self.Faq.objects.create(question="Second?", answer="B", order=2)
+        self.Faq.objects.create(question="First?", answer="A", order=1)
+        self.Faq.objects.create(question="Hidden?", answer="x", order=0, is_active=False)
+        data = self.client.get("/api/v1/faqs/").json()
+        self.assertEqual([f["question"] for f in data], ["First?", "Second?"])
+        self.assertEqual(set(data[0]), {"id", "question", "answer"})
+
+    def test_saving_revalidates_the_faq_tag(self):
+        with mock.patch("content.signals.revalidate") as revalidate, self.captureOnCommitCallbacks(execute=True):
+            self.Faq.objects.create(question="Q?", answer="A")
+        revalidate.assert_called_once_with(("faqs",))
+
+    def test_read_only(self):
+        self.assertEqual(self.client.post("/api/v1/faqs/", {}).status_code, 405)
+
+
+@override_settings(MEDIA_ROOT=MEDIA, FRONTEND_REVALIDATE_URL="", REVALIDATE_SECRET="")
+class BlogApiTests(TestCase):
+    def setUp(self):
+        from .models import BlogPost
+
+        self.BlogPost = BlogPost
+
+    def make(self, slug, **kw):
+        data = {"title": slug.title(), "slug": slug, "topic": "ACCA", "excerpt": "Short.", "body": "<h2>Hi</h2><p>Text.</p>"}
+        data.update(kw)
+        return self.BlogPost.objects.create(image=make_image(f"{slug}.jpg"), **data)
+
+    def test_list_newest_first_without_article_text(self):
+        from datetime import date
+
+        self.make("older", published_at=date(2025, 1, 1))
+        self.make("newer", published_at=date(2026, 1, 1))
+        self.make("hidden", is_active=False)
+        data = self.client.get("/api/v1/blog/").json()
+        self.assertEqual([p["slug"] for p in data], ["newer", "older"])
+        self.assertNotIn("body", data[0])
+        self.assertEqual((data[0]["image"]["width"], data[0]["image"]["height"]), (64, 32))
+        self.assertTrue(data[0]["image"]["url"].startswith("http://testserver/media/blog/"))
+
+    def test_detail_has_article_and_hides_inactive(self):
+        self.make("post", seo_title="SEO")
+        self.make("draft", is_active=False)
+        data = self.client.get("/api/v1/blog/post/").json()
+        self.assertEqual((data["body"], data["seo_title"]), ("<h2>Hi</h2><p>Text.</p>", "SEO"))
+        self.assertEqual(self.client.get("/api/v1/blog/draft/").status_code, 404)
+
+    def test_article_html_is_cleaned_on_save(self):
+        post = self.make(
+            "post",
+            body='<h2 style="color:red" onclick="x()">Hi</h2><script>alert(1)</script><h1>Big</h1>'
+            '<p><a href="javascript:alert(1)">bad</a> <a href="/courses/acca">ok</a> <img src="x.png"></p>'
+            "<table><tbody><tr><td>cell</td></tr></tbody></table>",
+        )
+        post.refresh_from_db()
+        self.assertEqual(
+            post.body,
+            "<h2>Hi</h2>Big<p><a>bad</a> <a href=\"/courses/acca\">ok</a> </p>"
+            "<table><tbody><tr><td>cell</td></tr></tbody></table>",
+        )
+
+    def test_saving_revalidates_the_blog_tag(self):
+        with mock.patch("content.signals.revalidate") as revalidate, self.captureOnCommitCallbacks(execute=True):
+            self.make("post")
+        revalidate.assert_called_once_with(("blog",))
+
+    def test_import_adds_once_and_keeps_admin_edits(self):
+        from django.core.management import call_command
+
+        images = Path(tempfile.mkdtemp())
+        try:
+            posts = __import__("json").loads(
+                (Path(__file__).parent / "management" / "commands" / "data" / "blog_posts.json").read_text(encoding="utf-8")
+            )
+            for p in posts:
+                Image.new("RGB", (40, 25), "navy").save(images / p["image"])
+            call_command("import_blog", images=images, stdout=io.StringIO())
+            self.assertEqual(self.BlogPost.objects.count(), len(posts))
+            first = self.BlogPost.objects.get(slug=posts[0]["slug"])
+            first.title = "Edited"
+            first.save()
+            call_command("import_blog", images=images, stdout=io.StringIO())
+            self.assertEqual(self.BlogPost.objects.count(), len(posts))
+            self.assertEqual(self.BlogPost.objects.get(slug=posts[0]["slug"]).title, "Edited")
+        finally:
+            shutil.rmtree(images, ignore_errors=True)
+
+    def test_admin_pages_load(self):
+        from django.contrib.auth import get_user_model
+
+        self.client.force_login(get_user_model().objects.create_superuser("admin", "a@example.com", "x"))
+        post = self.make("post")
+        for url in ("/admin/content/blogpost/", "/admin/content/blogpost/add/", f"/admin/content/blogpost/{post.pk}/change/"):
+            self.assertEqual(self.client.get(url).status_code, 200, url)

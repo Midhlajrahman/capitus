@@ -1,7 +1,10 @@
+
 from django.core.exceptions import ValidationError
 from django.core.files.images import get_image_dimensions
 from django.core.validators import FileExtensionValidator
 from django.db import models
+from django.utils import timezone
+from django_prose_editor.fields import ProseEditorField
 
 from .validators import validate_course_slug, validate_image_size
 
@@ -73,6 +76,39 @@ class HeroBanner(BaseModel):
 
     def __str__(self):
         return f"{self.title} {self.highlight}".strip()
+
+
+class Brochure(BaseModel):
+    """The single brochure linked from the home page hero."""
+
+    revalidate_tags = ("brochure",)
+
+    file = models.FileField(
+        upload_to="brochure/",
+        blank=True,
+        validators=[FileExtensionValidator(["pdf"])],
+        help_text="Upload the current brochure PDF. When provided, this file replaces the external PDF link below.",
+    )
+    external_url = models.URLField(
+        blank=True,
+        help_text="Optional PDF URL used until a brochure file is uploaded.",
+    )
+
+    class Meta:
+        verbose_name = "Brochure"
+        verbose_name_plural = "Brochure"
+
+    def save(self, *args, **kwargs):
+        # This is a site-wide singleton, edited in place from the admin.
+        self.pk = 1
+        super().save(*args, **kwargs)
+
+    @property
+    def url(self):
+        return self.file.url if self.file else self.external_url
+
+    def __str__(self):
+        return "Website brochure"
 
 
 class CourseCategory(BaseModel):
@@ -277,3 +313,170 @@ class Enquiry(models.Model):
 
     def __str__(self):
         return f"{self.name} – {self.course_title or 'general'}"
+
+
+class Gallery(BaseModel):
+    """One photo in the "Campus life" gallery (home and About pages), shown in `order` (lowest first)."""
+
+    revalidate_tags = ("gallery",)
+
+    title = models.CharField(max_length=60, help_text="Short caption shown on the photo, e.g. “Classroom”.")
+    image = models.ImageField(
+        upload_to="gallery/",
+        validators=IMAGE_VALIDATORS,
+        help_text="Real Capitus photo, at least 1600 px wide (JPG, PNG or WebP, max 5 MB).",
+    )
+    image_alt = models.CharField(
+        "photo description",
+        max_length=150,
+        help_text="Describe the photo for screen readers and Google, e.g. “ACCA students in a classroom at Capitus”.",
+    )
+    image_width = models.PositiveIntegerField(null=True, blank=True, editable=False)
+    image_height = models.PositiveIntegerField(null=True, blank=True, editable=False)
+    order = models.PositiveIntegerField(default=0, help_text="Photos are shown from the lowest number.")
+
+    class Meta:
+        ordering = ("order", "id")
+        verbose_name = "Gallery photo"
+        verbose_name_plural = "Gallery"
+
+    def save(self, *args, **kwargs):
+        measure_image(self, "image", "image_width", "image_height")
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.title
+
+
+class Testimonial(BaseModel):
+    """A student review for "What our students say" (home and About pages), shown in `order`.
+    Publish only real reviews, with the student's consent."""
+
+    revalidate_tags = ("testimonials",)
+
+    name = models.CharField("student name", max_length=80)
+    designation = models.CharField(
+        max_length=80,
+        default="Student",
+        help_text="Shown under the name, e.g. “Student”, “ACCA student” or “CMA USA · 2025 batch”.",
+    )
+    quote = models.TextField("review", max_length=1500, help_text="The student’s own words.")
+    title = models.CharField(
+        "headline", max_length=100, blank=True, help_text="Optional short headline in the student’s words."
+    )
+    rating = models.PositiveSmallIntegerField(
+        null=True,
+        blank=True,
+        choices=[(n, f"{n} ★") for n in range(1, 6)],
+        help_text="Only the student’s own star rating. Leave empty if they did not give one.",
+    )
+    photo = models.ImageField(
+        upload_to="testimonials/",
+        blank=True,
+        validators=IMAGE_VALIDATORS,
+        help_text="Optional square photo (with consent). Without one, the first letter of the name is shown.",
+    )
+    order = models.PositiveIntegerField(default=0, help_text="Reviews are shown from the lowest number.")
+
+    class Meta:
+        ordering = ("order", "id")
+        verbose_name = "Testimonial"
+        verbose_name_plural = "Testimonials"
+
+    def __str__(self):
+        return self.name
+
+
+class Faq(BaseModel):
+    """A site-wide question for the FAQ section (home, contact and course listing pages), shown in `order`.
+    Questions about one course go on that course's page instead (Courses → the course → FAQs)."""
+
+    revalidate_tags = ("faqs",)
+
+    question = models.CharField(max_length=200)
+    answer = models.TextField(max_length=2000, help_text="Plain text. Keep it short and accurate.")
+    order = models.PositiveIntegerField(default=0, help_text="Questions are shown from the lowest number.")
+
+    class Meta:
+        ordering = ("order", "id")
+        verbose_name = "FAQ"
+        verbose_name_plural = "FAQs"
+
+    def __str__(self):
+        return self.question
+
+
+#: What the blog editor offers. The same list is the allowlist for the HTML saved (everything else is removed),
+#: so the website can show the article as is.
+BLOG_EDITOR = {
+    "Bold": True,
+    "Italic": True,
+    "Underline": True,
+    "Heading": {"levels": [2, 3, 4]},
+    "BulletList": True,
+    "OrderedList": True,
+    "ListItem": True,
+    "Blockquote": True,
+    "HorizontalRule": True,
+    "HardBreak": True,
+    "Link": {"protocols": ["http", "https", "mailto", "tel"]},
+    "Table": True,
+    "TableRow": True,
+    "TableHeader": True,
+    "TableCell": True,
+}
+
+
+class BlogPost(BaseModel):
+    """An article for the blog (/blog and /blog/<slug>), newest first. The latest three are shown on the home page."""
+
+    revalidate_tags = ("blog",)
+
+    title = models.CharField(max_length=200)
+    slug = models.SlugField(
+        max_length=120, unique=True, help_text="Used in the web address (/blog/…). Letters, numbers, hyphens."
+    )
+    topic = models.CharField(max_length=40, help_text="Short tag on the card, e.g. “CMA USA” or “Career paths”.")
+    excerpt = models.TextField(
+        max_length=300, help_text="One or two sentences shown on the card (and in Google if the SEO description is empty)."
+    )
+    body = ProseEditorField(
+        "article",
+        extensions=BLOG_EDITOR,
+        sanitize=True,
+        help_text="Use “Heading 2” for sections and “Heading 3/4” inside them. Links to this site can be "
+        "written as /courses/acca; links to other sites as https://…",
+    )
+    image = models.ImageField(
+        "featured image",
+        upload_to="blog/",
+        validators=IMAGE_VALIDATORS,
+        help_text="Landscape, about 1200 × 750 px (JPG, PNG or WebP, max 5 MB). Shown whole, not cropped.",
+    )
+    image_alt = models.CharField(
+        "image description",
+        max_length=150,
+        blank=True,
+        help_text="Describe the image for screen readers and Google. Empty = the article title.",
+    )
+    image_width = models.PositiveIntegerField(null=True, blank=True, editable=False)
+    image_height = models.PositiveIntegerField(null=True, blank=True, editable=False)
+    published_at = models.DateField("published", default=timezone.localdate, help_text="Shown on the article. Newest first.")
+    seo_title = models.CharField(max_length=70, blank=True, help_text="Browser tab / Google title (max 70). Empty = title.")
+    seo_description = models.CharField(
+        max_length=160, blank=True, help_text="Google description (max 160). Empty = excerpt."
+    )
+
+    class Meta:
+        ordering = ("-published_at", "-id")
+        verbose_name = "Blog post"
+        verbose_name_plural = "Blog posts"
+
+    def save(self, *args, **kwargs):
+        measure_image(self, "image", "image_width", "image_height")
+        # Clean the HTML on every save (the admin form does too), so nothing outside BLOG_EDITOR is ever stored.
+        self.body = self._meta.get_field("body").sanitize(self.body or "")
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.title

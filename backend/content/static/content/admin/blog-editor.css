@@ -1,0 +1,18 @@
+/* Blog article editor: the admin theme styles every h2/h3 inside a form section as a white section title.
+   Show headings in the editor as normal dark headings, close to how they look on the website. */
+.prose-editor .ProseMirror h2,
+.prose-editor .ProseMirror h3,
+.prose-editor .ProseMirror h4 {
+  color: var(--body-fg, #333) !important;
+  background: none !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  font-weight: 700 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+.prose-editor .ProseMirror h2 { font-size: 1.45em !important; }
+.prose-editor .ProseMirror h3 { font-size: 1.2em !important; }
+.prose-editor .ProseMirror h4 { font-size: 1.05em !important; }
+.prose-editor .ProseMirror { min-height: 24rem; font-size: 15px; line-height: 1.6; }
+.prose-editor .ProseMirror table th { background: var(--darkened-bg, #f5f6fc) !important; }

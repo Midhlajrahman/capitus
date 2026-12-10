@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { Course, CourseIcon } from "@/lib/cms";
 import { site } from "@/lib/site";
-import { Eyebrow } from "../Eyebrow";
+import { SectionHead } from "../SectionHead";
 import { ArrowRightIcon, BookIcon, BriefcaseIcon, CalculatorIcon, ChartIcon, FileIcon, GlobeIcon, PhoneIcon } from "../icons";
 
 const iconFor: Record<CourseIcon, typeof BookIcon> = {
@@ -23,20 +23,14 @@ const iconFor: Record<CourseIcon, typeof BookIcon> = {
 export function ShortTermList({ courses, categories }: { courses: Course[]; categories: string[] }) {
   return (
     <section id="short-term-courses" aria-labelledby="short-term-title" className="pb-12 sm:pb-16 lg:pb-20">
-      <div className="mx-auto w-full px-8 sm:px-14 lg:px-16">
+      <div className="mx-auto w-full px-4 sm:px-14 lg:px-16">
         {/* header */}
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <Eyebrow>Skill courses</Eyebrow>
-            <h2 id="short-term-title" className="mt-4 max-w-xl font-display text-3xl font-semibold tracking-tight text-ink sm:text-5xl">
-              Short-term Accounting Courses in <span className="text-secondary">Calicut</span>
-            </h2>
-          </div>
-          <p className="text-muted lg:col-span-5">
-            Specialized short-term accounting courses designed to help students and job seekers build practical
-            accounting skills and improve career opportunities in today&apos;s competitive market.
-          </p>
-        </div>
+        <SectionHead
+          id="short-term-title"
+          eyebrow="Skill courses"
+          title={<>Short-term Accounting Courses in <span className="text-secondary">Calicut</span></>}
+          description="Specialized short-term accounting courses designed to help students and job seekers build practical accounting skills and improve career opportunities in today's competitive market."
+        />
 
         <div className="mt-8 sm:mt-10">
           <ShortTermGrid courses={courses} categories={categories} />
@@ -130,7 +124,7 @@ export function ShortTermGrid({ courses, categories }: { courses: Course[]; cate
           </div>
           <div className="mt-6 flex flex-wrap gap-2">
             <Link
-              href="#contact"
+              href="/contact"
               className="group inline-flex items-center gap-3 rounded-full bg-accent py-1.5 pl-4 pr-1.5 text-sm font-semibold text-brand-dark transition hover:bg-accent-dark"
             >
               Talk to a counsellor

@@ -1,17 +1,11 @@
 import Link from "next/link";
 import { getCourses } from "@/lib/cms";
-import { heroResults, heroStats, photos } from "@/lib/content";
+import { aboutCopy, heroResults, heroStats, photos } from "@/lib/content";
 import { site } from "@/lib/site";
 import { Eyebrow } from "../Eyebrow";
 import { ArrowRightIcon, BookIcon, ChartIcon, PhoneIcon, ShieldCheckIcon, UsersIcon } from "../icons";
 import { ImageSlot } from "../ImageSlot";
 import { CountUp } from "./CountUp";
-
-/** Approved "Who we are" copy, verbatim. */
-const STATEMENT =
-  "At Capitus Global Business School, we are committed to shaping the future of aspiring finance and accounting professionals through industry-focused education and expert mentorship. Recognized as the Best CA, CMA (USA & IND), ACCA Institute in Calicut, Kerala, Capitus has become a trusted destination for students seeking globally recognized professional accounting qualifications.";
-const DETAIL =
-  "With a strong academic foundation and a career-oriented approach, Capitus offers comprehensive coaching for prestigious courses, including Chartered Accountancy (CA), Association of Chartered Certified Accountants (ACCA), Certified Management Accountant CMA, CMA USA, and CMA IND. In addition, we provide specialized short-term accounting courses designed to help students and job seekers build practical accounting skills and improve career opportunities in today's competitive market.";
 
 const isReady = (v: string) => !v.startsWith("[");
 
@@ -44,11 +38,11 @@ export async function About() {
       ? [{ key: "short-term", href: "/courses/short-term", title: "Short-term Accounting Courses" }]
       : []),
   ];
-  const words = STATEMENT.split(" ");
+  const words = aboutCopy.statement.split(" ");
 
   return (
     <section id="about" aria-labelledby="about-title" className="relative pb-12 pt-6 sm:pb-16 sm:pt-10 lg:pb-20">
-      <div className="mx-auto w-full px-8 sm:px-14 lg:px-16">
+      <div className="mx-auto w-full px-4 sm:px-14 lg:px-16">
         {/* 1 ── statement */}
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-3">
@@ -71,9 +65,8 @@ export async function About() {
 
         {/* 2 ── photo + detail */}
         <div className="mt-12 grid items-stretch gap-10 sm:mt-14 lg:grid-cols-12 lg:gap-14">
-          <div data-reveal="clip" className="relative h-80 overflow-hidden rounded-[2rem] sm:h-[28rem] lg:col-span-6 lg:h-auto lg:min-h-[32rem]">
-            {/* taller than the frame so it can drift (parallax) */}
-            <div data-parallax="0.1" className="absolute inset-x-0 -inset-y-[12%]">
+          <div data-reveal className="relative h-80 overflow-hidden rounded-[2rem] sm:h-[28rem] lg:col-span-6 lg:h-auto lg:min-h-[32rem]">
+            <div className="absolute inset-0">
               <ImageSlot photo={main} sizes="(min-width: 1024px) 50vw, 100vw" />
             </div>
             <div aria-hidden className="absolute inset-0 bg-linear-to-t from-brand-dark/60 via-transparent to-transparent" />
@@ -90,7 +83,7 @@ export async function About() {
 
           <div className="flex flex-col lg:col-span-6">
             <p data-reveal className="leading-relaxed text-muted">
-              {DETAIL}
+              {aboutCopy.detail}
             </p>
 
             <ol aria-label="Programmes we coach" className="mt-8 border-b border-line">
@@ -116,7 +109,7 @@ export async function About() {
 
             <div data-reveal className="mt-auto flex flex-col gap-6 pt-9 sm:flex-row sm:items-center sm:gap-8">
               <Link
-                href="#courses"
+                href="/courses/professional"
                 className="group inline-flex w-fit items-center gap-5 rounded-full bg-brand py-1.5 pl-6 pr-1.5 font-semibold text-white transition hover:bg-brand-dark"
               >
                 Explore Courses

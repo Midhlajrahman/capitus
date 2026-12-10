@@ -9,8 +9,7 @@ import { ShieldCheckIcon } from "../icons";
 /**
  * Hero slider (slides come from Django admin). Split into pieces that share state through context so the
  * server-rendered Hero keeps its layout: <HeroSliderProvider> wraps the card, <HeroBackgrounds> crossfades
- * the photos, <HeroText> stacks every slide's text in one grid cell (no height jump) and replays the
- * word-by-word title animation on the active slide, <HeroControls> shows progress bars + pause.
+ * the photos, <HeroText> stacks every slide's text in one grid cell (no height jump) and fades in the active slide's text, <HeroControls> shows progress bars + pause.
  * Autoplay starts after the page loader, pauses on hover / keyboard focus / hidden tab / pause button.
  * With a single slide it renders exactly like a static hero (no controls, no timer).
  */
@@ -111,7 +110,7 @@ export function HeroBackgrounds({ slides }: { slides: HeroSlide[] }) {
               fill
               sizes="100vw"
               {...(i === 0 ? { preload: true } : { loading: "lazy" as const })}
-              className="animate-hero-photo object-cover will-change-transform"
+              className="object-cover"
             />
           ) : (
             <>
@@ -148,10 +147,6 @@ export function HeroText({ slides }: { slides: HeroSlide[] }) {
     >
       {slides.map((s, i) => {
         const on = i === active;
-        const words = [
-          ...s.title.split(/\s+/).filter(Boolean).map((t) => ({ t, hl: false })),
-          ...s.highlight.split(/\s+/).filter(Boolean).map((t) => ({ t, hl: true })),
-        ];
         const Title = i === 0 ? "h1" : "p"; // one H1 for SEO: the first slide's title
         return (
           <div
@@ -167,32 +162,21 @@ export function HeroText({ slides }: { slides: HeroSlide[] }) {
                 className={`inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 py-1 pl-1 pr-3.5 text-xs font-medium backdrop-blur-md sm:text-sm ${on ? "animate-fade-up" : ""}`}
               >
                 <span className="relative grid h-6 w-6 place-items-center rounded-full bg-secondary text-white">
-                  <span aria-hidden className="absolute inset-0 animate-ping-soft rounded-full bg-secondary/70" />
-                  <ShieldCheckIcon className="relative h-3.5 w-3.5" />
+                                    <ShieldCheckIcon className="relative h-3.5 w-3.5" />
                 </span>
                 {s.badge}
               </p>
             )}
             <Title
               id={i === 0 ? "hero-title" : undefined}
-              className="mt-5 font-display text-[2.1rem] font-medium leading-[1.1] tracking-[-0.02em] [text-wrap:balance] sm:text-[2.75rem] lg:text-[3.25rem]"
+              className={`mt-4 font-display text-[1.85rem] font-medium leading-[1.12] sm:mt-5 tracking-[-0.02em] [text-wrap:balance] sm:text-[2.75rem] lg:text-[3.25rem] ${on ? "animate-fade-up [animation-delay:150ms]" : ""}`}
             >
-              {words.map((w, j) => (
-                <span key={j}>
-                  <span className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-top">
-                    <span
-                      className={`inline-block ${on ? "animate-word-up" : ""}`}
-                      style={on ? { animationDelay: `${100 + j * 70}ms` } : undefined}
-                    >
-                      {w.hl ? <span className="text-shine animate-shine [animation-delay:1.6s]">{w.t}</span> : w.t}
-                    </span>
-                  </span>{" "}
-                </span>
-              ))}
+              {s.title}{" "}
+              {s.highlight && <span className="text-secondary-light">{s.highlight}</span>}
             </Title>
             {s.description && (
               <p
-                className={`mt-5 max-w-lg text-[15px] leading-relaxed text-white/80 sm:text-base ${on ? "animate-fade-up [animation-delay:600ms]" : ""}`}
+                className={`mt-4 line-clamp-3 max-w-lg text-[15px] leading-relaxed text-white/80 sm:mt-5 sm:line-clamp-none sm:text-base ${on ? "animate-fade-up [animation-delay:600ms]" : ""}`}
               >
                 {s.description}
               </p>
@@ -210,7 +194,7 @@ export function HeroControls() {
   if (count < 2) return null;
   return (
     <div
-      className="mt-7 flex animate-fade-up items-center gap-3 [animation-delay:850ms]"
+      className="mt-5 flex animate-fade-up items-center gap-3 sm:mt-7 [animation-delay:850ms]"
       onMouseEnter={() => setHold("hover", true)}
       onMouseLeave={() => setHold("hover", false)}
     >

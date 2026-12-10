@@ -1,12 +1,14 @@
-/** Small section label shown above every section heading (consistent rhythm across the site). */
+/**
+ * Small label above a section heading: a short rule, then the label in normal case.
+ * Deliberately quiet (no pill, no dot) so the heading below it leads.
+ */
 export function Eyebrow({ children, tone = "light" }: { children: React.ReactNode; tone?: "light" | "dark" }) {
+  const dark = tone === "dark";
   return (
     <p
-      className={`inline-flex w-fit items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] ${
-        tone === "dark" ? "bg-white/10 text-secondary-light ring-1 ring-white/15" : "bg-brand-soft text-secondary"
-      }`}
+      className={`inline-flex w-fit items-center gap-3 text-sm font-semibold ${dark ? "text-accent" : "text-secondary"}`}
     >
-      <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${tone === "dark" ? "bg-secondary-light" : "bg-secondary"}`} />
+      <span aria-hidden className={`eyebrow-line h-px w-8 ${dark ? "bg-accent/70" : "bg-secondary/60"}`} />
       {children}
     </p>
   );

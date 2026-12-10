@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { steps } from "@/lib/content";
 import { site } from "@/lib/site";
-import { Eyebrow } from "../Eyebrow";
+import { SectionHead } from "../SectionHead";
 import { ArrowRightIcon, AwardIcon, BookIcon, PhoneIcon, UsersIcon } from "../icons";
 
 const icons = [PhoneIcon, BookIcon, UsersIcon, AwardIcon];
@@ -16,19 +16,14 @@ const rise = ["lg:mt-36", "lg:mt-24", "lg:mt-12", "lg:mt-0"];
 export function Steps() {
   return (
     <section aria-labelledby="steps-title" className="pb-12 sm:pb-16 lg:pb-20">
-      <div className="mx-auto w-full px-8 sm:px-14 lg:px-16">
+      <div className="mx-auto w-full px-4 sm:px-14 lg:px-16">
         {/* header */}
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <Eyebrow>How it works</Eyebrow>
-            <h2 id="steps-title" className="mt-4 max-w-xl font-display text-3xl font-semibold tracking-tight text-ink sm:text-5xl">
-              Your Path to a Global Qualification in <span className="text-secondary">4 Steps</span>
-            </h2>
-          </div>
-          <p className="text-muted lg:col-span-5">
-            From your first conversation with us to exam day — a clear, guided journey towards CA, ACCA or CMA.
-          </p>
-        </div>
+        <SectionHead
+          id="steps-title"
+          eyebrow="How it works"
+          title={<>Your Path to a Global Qualification in <span className="text-secondary">4 Steps</span></>}
+          description="From your first conversation with us to exam day — a clear, guided journey towards CA, ACCA or CMA."
+        />
 
         {/* staircase */}
         <ol className="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4 lg:items-start">
@@ -110,7 +105,7 @@ export function Steps() {
               {site.phone.display}
             </a>
             <Link
-              href="#contact"
+              href="/contact"
               className="group inline-flex items-center gap-4 rounded-full bg-brand py-1.5 pl-5 pr-1.5 text-sm font-semibold text-white transition hover:bg-brand-dark"
             >
               Start step 1

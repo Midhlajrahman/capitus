@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getCourses } from "@/lib/cms";
 import { fullAddress, site, whatsappHref } from "@/lib/site";
+import { Eyebrow } from "./Eyebrow";
 import { ArrowRightIcon, ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "./icons";
 import { Logo } from "./Logo";
 
@@ -16,7 +17,7 @@ const explore = [
   { label: "About Us", href: "/about" },
   { label: "Insights", href: "/blog" },
   { label: "Contact Us", href: "/contact" },
-  { label: "Campus life", href: "/#gallery" },
+  { label: "Campus life", href: "/gallery" },
   { label: "FAQ", href: "/#faq" },
 ];
 
@@ -48,18 +49,15 @@ export async function Footer() {
   const year = await copyrightYear();
   const { professional, shortTerm } = await getCourses();
   return (
-    <footer id="contact" className="mx-auto w-full scroll-mt-24 p-3 sm:p-4">
-      <div className="relative isolate overflow-hidden rounded-[2rem] bg-brand-dark text-slate-300">
+    <footer id="contact" className="mx-auto w-full scroll-mt-24 pt-3 sm:p-4">
+      <div className="relative isolate overflow-hidden rounded-t-[1.75rem] bg-brand-dark text-slate-300 sm:rounded-[2rem]">
         <div aria-hidden className="bg-grid-light absolute inset-0 -z-10 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent_55%)]" />
         <div aria-hidden className="absolute -right-32 -top-32 -z-10 h-96 w-96 rounded-full bg-secondary/25 blur-3xl" />
 
         {/* CTA band */}
-        <div className="grid gap-8 border-b border-white/10 px-6 py-8 sm:px-10 sm:py-10 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:px-14">
+        <div className="grid gap-8 border-b border-white/10 px-4 py-8 sm:px-10 sm:py-10 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:px-14">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-accent ring-1 ring-white/15">
-              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
-              Get in touch
-            </p>
+            <Eyebrow tone="dark">Get in touch</Eyebrow>
             <h2 className="mt-4 max-w-2xl font-display text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl lg:text-4xl">
               Start your journey towards a <span className="text-accent">global accounting career</span>
             </h2>
@@ -88,8 +86,9 @@ export async function Footer() {
         </div>
 
         {/* columns */}
-        <div className="grid gap-8 px-6 py-9 sm:grid-cols-2 sm:px-10 lg:grid-cols-[1.35fr_0.8fr_1fr_1.5fr] lg:gap-12 lg:px-14">
-          <div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 px-4 py-9 sm:px-10 lg:grid-cols-[1.35fr_0.8fr_1fr_1.5fr] lg:gap-12 lg:px-14">
+          {/* phones: brand + contact take the full width, Explore and Courses share one row */}
+          <div className="col-span-2 sm:col-span-1">
             <Logo variant="light" className="h-9 w-auto" />
             <p className="mt-5 max-w-xs text-sm leading-relaxed">
               {site.name} offers coaching for CA, ACCA, CMA USA, CMA India and short-term accounting courses in Calicut,
@@ -150,7 +149,7 @@ export async function Footer() {
           </nav>
 
           {/* NAP — must match Google Business Profile exactly */}
-          <div>
+          <div className="col-span-2 sm:col-span-1">
             <h2 className="text-sm font-semibold text-white">Visit or contact us</h2>
             <address className="mt-4 space-y-3 not-italic">
               <ContactItem icon={<PinIcon className="h-4 w-4" />} label="Address">
@@ -196,7 +195,7 @@ export async function Footer() {
 
         {/* legal bar */}
         <div className="relative border-t border-white/10 bg-brand-dark/80 backdrop-blur">
-          <div className="flex flex-col gap-4 px-6 py-4 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-14">
+          <div className="flex flex-col gap-4 px-4 py-4 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-14">
             <p>
               © {year} {site.name}. All rights reserved.
             </p>

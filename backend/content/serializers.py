@@ -2,7 +2,19 @@ import re
 
 from rest_framework import serializers
 
-from .models import Course, CourseFaq, CourseHighlight, CourseModule, Enquiry, HeroBanner
+from .models import (
+    BlogPost,
+    Brochure,
+    Course,
+    CourseFaq,
+    CourseHighlight,
+    CourseModule,
+    Enquiry,
+    Faq,
+    Gallery,
+    HeroBanner,
+    Testimonial,
+)
 
 
 def image_data(field, width, height, request=None):
@@ -11,6 +23,21 @@ def image_data(field, width, height, request=None):
         return None
     url = request.build_absolute_uri(field.url) if request else field.url
     return {"url": url, "width": width, "height": height}
+
+
+class BrochureSerializer(serializers.ModelSerializer):
+    url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Brochure
+        fields = ("url",)
+
+    def get_url(self, obj):
+        url = obj.url
+        if not url:
+            return None
+        request = self.context.get("request")
+        return request.build_absolute_uri(url) if request and url.startswith("/") else url
 
 
 class HeroBannerSerializer(serializers.ModelSerializer):
@@ -24,6 +51,59 @@ class HeroBannerSerializer(serializers.ModelSerializer):
         return image_data(
             obj.background_image, obj.background_width, obj.background_height, self.context.get("request")
         )
+
+
+class GallerySerializer(serializers.ModelSerializer):
+    image = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Gallery
+        fields = ("id", "title", "image")
+
+    def get_image(self, obj):
+        data = image_data(obj.image, obj.image_width, obj.image_height, self.context.get("request"))
+        return {**data, "alt": obj.image_alt} if data else None
+
+
+class TestimonialSerializer(serializers.ModelSerializer):
+    photo = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Testimonial
+        fields = ("id", "name", "designation", "title", "quote", "rating", "photo")
+
+    def get_photo(self, obj):
+        if not obj.photo:
+            return None
+        request = self.context.get("request")
+        return request.build_absolute_uri(obj.photo.url) if request else obj.photo.url
+
+
+class FaqSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Faq
+        fields = ("id", "question", "answer")
+
+
+class BlogPostSerializer(serializers.ModelSerializer):
+    """Card fields for the blog lists (no article text)."""
+
+    image = serializers.SerializerMethodField()
+
+    class Meta:
+        model = BlogPost
+        fields = ("id", "slug", "title", "topic", "excerpt", "image", "published_at", "updated_at")
+
+    def get_image(self, obj):
+        data = image_data(obj.image, obj.image_width, obj.image_height, self.context.get("request"))
+        if data:
+            data["alt"] = obj.image_alt
+        return data
+
+
+class BlogPostDetailSerializer(BlogPostSerializer):
+    class Meta(BlogPostSerializer.Meta):
+        fields = BlogPostSerializer.Meta.fields + ("body", "seo_title", "seo_description")
 
 
 class CourseSerializer(serializers.ModelSerializer):

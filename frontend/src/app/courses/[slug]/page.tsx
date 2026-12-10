@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { PageBanner } from "@/components/PageBanner";
-import { CourseEnquiryForm } from "@/components/courses/CourseEnquiryForm";
+import { EnquiryForm } from "@/components/EnquiryForm";
 import {
   CourseSectionNav,
   type CourseSection,
@@ -153,10 +153,10 @@ async function CourseContent({
         <BannerFacts course={course} />
       </PageBanner>
 
-      <div className="mx-auto grid w-full gap-8 px-5 pb-6 sm:px-14 sm:pb-8 lg:grid-cols-12 lg:gap-14 lg:px-16 lg:pb-10 xl:gap-20">
+      <div className="mx-auto grid w-full gap-8 px-4 pb-6 sm:px-14 sm:pb-8 lg:grid-cols-12 lg:gap-14 lg:px-16 lg:pb-10 xl:gap-20">
         <div className="min-w-0 lg:col-span-8">
           {/* section links stay under the floating header while scrolling */}
-          <div className="sticky top-[4.6rem] z-30 -mx-5 border-b border-line bg-white/95 px-5 backdrop-blur-md sm:-mx-14 sm:px-14 lg:top-[5.25rem] lg:mx-0 lg:px-0">
+          <div className="sticky top-[4.6rem] z-30 -mx-4 border-b border-line bg-white/95 px-4 backdrop-blur-md sm:-mx-14 sm:px-14 lg:top-[5.25rem] lg:mx-0 lg:px-0">
             <CourseSectionNav sections={sections} />
           </div>
 
@@ -325,7 +325,7 @@ async function CourseContent({
             </div>
             <ul
               data-lenis-prevent-horizontal
-              className="-mx-5 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3"
+              className="-mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3"
             >
               {related.map((c) => (
                 <RelatedCard key={c.id} c={c} />
@@ -396,7 +396,7 @@ function SectionIntro({
 }
 
 /** Shared width and spacing for the sections after the course content. */
-const wide = "mx-auto w-full px-5 sm:px-14 lg:px-16";
+const wide = "mx-auto w-full px-4 sm:px-14 lg:px-16";
 const band = "py-9 sm:py-11 lg:py-12";
 
 /** Institute strengths, the same on every course page (as on capitus.in). */
@@ -573,28 +573,28 @@ function EnquiryCard({ course }: { course: CourseDetail }) {
         A counsellor will call you back about batches and fees.
       </p>
       <div className="mt-4">
-        <CourseEnquiryForm courseSlug={course.slug} courseName={course.title} />
+        <EnquiryForm courseSlug={course.slug} courseName={course.title} />
       </div>
-      <p className="mt-4 border-t border-line pt-4 text-sm text-muted">
-        Prefer to talk?{" "}
-        <a
-          href={`tel:${site.phone.tel}`}
-          className="font-semibold text-ink underline-offset-4 hover:underline"
-        >
-          {site.phone.display}
-        </a>{" "}
-        or{" "}
-        <a
-          href={whatsappHref(
-            `Hi Capitus, I'd like to know more about ${course.title}.`,
-          )}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-semibold text-ink underline-offset-4 hover:underline"
-        >
-          WhatsApp
-        </a>
-      </p>
+      <div className="mt-5 border-t border-line pt-4">
+        <p className="text-center text-xs font-medium text-muted">Prefer to talk? Reach us directly</p>
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <a
+            href={`tel:${site.phone.tel}`}
+            aria-label={`Call ${site.phone.display}`}
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-line px-3 py-2.5 text-sm font-semibold text-ink transition hover:border-brand/40 hover:bg-surface"
+          >
+            <PhoneIcon className="h-4 w-4 text-secondary" /> Call us
+          </a>
+          <a
+            href={whatsappHref(`Hi Capitus, I'd like to know more about ${course.title}.`)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-line px-3 py-2.5 text-sm font-semibold text-ink transition hover:border-[#25d366]/50 hover:bg-[#25d366]/5"
+          >
+            <WhatsAppIcon className="h-4 w-4 text-[#25d366]" /> WhatsApp
+          </a>
+        </div>
+      </div>
     </div>
   );
 }

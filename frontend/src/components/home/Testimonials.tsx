@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { testimonials, type Testimonial } from "@/lib/content";
-import { site } from "@/lib/site";
+import { useEffect, useRef } from "react";
+import type { Testimonial } from "@/lib/content";
 import { Eyebrow } from "../Eyebrow";
+import { sectionTitle } from "../SectionHead";
 import { StarIcon } from "../icons";
 
 const initial = (name: string) => name.replace(/[^A-Za-z]/g, "").charAt(0).toUpperCase() || "S";
@@ -46,7 +46,7 @@ function ReviewCard({ t, hidden }: { t: Testimonial; hidden?: boolean }) {
           <Avatar t={t} />
           <span className="min-w-0 flex-1 leading-tight">
             <span className="block truncate font-semibold capitalize text-ink">{t.name}</span>
-            <span className="mt-0.5 block text-xs text-muted">{t.course}</span>
+            <span className="mt-0.5 block text-xs text-muted">{t.designation}</span>
           </span>
           <span
             aria-hidden
@@ -78,15 +78,9 @@ function ReviewCard({ t, hidden }: { t: Testimonial; hidden?: boolean }) {
  * pointer, keeps a little momentum on release, then resumes auto-scrolling. touch-action: pan-y keeps
  * vertical page scrolling on touch devices. Only the DOM transform is written — no re-renders per frame.
  */
-function Row({ items, dir, seconds, paused }: { items: Testimonial[]; dir: "left" | "right"; seconds: number; paused: boolean }) {
+function Row({ items, dir, seconds }: { items: Testimonial[]; dir: "left" | "right"; seconds: number }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
-  const pausedRef = useRef(paused);
-
-  useEffect(() => {
-    pausedRef.current = paused;
-  }, [paused]);
-
   useEffect(() => {
     const wrap = wrapRef.current;
     const track = trackRef.current;
@@ -114,7 +108,7 @@ function Row({ items, dir, seconds, paused }: { items: Testimonial[]; dir: "left
         if (Math.abs(velocity) > 0.01) {
           offset += velocity * dt;
           velocity *= Math.pow(0.94, dt / 16);
-        } else if (!hover && !focus && !pausedRef.current) {
+        } else if (!hover && !focus) {
           const speed = half / (seconds * 1000);
           offset += (dir === "left" ? -speed : speed) * dt;
         }
@@ -212,13 +206,12 @@ function Row({ items, dir, seconds, paused }: { items: Testimonial[]; dir: "left
 }
 
 /**
- * Student reviews in a soft panel: centred header with the overall rating, then two rows of review cards
- * that scroll automatically in opposite directions and can be swiped/dragged (pause on hover/focus or
- * with the pause button). Transform-animated rows — no scroll container — so page scrolling is never captured.
- * Reviews are the real ones from capitus.in (see content.ts). No review/rating structured data is emitted.
+ * Student reviews in a soft panel: centred header, then two rows of review cards
+ * that scroll automatically in opposite directions and can be swiped/dragged (they stop on hover/focus). Transform-animated rows — no scroll container — so page scrolling is never captured.
+ * Reviews come from Django admin (Testimonials) via getTestimonials(); see TestimonialsSection.tsx.
+ * No review/rating structured data is emitted.
  */
-export function Testimonials() {
-  const [paused, setPaused] = useState(false);
+export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) {
   const half = Math.ceil(testimonials.length / 2);
   const rows = [testimonials.slice(0, half), testimonials.slice(half)].filter((r) => r.length);
 
@@ -228,36 +221,15 @@ export function Testimonials() {
         <div aria-hidden className="bg-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,black,transparent)]" />
 
         {/* header */}
-        <div className="mx-auto max-w-2xl px-6 text-center">
-          <div className="flex justify-center">
+        <div className="mx-auto max-w-2xl px-4 sm:px-6 sm:text-center">
+          <div className="flex sm:justify-center">
             <Eyebrow>Voices of success</Eyebrow>
           </div>
-          <h2 id="testimonials-title" className="mt-4 font-display text-3xl font-semibold tracking-tight text-ink sm:text-5xl">
+          <h2 id="testimonials-title" className={`mt-4 text-ink ${sectionTitle}`}>
             What Our <span className="text-secondary">Students</span> Say
           </h2>
-          <p className="mt-4 text-muted">Real experiences from students who trained with Capitus.</p>
+          <p className="mt-3 text-[15px] text-pretty text-muted sm:mt-4 sm:text-base">Real experiences from students who trained with Capitus.</p>
 
-          {site.rating && testimonials.length > 0 && (
-            <div className="mt-6 inline-flex items-center gap-4 rounded-full bg-white py-2 pl-2 pr-5 shadow-sm ring-1 ring-line">
-              <span className="flex -space-x-2.5">
-                {testimonials.slice(0, 4).map((s, i) => (
-                  <span key={`${s.name}-${i}`} className="rounded-full ring-2 ring-white">
-                    <Avatar t={s} size="h-9 w-9 text-xs" />
-                  </span>
-                ))}
-              </span>
-              <span className="text-left leading-tight">
-                <span className="flex items-center gap-2">
-                  <span className="font-display text-lg font-semibold text-ink">
-                    {site.rating.value.toFixed(1)}
-                    <span className="text-sm text-muted">/{site.rating.outOf}</span>
-                  </span>
-                  <Stars value={site.rating.value} className="h-3.5 w-3.5" />
-                </span>
-                {site.rating.reviews && <span className="block text-xs text-muted">From {site.rating.reviews} reviews</span>}
-              </span>
-            </div>
-          )}
         </div>
 
         {testimonials.length > 0 ? (
@@ -269,35 +241,15 @@ export function Testimonials() {
               className="review-rows mt-10 space-y-4 sm:mt-12 sm:space-y-5 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
             >
               {rows.map((r, i) => (
-                <Row key={i} items={r} dir={i % 2 ? "right" : "left"} seconds={i % 2 ? 80 : 70} paused={paused} />
+                <Row key={i} items={r} dir={i % 2 ? "right" : "left"} seconds={i % 2 ? 80 : 70} />
               ))}
-            </div>
-            <div className="mt-6 flex justify-center">
-              <button
-                type="button"
-                onClick={() => setPaused((p) => !p)}
-                aria-pressed={paused}
-                className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold text-ink ring-1 ring-line transition hover:text-secondary hover:ring-secondary/50"
-              >
-                <span aria-hidden className="flex h-3 w-3 items-center justify-center gap-[3px]">
-                  {paused ? (
-                    <span className="h-0 w-0 border-y-[6px] border-l-[9px] border-y-transparent border-l-current" />
-                  ) : (
-                    <>
-                      <span className="h-3 w-[3px] rounded-sm bg-current" />
-                      <span className="h-3 w-[3px] rounded-sm bg-current" />
-                    </>
-                  )}
-                </span>
-                {paused ? "Play reviews" : "Pause reviews"}
-              </button>
             </div>
           </>
         ) : (
           <div className="mx-auto mt-10 max-w-2xl rounded-2xl border border-dashed border-line bg-white p-8 text-center">
             <p className="text-muted">
               Student stories will be published here soon. Want to hear from our students directly?{" "}
-              <Link href="#contact" className="font-semibold text-secondary underline underline-offset-4">
+              <Link href="/contact" className="font-semibold text-secondary underline underline-offset-4">
                 Talk to our team
               </Link>
               .

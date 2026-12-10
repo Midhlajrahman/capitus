@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { photos } from "@/lib/content";
-import { Eyebrow } from "../Eyebrow";
+import { GALLERY_MOSAIC_MAX as MOSAIC_MAX, type Photo } from "@/lib/content";
+import { SectionHead } from "../SectionHead";
 import { ChevronLeftIcon, ChevronRightIcon, PlusIcon } from "../icons";
 import { ImageSlot } from "../ImageSlot";
 
@@ -25,9 +25,24 @@ const tiles = [
   "h-40 sm:h-52 lg:col-span-2 lg:h-64",
 ];
 
-/** Campus-life photo mosaic with a keyboard-friendly lightbox (native <dialog>). */
-export function Gallery() {
-  const list = photos.gallery;
+/**
+ * Campus-life photos with a keyboard-friendly lightbox (native <dialog>).
+ * `mosaic` (home, About): section heading + the first six photos + "View all" link to /gallery.
+ * `grid` (/gallery page): every photo in an even grid, no heading (the page banner has it).
+ * Photos come from Django admin (Gallery) via getGallery(); see GallerySection.tsx.
+ */
+export function Gallery({
+  photos,
+  variant = "mosaic",
+  total = photos.length,
+}: {
+  photos: Photo[];
+  variant?: "mosaic" | "grid";
+  /** All photos in the gallery (the mosaic may be given only its first six). */
+  total?: number;
+}) {
+  const mosaic = variant === "mosaic";
+  const list = mosaic ? photos.slice(0, MOSAIC_MAX) : photos;
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState<number | null>(null);
 
@@ -68,51 +83,84 @@ export function Gallery() {
   const current = open === null ? null : list[open];
 
   return (
-    <section id="gallery" aria-labelledby="gallery-title" className="pb-12 sm:pb-16 lg:pb-20">
-      <div className="mx-auto w-full px-8 sm:px-14 lg:px-16">
-        {/* header */}
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <Eyebrow>Campus life</Eyebrow>
-            <h2 id="gallery-title" className="mt-4 font-display text-3xl font-semibold tracking-tight text-ink sm:text-5xl">
-              Life at <span className="text-secondary">Capitus</span>
-            </h2>
-          </div>
-          <p className="text-muted lg:col-span-5">
-            A glimpse of our classrooms, mentoring sessions and student life in Calicut.
-          </p>
-        </div>
+    <section
+      id="gallery"
+      aria-labelledby={mosaic ? "gallery-title" : undefined}
+      aria-label={mosaic ? undefined : "Campus life photos"}
+      className={mosaic ? "pb-12 sm:pb-16 lg:pb-20" : "pb-12 pt-6 sm:pb-16 sm:pt-8 lg:pb-20"}
+    >
+      <div className={`mx-auto w-full sm:px-14 lg:px-16 ${mosaic ? "px-4" : "px-3"}`}>
+        {mosaic && (
+          <SectionHead
+            id="gallery-title"
+            eyebrow="Campus life"
+            title={<>Life at <span className="text-secondary">Capitus</span></>}
+            description="A glimpse of our classrooms, mentoring sessions and student life in Calicut."
+            action={{ href: "/gallery", label: <>View all {total > MOSAIC_MAX ? `${total} ` : ""}photos</>, shortLabel: "View all" }}
+          />
+        )}
 
-        {/* mosaic */}
-        <ul className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-4 lg:grid-cols-4">
+        <ul
+          className={
+            mosaic
+              ? "mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-4 lg:grid-cols-4"
+              : "grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-3"
+          }
+        >
           {list.map((p, i) => (
-            <li key={p.label} className={`relative ${tiles[i] ?? "h-40 sm:h-52 lg:h-64"}`}>
+            <li
+              key={p.id ?? `${p.label}-${i}`}
+              className={`relative ${
+                mosaic
+                  ? (tiles[i] ?? "h-40 sm:h-52 lg:h-64")
+                  : // phones: every third photo full width, the others as square pairs
+                    i % 3 === 0
+                    ? "col-span-2 aspect-[16/10] sm:col-span-1 sm:aspect-[4/3]"
+                    : "aspect-square sm:aspect-[4/3]"
+              }`}
+            >
               <button
                 type="button"
                 onClick={() => show(i)}
-                aria-label={`Open photo: ${p.label}`}
-                className="group absolute inset-0 overflow-hidden rounded-[1.5rem] text-left outline-none ring-secondary ring-offset-2 focus-visible:ring-2"
+                aria-label={`Open photo: ${p.label || p.alt}`}
+                className={`group absolute inset-0 overflow-hidden text-left outline-none ring-secondary ring-offset-2 focus-visible:ring-2 ${
+                  mosaic ? "rounded-[1.5rem]" : "rounded-xl sm:rounded-[1.5rem]"
+                }`}
               >
                 <ImageSlot
                   photo={p}
-                  sizes={i === 0 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
+                  sizes={
+                    mosaic
+                      ? i === 0
+                        ? "(min-width: 1024px) 50vw, 100vw"
+                        : "(min-width: 1024px) 25vw, 50vw"
+                      : i % 3 === 0
+                        ? "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        : "(min-width: 1024px) 33vw, 50vw"
+                  }
                   className="transition duration-700 group-hover:scale-110"
                 />
                 <span aria-hidden className="absolute inset-0 bg-linear-to-t from-brand-dark/75 via-brand-dark/5 to-transparent opacity-80 transition duration-500 group-hover:opacity-100" />
                 {/* number */}
-                <span aria-hidden className="absolute left-4 top-4 rounded-full bg-white/15 px-2.5 py-1 text-xs font-semibold text-white ring-1 ring-white/25 backdrop-blur-md">
+                <span aria-hidden className={`absolute left-4 top-4 ${mosaic ? "" : "hidden sm:block "}rounded-full bg-white/15 px-2.5 py-1 text-xs font-semibold text-white ring-1 ring-white/25 backdrop-blur-md`}>
                   {pad(i + 1)}
                 </span>
                 {/* expand icon */}
                 <span
                   aria-hidden
-                  className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white text-ink shadow-lg transition duration-300 [@media(hover:hover)]:scale-75 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:scale-100 [@media(hover:hover)]:group-hover:opacity-100"
+                  className={`absolute right-4 top-4 ${mosaic ? "grid" : "hidden sm:grid"} h-10 w-10 place-items-center rounded-full bg-white text-ink shadow-lg transition duration-300 [@media(hover:hover)]:scale-75 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:scale-100 [@media(hover:hover)]:group-hover:opacity-100`}
                 >
                   <PlusIcon className="h-4 w-4" />
                 </span>
                 {/* caption */}
-                <span className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 text-white">
-                  <span className="font-display text-base font-semibold sm:text-lg">{p.label}</span>
+                <span
+                  className={`absolute flex items-center justify-between gap-3 text-white ${
+                    mosaic ? "inset-x-4 bottom-4" : "inset-x-3 bottom-2.5 sm:inset-x-4 sm:bottom-4"
+                  }`}
+                >
+                  <span className={`font-display font-semibold ${mosaic ? "text-base sm:text-lg" : "text-sm sm:text-lg"}`}>
+                    {p.label}
+                  </span>
                   <span aria-hidden className="h-px flex-1 origin-left scale-x-0 bg-white/50 transition duration-500 group-hover:scale-x-100" />
                 </span>
               </button>
@@ -157,8 +205,8 @@ export function Gallery() {
                   key={current.src}
                   src={current.src}
                   alt={current.alt}
-                  width={1200}
-                  height={800}
+                  width={current.width ?? 1200}
+                  height={current.height ?? 800}
                   sizes="(min-width: 1024px) 80vw, 100vw"
                   className="animate-pop h-auto max-h-full w-auto max-w-full rounded-2xl object-contain shadow-2xl"
                 />
@@ -190,7 +238,7 @@ export function Gallery() {
               <p className="font-display text-lg font-semibold">{current.label}</p>
               <ul className="flex max-w-full gap-2 overflow-x-auto px-1 py-1">
                 {list.map((p, i) => (
-                  <li key={p.label} className="shrink-0">
+                  <li key={p.id ?? `${p.label}-${i}`} className="shrink-0">
                     <button
                       type="button"
                       onClick={() => setOpen(i)}

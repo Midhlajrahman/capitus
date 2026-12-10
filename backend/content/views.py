@@ -6,8 +6,19 @@ from rest_framework.generics import CreateAPIView, ListAPIView, RetrieveAPIView
 from rest_framework.response import Response
 from rest_framework.throttling import SimpleRateThrottle
 
-from .models import Course, HeroBanner
-from .serializers import CourseDetailSerializer, CourseSerializer, EnquiryCreateSerializer, HeroBannerSerializer
+from .models import BlogPost, Brochure, Course, Faq, Gallery, HeroBanner, Testimonial
+from .serializers import (
+    BlogPostDetailSerializer,
+    BlogPostSerializer,
+    BrochureSerializer,
+    CourseDetailSerializer,
+    CourseSerializer,
+    EnquiryCreateSerializer,
+    FaqSerializer,
+    GallerySerializer,
+    HeroBannerSerializer,
+    TestimonialSerializer,
+)
 
 
 class HeroBannerList(ListAPIView):
@@ -18,6 +29,67 @@ class HeroBannerList(ListAPIView):
 
     def get_queryset(self):
         return HeroBanner.objects.filter(is_active=True)
+
+
+class BrochureDetail(RetrieveAPIView):
+    """The active site-wide brochure, configured in the admin."""
+
+    serializer_class = BrochureSerializer
+
+    def get_object(self):
+        from django.shortcuts import get_object_or_404
+
+        return get_object_or_404(Brochure, pk=1, is_active=True)
+
+
+class GalleryList(ListAPIView):
+    """Active "Campus life" photos, in display order."""
+
+    serializer_class = GallerySerializer
+    pagination_class = None
+
+    def get_queryset(self):
+        return Gallery.objects.filter(is_active=True)
+
+
+class TestimonialList(ListAPIView):
+    """Active student reviews, in display order."""
+
+    serializer_class = TestimonialSerializer
+    pagination_class = None
+
+    def get_queryset(self):
+        return Testimonial.objects.filter(is_active=True)
+
+
+class FaqList(ListAPIView):
+    """Active site-wide FAQs, in display order."""
+
+    serializer_class = FaqSerializer
+    pagination_class = None
+
+    def get_queryset(self):
+        return Faq.objects.filter(is_active=True)
+
+
+class BlogPostList(ListAPIView):
+    """Active blog posts, newest first (card fields only)."""
+
+    serializer_class = BlogPostSerializer
+    pagination_class = None
+
+    def get_queryset(self):
+        return BlogPost.objects.filter(is_active=True)
+
+
+class BlogPostDetail(RetrieveAPIView):
+    """One active blog post with its article text; 404 if hidden or unknown."""
+
+    serializer_class = BlogPostDetailSerializer
+    lookup_field = "slug"
+
+    def get_queryset(self):
+        return BlogPost.objects.filter(is_active=True)
 
 
 class CourseList(ListAPIView):

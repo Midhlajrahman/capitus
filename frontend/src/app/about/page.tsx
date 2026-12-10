@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { PageBanner } from "@/components/PageBanner";
-import { About } from "@/components/home/About";
-import { Gallery } from "@/components/home/Gallery";
-import { Steps } from "@/components/home/Steps";
-import { Testimonials } from "@/components/home/Testimonials";
-import { WhyChoose } from "@/components/home/WhyChoose";
+import { MissionVision, Programmes, Recognition, Story, Strengths } from "@/components/about/AboutSections";
+import { aboutCopy } from "@/lib/content";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
@@ -15,22 +12,22 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
+/** About page: its own sections (story, mission & vision, strengths, recognition, courses), not the home page's. */
 export default function AboutPage() {
   return (
     <>
       <JsonLd data={[breadcrumbJsonLd([{ name: "About Us", path: "/about" }])]} />
       <PageBanner
         crumb="About Us"
-        eyebrow="Who we are"
-        title="Building careers in"
-        highlight="finance & accounting"
-        intro="An ISO 9001:2015 certified institute in Calicut, Kerala, offering CA, ACCA, CMA USA, CMA India and short-term accounting courses."
+        title={aboutCopy.tagline}
+        highlight={aboutCopy.taglineHighlight}
+        intro={aboutCopy.promise}
       />
-      <About />
-      <WhyChoose />
-      <Steps />
-      <Testimonials />
-      <Gallery />
+      <Story />
+      <MissionVision />
+      <Strengths />
+      <Recognition />
+      <Programmes />
     </>
   );
 }

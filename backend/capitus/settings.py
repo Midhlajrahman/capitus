@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
+    "django_prose_editor",  # rich-text editor for blog articles
     "content",
 ]
 
@@ -62,7 +63,7 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-ROOT_URLCONF = "config.urls"
+ROOT_URLCONF = "capitus.urls"
 
 TEMPLATES = [
     {
@@ -79,7 +80,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = "config.wsgi.application"
+WSGI_APPLICATION = "capitus.wsgi.application"
 
 # Database: SQLite in development. Set POSTGRES_DB (+ user/password/host/port) to use PostgreSQL.
 if os.environ.get("POSTGRES_DB"):

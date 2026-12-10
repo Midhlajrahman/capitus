@@ -5,15 +5,9 @@ import { Suspense, useEffect } from "react";
 import { onAppLoaded } from "./PageLoader";
 
 /**
- * Site-wide scroll effects:
- *
- * 1. Reveal: content below the hero animates into place as it enters the viewport — headings blur in,
- *    photo cards wipe open, other items glide up, siblings one after another. Elements opt in automatically
- *    (see SELECTOR) or explicitly with `data-reveal` / `data-reveal="left|right|zoom|blur|clip|up"`.
- *    `data-no-reveal` on an ancestor opts out. Without JS nothing is hidden (needs <html data-reveal-ready>).
- *
- * 2. Parallax: `data-parallax="0.2"` moves an element at a different speed from the page while it is
- *    on screen (positive = slower than the page, negative = faster). Skipped under prefers-reduced-motion.
+ * Site-wide scroll reveal: content below the hero fades up gently as it enters the viewport (siblings a
+ * moment apart). Elements opt in automatically (see SELECTOR) or explicitly with `data-reveal`.
+ * `data-no-reveal` on an ancestor opts out. Without JS nothing is hidden (needs <html data-reveal-ready>).
  */
 const SELECTOR = [
   "[data-reveal]",
@@ -31,18 +25,6 @@ const SELECTOR = [
  * page's content can hydrate seconds after the layout, so every node is checked individually.
  */
 const isHydrated = (el: Element) => Object.keys(el).some((k) => k.startsWith("__reactFiber$"));
-
-const VARIANTS = new Set(["up", "left", "right", "zoom", "blur", "clip"]);
-
-function variantFor(el: HTMLElement): string {
-  const explicit = el.getAttribute("data-reveal");
-  if (explicit && VARIANTS.has(explicit)) return explicit;
-  if (el.tagName === "H2") return "blur";
-  if (el.tagName === "LI" && el.querySelector("img, [role='img']")) return "clip";
-  if (el.tagName === "DETAILS") return "right";
-  if (el.tagName === "FORM") return "zoom";
-  return "up";
-}
 
 export function RevealOnScroll() {
   // Reads the URL path (request data on dynamic routes), so it renders inside Suspense; it outputs nothing anyway.
@@ -65,7 +47,7 @@ function RevealOnScrollEffects() {
     const stopWaiting = onAppLoaded(() => {
       frame = requestAnimationFrame(() => {
         frame = requestAnimationFrame(() => {
-          cleanups.push(setupReveal(), setupParallax());
+          cleanups.push(setupReveal());
         });
       });
     });
@@ -166,7 +148,6 @@ function setupReveal(): () => void {
       const parent = el.parentElement;
       const index = parent ? Array.prototype.indexOf.call(parent.children, el) : 0;
       el.style.setProperty("--reveal-delay", `${Math.min(index, 4) * 70}ms`);
-      el.dataset.revealVariant = variantFor(el);
       el.dataset.revealState = "hidden";
       io.observe(el);
     }
@@ -178,42 +159,5 @@ function setupReveal(): () => void {
     io.disconnect();
     window.removeEventListener("scroll", onScroll);
     timers.forEach(clearTimeout);
-  };
-}
-
-function setupParallax(): () => void {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
-  const all = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"));
-  if (!all.length) return () => {};
-  const els: HTMLElement[] = [];
-
-  let ticking = false;
-  const update = () => {
-    ticking = false;
-    const vh = window.innerHeight;
-    // pick up elements as React hydrates them (see isHydrated)
-    if (els.length < all.length) for (const el of all) if (!els.includes(el) && isHydrated(el)) els.push(el);
-    for (const el of els) {
-      // measure the (untransformed) parent so the element's own movement doesn't feed back
-      const box = (el.parentElement ?? el).getBoundingClientRect();
-      if (box.bottom < -200 || box.top > vh + 200) continue;
-      const speed = parseFloat(el.dataset.parallax || "0");
-      const offset = box.top + box.height / 2 - vh / 2; // 0 when centred in the viewport
-      el.style.transform = `translate3d(0, ${(-offset * speed).toFixed(1)}px, 0)`;
-    }
-  };
-  const onScroll = () => {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(update);
-    }
-  };
-  update();
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
-  return () => {
-    window.removeEventListener("scroll", onScroll);
-    window.removeEventListener("resize", onScroll);
-    els.forEach((el) => (el.style.transform = ""));
   };
 }

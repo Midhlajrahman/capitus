@@ -4,16 +4,22 @@
  *    /api/revalidate and the next visitor gets the fresh content (see app/api/revalidate/route.ts).
  *  - cacheLife("hours") is a safety net: content is re-checked at least hourly even without a webhook.
  *  - Hero: if the backend is unreachable, the built-in default slide below is used.
+ *  - Gallery: if the backend is unreachable or has no photos yet, the built-in sample photos are shown.
+ *  - Testimonials: likewise, the built-in capitus.in reviews (content.ts) are shown until the backend has some.
+ *  - FAQs: the built-in questions (content.ts) are shown only if the backend is unreachable; with none active
+ *    in the admin, the FAQ section is hidden.
+ *  - Blog: the backend is the only source (articles have their own pages); if it is unreachable the lists are
+ *    empty and re-checked within minutes.
  *  - Courses: the backend is the only source. If it is unreachable the lists are empty and are re-checked
  *    within minutes (instead of hours), so the site recovers on its own.
  */
 import { cacheLife, cacheTag } from "next/cache";
 import { apiGet, type ApiImage } from "./api";
-import { slot, type Photo } from "./content";
+import { faqs as builtInFaqs, photos, slot, testimonials as builtInTestimonials, type Photo, type Testimonial } from "./content";
 import { site } from "./site";
 
 /** Cache tags the backend may revalidate. Keep in sync with `revalidate_tags` on the Django models. */
-export const CACHE_TAGS = ["hero", "courses"] as const;
+export const CACHE_TAGS = ["hero", "brochure", "courses", "gallery", "testimonials", "faqs", "blog"] as const;
 export type CacheTag = (typeof CACHE_TAGS)[number];
 
 // ---------------------------------------------------------------- hero slides
@@ -67,6 +73,189 @@ export async function getHeroSlides(): Promise<HeroSlide[]> {
       image: s.background_image?.url ?? null,
     }));
   return slides.length > 0 ? slides : heroFallback;
+}
+
+/** Active brochure URL from Django admin, with the current Capitus PDF as a fallback. */
+export async function getBrochureUrl(): Promise<string> {
+  "use cache";
+  cacheTag("brochure");
+  cacheLife("hours");
+
+  const data = await apiGet<{ url?: string | null }>("brochure/");
+  return typeof data?.url === "string" && data.url.trim() ? data.url : site.brochureUrl;
+}
+
+// ---------------------------------------------------------------- gallery ("Campus life")
+type GalleryResponse = {
+  id: number;
+  title: string;
+  image: (NonNullable<ApiImage> & { alt: string }) | null;
+}[];
+
+/** Active "Campus life" photos from Django admin (Gallery), in display order. */
+export async function getGallery(): Promise<Photo[]> {
+  "use cache";
+  cacheTag("gallery");
+  cacheLife("hours");
+
+  const data = await apiGet<GalleryResponse>("gallery/");
+  if (!Array.isArray(data)) {
+    cacheLife("minutes"); // backend unreachable: check again soon
+    return photos.gallery;
+  }
+  const list: Photo[] = data
+    .filter((g) => g.image?.url)
+    .map((g) => ({
+      id: g.id,
+      src: g.image!.url,
+      alt: g.image!.alt?.trim() || g.title,
+      label: g.title?.trim() ?? "",
+      width: g.image!.width ?? undefined,
+      height: g.image!.height ?? undefined,
+    }));
+  return list.length > 0 ? list : photos.gallery;
+}
+
+// ---------------------------------------------------------------- testimonials
+type TestimonialResponse = {
+  id: number;
+  name: string;
+  designation: string;
+  title: string;
+  quote: string;
+  rating: number | null;
+  photo: string | null;
+}[];
+
+/** Active student reviews from Django admin (Testimonials), in display order. */
+export async function getTestimonials(): Promise<Testimonial[]> {
+  "use cache";
+  cacheTag("testimonials");
+  cacheLife("hours");
+
+  const data = await apiGet<TestimonialResponse>("testimonials/");
+  if (!Array.isArray(data)) {
+    cacheLife("minutes"); // backend unreachable: check again soon
+    return builtInTestimonials;
+  }
+  const list: Testimonial[] = data
+    .filter((t) => t.name?.trim() && t.quote?.trim())
+    .map((t) => ({
+      name: t.name.trim(),
+      designation: t.designation?.trim() || "Student",
+      quote: t.quote.trim(),
+      ...(t.title?.trim() ? { title: t.title.trim() } : {}),
+      ...(t.rating ? { rating: t.rating } : {}),
+      ...(t.photo ? { photo: t.photo } : {}),
+    }));
+  return list.length > 0 ? list : builtInTestimonials;
+}
+
+// ---------------------------------------------------------------- FAQs
+export type Faq = { q: string; a: string };
+
+/** Active site-wide FAQs from Django admin (FAQs), in display order. */
+export async function getFaqs(): Promise<Faq[]> {
+  "use cache";
+  cacheTag("faqs");
+  cacheLife("hours");
+
+  const data = await apiGet<{ id: number; question: string; answer: string }[]>("faqs/");
+  if (!Array.isArray(data)) {
+    cacheLife("minutes"); // backend unreachable: check again soon
+    return builtInFaqs;
+  }
+  return data
+    .filter((f) => f.question?.trim() && f.answer?.trim())
+    .map((f) => ({ q: f.question.trim(), a: f.answer.trim() }));
+}
+
+// ---------------------------------------------------------------- blog
+export type BlogImage = { src: string; alt: string; width: number | null; height: number | null };
+
+export type BlogPost = {
+  id: number;
+  slug: string;
+  title: string;
+  topic: string;
+  excerpt: string;
+  image: BlogImage | null;
+  /** Date published, "YYYY-MM-DD". */
+  publishedAt: string;
+  /** Last edit, ISO date-time. */
+  updatedAt: string;
+};
+
+export type BlogPostDetail = BlogPost & {
+  /** The article as cleaned HTML from the admin editor (see components/blog/ArticleBody.tsx). */
+  body: string;
+  seoTitle: string;
+  seoDescription: string;
+};
+
+type ApiBlogPost = {
+  id: number;
+  slug: string;
+  title: string;
+  topic: string;
+  excerpt: string;
+  image: (NonNullable<ApiImage> & { alt: string }) | null;
+  published_at: string;
+  updated_at: string;
+};
+type ApiBlogPostDetail = ApiBlogPost & { body: string; seo_title: string; seo_description: string };
+
+function toBlogPost(p: ApiBlogPost): BlogPost {
+  const title = text(p.title);
+  return {
+    id: p.id,
+    slug: p.slug,
+    title,
+    topic: text(p.topic),
+    excerpt: text(p.excerpt),
+    image: p.image?.url
+      ? { src: p.image.url, alt: text(p.image.alt) || title, width: p.image.width, height: p.image.height }
+      : null,
+    publishedAt: text(p.published_at),
+    updatedAt: text(p.updated_at),
+  };
+}
+
+/** Active blog posts from Django admin (Blog posts), newest first, without the article text. */
+export async function getBlogPosts(): Promise<BlogPost[]> {
+  "use cache";
+  cacheTag("blog");
+
+  const data = await apiGet<ApiBlogPost[]>("blog/");
+  if (!Array.isArray(data)) {
+    cacheLife("minutes"); // backend unreachable: try again soon
+    return [];
+  }
+  cacheLife("hours");
+  return data.filter((p) => text(p.title) && p.slug).map(toBlogPost);
+}
+
+/** One active blog post with its article, or null if it does not exist (or the backend is down). */
+export async function getBlogPost(slug: string): Promise<BlogPostDetail | null> {
+  "use cache";
+  cacheTag("blog");
+
+  if (!/^[A-Za-z0-9_-]{1,120}$/.test(slug)) return null;
+  const p = await apiGet<ApiBlogPostDetail>(`blog/${slug}/`);
+  if (!p || !text(p.title) || !text(p.body)) {
+    cacheLife("minutes");
+    return null;
+  }
+  cacheLife("hours");
+  return { ...toBlogPost(p), body: p.body.trim(), seoTitle: text(p.seo_title), seoDescription: text(p.seo_description) };
+}
+
+/** "24 Sep 2026" for a "YYYY-MM-DD" date. */
+export function formatDate(isoDate: string): string {
+  const d = new Date(`${isoDate.slice(0, 10)}T00:00:00Z`);
+  return Number.isNaN(d.getTime())
+    ? ""
+    : d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 }
 
 // ---------------------------------------------------------------- courses

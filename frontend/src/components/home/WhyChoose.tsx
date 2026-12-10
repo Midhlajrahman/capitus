@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getCourses } from "@/lib/cms";
 import { heroResults, reasons } from "@/lib/content";
 import { Eyebrow } from "../Eyebrow";
+import { sectionTitle } from "../SectionHead";
 import { ArrowRightIcon, BriefcaseIcon, GlobeIcon, TargetIcon, UsersIcon } from "../icons";
 import { CountUp } from "./CountUp";
 
@@ -56,7 +57,7 @@ export async function WhyChoose() {
   const { professional } = await getCourses();
   return (
     <section id="why-capitus" aria-labelledby="why-title" className="pb-12 sm:pb-16 lg:pb-20">
-      <ul className="mx-auto grid w-full gap-4 px-8 sm:grid-cols-2 sm:px-14 lg:grid-cols-3 lg:grid-rows-[minmax(15rem,auto)_minmax(15rem,auto)_auto] lg:px-16">
+      <ul className="mx-auto grid w-full gap-4 px-4 sm:grid-cols-2 sm:px-14 lg:grid-cols-3 lg:grid-rows-[minmax(15rem,auto)_minmax(15rem,auto)_auto] lg:px-16">
         {/* photo + heading */}
         <li className="group relative isolate min-h-[30rem] overflow-hidden rounded-[1.75rem] bg-linear-to-br from-secondary via-brand to-brand-dark text-white sm:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <div aria-hidden className="bg-grid-light absolute inset-0 -z-10" />
@@ -73,7 +74,7 @@ export async function WhyChoose() {
             <div className="flex justify-center">
               <Eyebrow tone="dark">Why Capitus</Eyebrow>
             </div>
-            <h2 id="why-title" className="mt-4 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+            <h2 id="why-title" className={`mt-4 ${sectionTitle}`}>
               Why Choose <span className="text-accent">Capitus?</span>
             </h2>
             <p className="mx-auto mt-3 max-w-xs text-sm text-white/75">
@@ -82,7 +83,7 @@ export async function WhyChoose() {
             </p>
           </div>
           <Link
-            href="#contact"
+            href="/contact"
             className="absolute bottom-5 left-1/2 inline-flex -translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-full bg-white py-1.5 pl-5 pr-1.5 text-sm font-semibold text-ink shadow-xl transition hover:bg-accent"
           >
             Talk to a counsellor

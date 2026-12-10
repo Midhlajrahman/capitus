@@ -17,7 +17,7 @@ export const site = {
     tel: "+919400047567", // E.164
   },
   whatsapp: {
-    number: "910000000000", // [WHATSAPP_NUMBER] digits only, with country code
+    number: "919400047567", // digits only, with country code (same as the main phone line, per the 2025 brochure)
     message: "Hi Capitus, I'd like to know more about your courses.",
   },
   email: "info@capitus.in",
@@ -35,12 +35,7 @@ export const site = {
 
   // Certification shown in the hero. Keep a copy of the certificate on file.
   certification: "ISO 9001:2015 Certified",
-  // Overall student rating shown in the hero. Must match a real, checkable source (e.g. the Google
-  // Business Profile rating) and be kept up to date. Set to null to hide. Not emitted as structured data.
-  // capitus.in currently states "4.9/5 From 100+ Reviews" (no platform named) — confirm the source.
-  rating: { value: 4.9, outOf: 5, reviews: "100+" } as { value: number; outOf: number; reviews?: string } | null,
-  // [BROCHURE_PDF] place the file at public/brochure/capitus-brochure.pdf
-  brochureUrl: "/brochure/capitus-brochure.pdf",
+  brochureUrl: "https://capitus.in/wp-content/uploads/2025/05/Capitus-Brochure-2025.pdf",
   // Optional full-bleed hero photo (wide, >= 2000px, e.g. classroom/campus). null = gradient background.
   heroBackground: "/images/hero-classroom.webp" as string | null, // SAMPLE (Unsplash, free licence): replace with a real Capitus photo
 

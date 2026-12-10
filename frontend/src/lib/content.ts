@@ -19,6 +19,23 @@ export const heroResults = [
 ];
 export const heroExperience = { value: "[YEARS]", label: "Years of experience" };
 
+/**
+ * Approved "About" copy, verbatim from capitus.in/about-us: statement + detail ("Who we are"), the tagline,
+ * mission and vision. Used on the home page (About section) and the About page.
+ */
+export const aboutCopy = {
+  tagline: "Fueling aspirations,",
+  taglineHighlight: "building careers",
+  promise:
+    "We empower future finance professionals with expert guidance and personalized support to confidently reach their career goals.",
+  statement:
+    "At Capitus Global Business School, we are committed to shaping the future of aspiring finance and accounting professionals through industry-focused education and expert mentorship. Recognized as the Best CA, CMA (USA & IND), ACCA Institute in Calicut, Kerala, Capitus has become a trusted destination for students seeking globally recognized professional accounting qualifications.",
+  detail:
+    "With a strong academic foundation and a career-oriented approach, Capitus offers comprehensive coaching for prestigious courses, including Chartered Accountancy (CA), Association of Chartered Certified Accountants (ACCA), Certified Management Accountant CMA, CMA USA, and CMA IND. In addition, we provide specialized short-term accounting courses designed to help students and job seekers build practical accounting skills and improve career opportunities in today's competitive market.",
+  mission: "Empowering future finance leaders through expert training and hands-on learning to build global careers.",
+  vision: "To redefine commerce education with innovation, excellence, and industry-focused learning.",
+};
+
 export const reasons = [
   {
     title: "Industry-focused education",
@@ -111,7 +128,16 @@ export const steps = [
  * PHOTO SLOTS. Set `src` to a file in public/images (e.g. "/images/classroom-1.webp") to replace a
  * placeholder. Use real Capitus photos only (with consent from anyone pictured).
  */
-export type Photo = { src: string | null; alt: string; label: string; sample?: boolean };
+export type Photo = {
+  src: string | null;
+  alt: string;
+  label: string;
+  sample?: boolean;
+  /** Set for photos from the backend (stable key, real pixel size for the lightbox). */
+  id?: number;
+  width?: number;
+  height?: number;
+};
 /** Empty branded placeholder (no photo yet). */
 export const slot = (label: string, alt: string): Photo => ({ src: null, alt, label });
 /**
@@ -121,6 +147,9 @@ export const slot = (label: string, alt: string): Photo => ({ src: null, alt, la
  */
 const samplePhoto = (label: string, file: string, alt: string): Photo => ({ src: `/images/samples/${file}.webp`, alt, label, sample: true });
 
+/** Photos shown in the home / About "Campus life" mosaic; all photos are on the /gallery page. */
+export const GALLERY_MOSAIC_MAX = 6;
+
 export const photos = {
   intro: [
     samplePhoto("Classroom", "intro-classroom", "Students taking notes in a classroom"),
@@ -129,6 +158,7 @@ export const photos = {
   ],
   /** Decorative photo on the short-term feature card in "Our courses". */
   shortTermFeature: samplePhoto("Accounting lab", "course-short-term", "Students working on laptops around a shared desk"),
+  /** Fallback for "Campus life" when the backend has no Gallery photos (see getGallery in cms.ts). */
   gallery: [
     samplePhoto("Campus", "gallery-campus", "University building with a green lawn"),
     samplePhoto("Classroom", "gallery-classroom", "Large lecture hall set up for a session"),
@@ -140,7 +170,7 @@ export const photos = {
 };
 export type Testimonial = {
   name: string;
-  course: string; // e.g. "ACCA · 2025 batch"
+  designation: string; // shown under the name, e.g. "Student" or "ACCA · 2025 batch"
   location?: string; // e.g. "Kozhikode, Kerala"
   title?: string; // short headline in the student's words (optional)
   quote: string;
@@ -157,93 +187,93 @@ export type Testimonial = {
 const realTestimonials: Testimonial[] = [
   {
     name: "Nihal T",
-    course: "Student",
+    designation: "Student",
     quote:
       "The study materials and online resources offered by capitus are outstanding. From detailed notes to practice exams, everything is designed to help students succeed on their CMA exams.",
     photo: "/images/students/nihal-t.webp",
   },
   {
     name: "Nashath",
-    course: "Student",
+    designation: "Student",
     quote:
       "I can confidently say this CMA coaching center stands out from all other institute in providing quality education. The workshop system is very helpful, and the classes are well-structured. They focus on conceptual clarity and exam-oriented preparation. Highly recommended for CMA aspirants!- “The best CMA institute”",
     photo: "/images/students/nashath.webp",
   },
   {
     name: "Habeer Hussain",
-    course: "Student",
+    designation: "Student",
     quote:
       "The CMA USA institution provides an exceptionally well-structured curriculum that is both comprehensive and easy to follow. The course material is up-to-date and relevant, making it a perfect fit for anyone aiming for a global career in management accounting.",
     photo: "/images/students/habeer-hussain.webp",
   },
   {
     name: "Vaheeda Sulfi",
-    course: "Student",
+    designation: "Student",
     quote:
       "One of the best institute for cma studies in calicut , Their teaching method and their mentorship will help us to get conceptual clarity and it will help us to attend the exam confidently",
     photo: "/images/students/vaheeda-sulfi.webp",
   },
   {
     name: "Farseena K",
-    course: "Student",
+    designation: "Student",
     quote:
       "In my personal opinion…. capitus is the best institution… capitus The knowledge Hub provides the best quality class with experienced friendly facilities….it is a best choice for those who pursuing CMA or looking forward to.. Capitus is a comfort zone that provides the best to students with all facilities. I Am so proud as an student.",
     photo: "/images/students/farseena-k.webp",
   },
   {
     name: "sreelakshmi BV",
-    course: "Student",
+    designation: "Student",
     quote:
       "There was a lot of tension when choosing to study a difficult course like CMA. I decided to join Capitus based on the knowledge I heard about it. Now I feel that it was a good decision taken in life. Especially if we talk about the faculties there, the classes are taken in such a way that you don’t feel that you are taking such a tough course.",
     photo: "/images/students/sreelakshmi-bv.webp",
   },
   {
     name: "Abija Jishu",
-    course: "Student",
+    designation: "Student",
     quote:
       "Capitus institution is very good. There are faculties that support learning in a good way. Working, homework and exams are very helpful. There are teachers there who understand all the difficulties of children.",
     photo: "/images/students/abija-jishu.webp",
   },
   {
     name: "Muhammed Ramshad Ck",
-    course: "Student",
+    designation: "Student",
     quote:
       "In my personal opinion..Capitus is the best institution in calicut with lowest coaching fee and Best classes…Their Faculty pool is very muchhh🩶💯 am so proud as an student",
     photo: "/images/students/muhammed-ramshad-ck.webp",
   },
   {
     name: "Sandra vs",
-    course: "Student",
+    designation: "Student",
     quote:
       "The faculties in Capitus Institution are very friendly. Classes are taken very well here, everything is explained and understood. The facilities here are good.",
     photo: "/images/students/sandra-vs.webp",
   },
   {
     name: "Liya Fathima",
-    course: "Student",
+    designation: "Student",
     quote:
       "First of all heartfully thankyou.. I hope the hands of capitus lead to me success Management and faculties are nice I am totally satisfied ☺️🤝",
     photo: "/images/students/liya-fathima.webp",
   },
   {
     name: "Aneesha Siddiq",
-    course: "Student",
+    designation: "Student",
     quote:
       "The only institute in Kerala which sticks to its words and provides high quality classes and study sessions!!. Best at everything!!👍🏻 it is the authorized institution formed for CA &CMA with good faculty and staff support.",
     photo: "/images/students/aneesha-siddiq.webp",
   },
   {
     name: "Muzammil Mavoor",
-    course: "Student",
+    designation: "Student",
     quote:
       "For better coching for CA, CMA and CS, best option in calicut which i suggest is capitus the knowledge hub They are superb in providing proper monitoring and the ambience. they are best to lead their students in to success❤️",
     photo: "/images/students/muzammil-mavoor.webp",
   },
 ];
 
-const sample = (course: string): Testimonial => ({
+const sample = (designation: string): Testimonial => ({
   name: "[Student name]",
-  course,
+  designation,
   location: "[Place]",
   title: "[Review headline]",
   quote: "[The student's own words about their experience at Capitus — two or three sentences.]",
@@ -267,6 +297,7 @@ export const testimonials: Testimonial[] =
       ? []
       : sampleTestimonials;
 
+// FAQs are edited in Django admin → FAQs. This copy is only shown if the backend is unreachable.
 // Draft answers — NEEDS REVIEW by Capitus for accuracy before launch.
 export const faqs = [
   {
@@ -295,61 +326,3 @@ export const faqs = [
   },
 ];
 
-/**
- * REAL blog posts, copied from capitus.in/blog (titles and listing excerpts verbatim; the site truncates
- * excerpts with "…"). Links go to the live posts until this site has its own /blog pages.
- * Images: the posts' featured images, converted to webp in /public/images/blog.
- */
-export type BlogPost = { title: string; excerpt: string; url: string; image: string; topic: string };
-export const blogIndexUrl = "https://capitus.in/blog/";
-export const blogPosts: BlogPost[] = [
-  {
-    title: "CMA USA Jobs in India: Roles, Skills and Career Opportunities",
-    excerpt: "CMA USA Jobs in India are becoming an important career option for commerce graduates and…",
-    url: "https://capitus.in/cma-usa-jobs-in-india-roles-skills-and-career-opportunities/",
-    image: "/images/blog/cma-usa-jobs-in-india.webp",
-    topic: "CMA USA",
-  },
-  {
-    title: "From Accounting to Financial Analysis: Career Paths for CA, CMA & ACCA Aspirants",
-    excerpt: "When students choose a CA, CMA, or ACCA, accounting or accountant is…",
-    url: "https://capitus.in/from-accounting-to-financial-analysis-career-paths-for-ca-cma-acca-aspirants/",
-    image: "/images/blog/accounting-to-financial-analysis.webp",
-    topic: "Career paths",
-  },
-  {
-    title: "CMA USA: The Best Decision That Defines Your Career Path",
-    excerpt: "The prestigious CMA USA certification, awarded by the Institute of Management Accountants…",
-    url: "https://capitus.in/cma-usa-the-best-decision-that-defines-your-career-path/",
-    image: "/images/blog/cma-usa-career-path.webp",
-    topic: "CMA USA",
-  },
-  {
-    title: "How to Build a Successful Global Accounting Career with the Best Professional Certificates",
-    excerpt: "Accounting careers aren’t tied to a single country anymore. The global…",
-    url: "https://capitus.in/how-to-build-a-successful-global-accounting-career-with-the-best-professional-certificates/",
-    image: "/images/blog/global-accounting-career.webp",
-    topic: "Global careers",
-  },
-  {
-    title: "Best Professional Accounting Courses After Plus Two Commerce in Kerala",
-    excerpt: "The real question that all students, parents and career counsellors who have…",
-    url: "https://capitus.in/best-professional-accounting-courses-after-plus-two-commerce-in-kerala/",
-    image: "/images/blog/courses-after-plus-two-commerce.webp",
-    topic: "Course guide",
-  },
-  {
-    title: "Top 7 Skills Every Finance Professional Must Have",
-    excerpt: "A successful career in finance requires more than just a degree or…",
-    url: "https://capitus.in/top-7-skills-every-finance-professional-must-have/",
-    image: "/images/blog/finance-professional-skills.webp",
-    topic: "Skills",
-  },
-  {
-    title: "CMA vs ACCA: Which Course is Right for You?",
-    excerpt: "If you are a commerce student or someone passionate about building a…",
-    url: "https://capitus.in/cma-vs-acca-comparison-guide/",
-    image: "/images/blog/cma-vs-acca.webp",
-    topic: "ACCA",
-  },
-];

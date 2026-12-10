@@ -1,5 +1,4 @@
-import type { CourseDetail } from "./cms";
-import { faqs } from "./content";
+import type { BlogPostDetail, CourseDetail } from "./cms";
 import { site } from "./site";
 
 /** Serialise JSON-LD safely: escape `<` so content can never close the script tag. */
@@ -47,8 +46,8 @@ export function websiteJsonLd() {
   };
 }
 
-/** FAQPage for the given questions (defaults to the site-wide FAQ). */
-export function faqJsonLd(items: { q: string; a: string }[] = faqs) {
+/** FAQPage for the given questions (must be the ones shown on the page). */
+export function faqJsonLd(items: { q: string; a: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -72,6 +71,26 @@ export function courseJsonLd(c: CourseDetail) {
     provider: { "@type": "EducationalOrganization", "@id": `${site.url}/#organization`, name: site.name, url: site.url },
     ...(c.photo.src ? { image: c.photo.src } : {}),
     ...(c.modules.length ? { syllabusSections: c.modules.map((m) => ({ "@type": "Syllabus", name: m.title, ...(m.description ? { description: m.description } : {}) })) } : {}),
+  };
+}
+
+/** BlogPosting (schema.org) for an article page. Published by the organisation; no invented author. */
+export function blogPostingJsonLd(p: BlogPostDetail) {
+  const url = `${site.url}/blog/${p.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: p.title,
+    description: p.seoDescription || p.excerpt,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: "en-IN",
+    datePublished: p.publishedAt,
+    ...(p.updatedAt ? { dateModified: p.updatedAt } : {}),
+    ...(p.image ? { image: p.image.src } : {}),
+    articleSection: p.topic,
+    author: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: site.url },
+    publisher: { "@id": `${site.url}/#organization` },
   };
 }
 

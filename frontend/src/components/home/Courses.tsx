@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getCourses, type Course } from "@/lib/cms";
 import { photos } from "@/lib/content";
-import { Eyebrow } from "../Eyebrow";
+import { SectionHead } from "../SectionHead";
 import { ArrowRightIcon, CheckIcon } from "../icons";
 import { ImageSlot } from "../ImageSlot";
 
@@ -63,34 +63,15 @@ export async function Courses() {
 
   return (
     <section id="courses" aria-labelledby="courses-title" className="pb-12 sm:pb-16 lg:pb-20">
-      <div className="mx-auto w-full px-8 sm:px-14 lg:px-16">
+      <div className="mx-auto w-full px-4 sm:px-14 lg:px-16">
         {/* header */}
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <Eyebrow>Our courses</Eyebrow>
-            <h2
-              id="courses-title"
-              className="mt-4 max-w-xl font-display text-3xl font-semibold tracking-tight text-ink sm:text-5xl"
-            >
-              Professional Accounting Courses in <span className="text-secondary">Calicut</span>
-            </h2>
-          </div>
-          <div className="lg:col-span-5">
-            <p className="text-muted">
-              Coaching for every career goal — from CA coaching in Calicut to ACCA and CMA coaching in Kerala, plus
-              practical short-term accounting courses.
-            </p>
-            <Link
-              href="#contact"
-              className="group mt-5 inline-flex items-center gap-4 rounded-full border border-line py-1.5 pl-5 pr-1.5 text-sm font-semibold text-ink transition hover:border-secondary hover:text-secondary"
-            >
-              Enquire now
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-brand text-white transition group-hover:bg-secondary">
-                <ArrowRightIcon className="h-4 w-4" />
-              </span>
-            </Link>
-          </div>
-        </div>
+        <SectionHead
+          id="courses-title"
+          eyebrow="Our courses"
+          title={<>Professional Accounting Courses in <span className="text-secondary">Calicut</span></>}
+          description="Coaching for every career goal — from CA coaching in Calicut to ACCA and CMA coaching in Kerala, plus practical short-term accounting courses."
+          action={{ href: "/contact", label: "Enquire now", shortLabel: "Enquire" }}
+        />
 
         {/* cards */}
         <ul className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
@@ -108,7 +89,7 @@ export async function Courses() {
                   Job-oriented · {shortTerm.length} {shortTerm.length === 1 ? "course" : "courses"}
                 </span>
                 <h3 className="mt-5 font-display text-2xl font-semibold leading-snug sm:text-3xl">
-                  <Link href="#short-term-courses" className="after:absolute after:inset-0">
+                  <Link href="/courses/short-term" className="after:absolute after:inset-0">
                     Short-term Accounting Courses
                   </Link>
                 </h3>
