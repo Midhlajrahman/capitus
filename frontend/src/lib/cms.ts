@@ -5,7 +5,7 @@
  *  - cacheLife("content") (next.config.ts) is a safety net: content is re-checked hourly even without a webhook.
  *  - Live site: if the backend is down, every page keeps its last good version (see api.ts).
  *  - Sections show only what is entered in the admin: hero banners, gallery ("Life at Capitus"), reviews
- *    ("Voices of success"), Instagram reels and FAQs are each hidden while the admin has none active. No built-in
+ *    ("Voices of success"), Instagram reels, placements, the About page team and FAQs are each hidden while the admin has none active. No built-in
  *    sample content is shown in their place.
  *  - Page SEO: the built-in titles and descriptions (seo.ts) are used only if the backend is unreachable.
  *  - Blog: the backend is the only source (articles have their own pages); if it is unreachable the lists are
@@ -20,7 +20,7 @@ import { mediaPath } from "./media";
 import { site } from "./site";
 
 /** Cache tags the backend may revalidate. Keep in sync with `revalidate_tags` on the Django models. */
-export const CACHE_TAGS = ["hero", "brochure", "results", "seo", "courses", "gallery", "testimonials", "reels", "faqs", "blog"] as const;
+export const CACHE_TAGS = ["hero", "brochure", "results", "seo", "courses", "gallery", "testimonials", "reels", "team", "placements", "faqs", "blog"] as const;
 export type CacheTag = (typeof CACHE_TAGS)[number];
 
 // ---------------------------------------------------------------- hero slides
@@ -223,6 +223,97 @@ export async function getReels(): Promise<Reel[]> {
       caption: text(r.caption),
       cover: r.cover?.url ? { src: mediaPath(r.cover.url), width: r.cover.width, height: r.cover.height } : null,
       playsHere: r.plays_here !== false,
+    }));
+}
+
+// ---------------------------------------------------------------- team (About page)
+export type TeamMember = {
+  id: number;
+  name: string;
+  role: string;
+  qualifications: string[];
+  bio: string;
+  photo: { src: string; width: number | null; height: number | null } | null;
+  linkedin: string;
+};
+
+type TeamResponse = {
+  id: number;
+  name: string;
+  role: string;
+  qualifications: string[];
+  bio: string;
+  photo: ApiImage;
+  linkedin: string;
+}[];
+
+/** Active team members from Django admin (Team), in display order. */
+export async function getTeam(): Promise<TeamMember[]> {
+  "use cache";
+  cacheTag("team");
+  cacheLife("content");
+
+  const data = await apiGet<TeamResponse>("team/");
+  if (!Array.isArray(data)) {
+    cacheLife("minutes"); // backend unreachable: check again soon
+    return [];
+  }
+  return data
+    .filter((m) => text(m.name) && text(m.role))
+    .map((m) => ({
+      id: m.id,
+      name: text(m.name),
+      role: text(m.role),
+      qualifications: (m.qualifications ?? []).map(text).filter(Boolean),
+      bio: text(m.bio),
+      photo: m.photo?.url ? { src: mediaPath(m.photo.url), width: m.photo.width, height: m.photo.height } : null,
+      linkedin: /^https:\/\/([a-z]+\.)?linkedin\.com\//.test(text(m.linkedin)) ? text(m.linkedin) : "",
+    }));
+}
+
+// ---------------------------------------------------------------- placements (home page, /placements)
+export type Placement = {
+  id: number;
+  name: string;
+  company: string;
+  role: string;
+  course: string;
+  image: { src: string; width: number | null; height: number | null };
+  /** The placement post on Instagram ("" = none: the card opens the poster on the site). */
+  link: string;
+};
+
+type PlacementResponse = {
+  id: number;
+  student_name: string;
+  company: string;
+  role: string;
+  course: string;
+  image: ApiImage;
+  link: string;
+}[];
+
+/** Active placements from Django admin (Placements), in display order. */
+export async function getPlacements(): Promise<Placement[]> {
+  "use cache";
+  cacheTag("placements");
+  cacheLife("content");
+
+  const data = await apiGet<PlacementResponse>("placements/");
+  if (!Array.isArray(data)) {
+    cacheLife("minutes"); // backend unreachable: check again soon
+    return [];
+  }
+  return data
+    .filter((p) => p.image?.url && text(p.student_name))
+    .map((p) => ({
+      id: p.id,
+      name: text(p.student_name),
+      company: text(p.company),
+      role: text(p.role),
+      course: text(p.course),
+      image: { src: mediaPath(p.image!.url), width: p.image!.width ?? null, height: p.image!.height ?? null },
+      link: text(p.link).startsWith("https://www.instagram.com/") ? text(p.link) : "",
     }));
 }
 

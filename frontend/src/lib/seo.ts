@@ -50,6 +50,12 @@ const PAGES = {
     description:
       "Photos of classrooms, mentoring sessions, events and student life at Capitus Global Business School in Calicut, Kerala.",
   },
+  placements: {
+    path: "/placements",
+    title: "Placements: Capitus Students Placed | Capitus",
+    description:
+      "Meet Capitus students who were placed and started their training after CA, ACCA and CMA coaching at Capitus Global Business School, Calicut.",
+  },
   contact: {
     path: "/contact",
     title: `Contact Us | ${site.name}`,

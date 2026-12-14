@@ -256,3 +256,11 @@ export function InstagramIcon(p: P) {
     </svg>
   );
 }
+
+export function LinkedInIcon(p: P) {
+  return (
+    <svg {...base} viewBox="0 0 24 24" fill="currentColor" {...p}>
+      <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.5 4.77 5.76V21h-4v-5.1c0-1.22-.02-2.78-1.77-2.78-1.77 0-2.04 1.31-2.04 2.69V21h-4z" />
+    </svg>
+  );
+}

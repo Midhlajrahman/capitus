@@ -4,6 +4,7 @@ import { Courses } from "@/components/home/Courses";
 import { Faq } from "@/components/home/Faq";
 import { GallerySection } from "@/components/home/GallerySection";
 import { HeroPhoto } from "@/components/home/HeroPhoto";
+import { PlacementsSection } from "@/components/placements/PlacementsSection";
 import { ReelsSection } from "@/components/home/ReelsSection";
 import { ShortTerm } from "@/components/home/ShortTerm";
 import { Steps } from "@/components/home/Steps";
@@ -35,6 +36,7 @@ export default function HomePage() {
       <Courses />
       <Steps />
       <ShortTerm />
+      <PlacementsSection />
       <GallerySection />
       <TestimonialsSection />
       <ReelsSection />

@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [{ professional, shortTerm }, posts] = await Promise.all([getCourses(), getBlogPosts()]);
-  const pages = ["", "/about", "/courses/professional", "/courses/short-term", "/blog", "/gallery", "/contact", "/privacy-policy"].map((path) => ({
+  const pages = ["", "/about", "/courses/professional", "/courses/short-term", "/blog", "/placements", "/gallery", "/contact", "/privacy-policy"].map((path) => ({
     url: `${site.url}${path}`,
     changeFrequency: "monthly" as const,
     priority: path === "" ? 1 : path === "/privacy-policy" ? 0.2 : 0.8,

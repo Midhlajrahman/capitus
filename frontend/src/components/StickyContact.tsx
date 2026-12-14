@@ -4,7 +4,7 @@ import { PhoneIcon, WhatsAppIcon } from "./icons";
 /**
  * Floating contact buttons (bottom-right), icon only. Server component, CSS only.
  *
- * WhatsApp: one clean square green button (soft corners) (solid green gradient, white icon,
+ * WhatsApp: one clean green button, round on computers and tablets, soft-cornered square on phones (solid green gradient, white icon,
  *   soft green shadow). No white edge, no highlight, no outer ring.
  * Call: a solid navy button, same size as WhatsApp on phones, phones only (desktop visitors have the
  *   number in the header). Delete that <a> if you don't want it.
@@ -29,7 +29,7 @@ export function StickyContact() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat with us on WhatsApp (opens in a new tab)"
-          className="group relative grid h-full w-full place-items-center rounded-card bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white shadow-[0_12px_28px_-8px_rgba(18,140,126,0.7)] transition duration-300 hover:-translate-y-0.5 hover:scale-105 hover:shadow-[0_16px_34px_-8px_rgba(18,140,126,0.85)] active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand motion-reduce:transition-none"
+          className="group relative grid h-full w-full place-items-center rounded-card bg-gradient-to-br sm:rounded-full from-[#25D366] to-[#128C7E] text-white shadow-[0_12px_28px_-8px_rgba(18,140,126,0.7)] transition duration-300 hover:-translate-y-0.5 hover:scale-105 hover:shadow-[0_16px_34px_-8px_rgba(18,140,126,0.85)] active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand motion-reduce:transition-none"
         >
           <WhatsAppIcon className="h-6 w-6 sm:h-8 sm:w-8 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transition-none" />
         </a>

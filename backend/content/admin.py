@@ -16,6 +16,8 @@ from .models import (
     HeroBanner,
     InstagramReel,
     PageSeo,
+    TeamMember,
+    Placement,
     Results,
     Testimonial,
 )
@@ -356,6 +358,93 @@ class InstagramReelAdmin(admin.ModelAdmin):
                 obj.cover_height or "?",
             )
         return "No cover uploaded yet."
+
+
+@admin.register(TeamMember)
+class TeamMemberAdmin(admin.ModelAdmin):
+    """The "Our team" section of the About page. Only real people, with their consent."""
+
+    list_display = ("avatar", "name", "role", "is_active", "order")
+    list_display_links = ("avatar", "name")
+    list_editable = ("is_active", "order")
+    list_filter = ("is_active",)
+    search_fields = ("name", "role", "qualifications")
+    fieldsets = (
+        (
+            None,
+            {
+                "fields": ("name", "role", "qualifications", "bio", "photo", "photo_preview", "linkedin"),
+                "description": "Photo: a portrait of 800 × 1000 px (4:5) with the face in the upper half. "
+                "The section shows on the About page once at least one member is active.",
+            },
+        ),
+        ("Display", {"fields": ("is_active", "order")}),
+    )
+    readonly_fields = ("photo_preview",)
+
+    @admin.display(description="Photo")
+    def avatar(self, obj):
+        if obj.photo:
+            return format_html(
+                '<img src="{}" alt="" style="width:40px;height:50px;object-fit:cover;border-radius:6px" />', obj.photo.url
+            )
+        return "—"
+
+    @admin.display(description="Current photo")
+    def photo_preview(self, obj):
+        if obj and obj.photo:
+            return format_html(
+                '<img src="{}" alt="" style="max-width:200px;border-radius:12px" /><br>{} × {} px',
+                obj.photo.url,
+                obj.photo_width or "?",
+                obj.photo_height or "?",
+            )
+        return "No photo: the initials are shown."
+
+
+@admin.register(Placement)
+class PlacementAdmin(admin.ModelAdmin):
+    """Placed students for the home page "Placements" section and the /placements page."""
+
+    list_display = ("thumb", "student_name", "company", "role", "course", "is_active", "order")
+    list_display_links = ("thumb", "student_name")
+    list_editable = ("is_active", "order")
+    list_filter = ("is_active", "course")
+    search_fields = ("student_name", "company", "role", "course")
+    fieldsets = (
+        (
+            None,
+            {
+                "fields": ("image", "image_preview", "student_name", "company", "role", "course", "link"),
+                "description": (
+                    "Poster: the placement post from Instagram, 1080 × 1350 px (4:5). Type the student's name (and "
+                    "the company if known) for Google and screen readers, and paste the post link so the card opens "
+                    "it. The section shows once at least one placement is active."
+                ),
+            },
+        ),
+        ("Display", {"fields": ("is_active", "order")}),
+    )
+    readonly_fields = ("image_preview",)
+
+    @admin.display(description="Poster")
+    def thumb(self, obj):
+        if obj.image:
+            return format_html(
+                '<img src="{}" alt="" style="width:36px;height:64px;object-fit:cover;border-radius:6px" />', obj.image.url
+            )
+        return "—"
+
+    @admin.display(description="Current poster")
+    def image_preview(self, obj):
+        if obj and obj.image:
+            return format_html(
+                '<img src="{}" alt="" style="max-width:200px;border-radius:12px" /><br>{} × {} px',
+                obj.image.url,
+                obj.image_width or "?",
+                obj.image_height or "?",
+            )
+        return "No poster uploaded yet."
 
 
 @admin.register(Faq)

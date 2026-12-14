@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Familjen_Grotesk, Sora } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { StickyContact } from "@/components/StickyContact";
 import { Header, type CourseMenu } from "@/components/Header";
@@ -11,12 +11,10 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-// Brand fonts, self-hosted by next/font (both variable-weight):
-//  - Sora for titles (headings, labels, big numbers) and the home About statement: geometric like the logo,
-//    and easy to read
-//  - Familjen Grotesk (as on capitus.in) for body text, buttons and menus
-const familjen = Familjen_Grotesk({ variable: "--font-familjen", subsets: ["latin"], display: "swap" });
-const sora = Sora({ variable: "--font-sora", subsets: ["latin"], display: "swap" });
+// Brand font, self-hosted by next/font (variable weight 200–800): Plus Jakarta Sans for everything — headings,
+// body text, buttons, menus and the home About statement. Clean and professional, easy to read at small sizes,
+// confident in the big uppercase titles. One family keeps the site consistent and loads a single font file.
+const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -60,7 +58,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     // suppressHydrationWarning: browser extensions (e.g. GitMind, Grammarly, dark-mode tools) add attributes
     // to <html> before React loads. This only silences attribute diffs on this one element, not its children.
     // data-loaded: the page is shown at once (no loading screen on a full page load), so animations start straight away
-    <html lang="en-IN" data-loaded="true" className={`${familjen.variable} ${sora.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en-IN" data-loaded="true" className={`${jakarta.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="flex min-h-full flex-col font-sans">
         <noscript>
           {/* without JS: no loader, and entrance animations run normally */}

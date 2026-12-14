@@ -565,3 +565,73 @@ class InstagramReelApiTests(TestCase):
         reel = self.make()
         for url in ("/admin/content/instagramreel/", "/admin/content/instagramreel/add/", f"/admin/content/instagramreel/{reel.pk}/change/"):
             self.assertEqual(self.client.get(url).status_code, 200, url)
+
+
+@override_settings(MEDIA_ROOT=MEDIA, FRONTEND_REVALIDATE_URL="", REVALIDATE_SECRET="")
+@override_settings(MEDIA_ROOT=MEDIA, FRONTEND_REVALIDATE_URL="", REVALIDATE_SECRET="")
+class TeamApiTests(TestCase):
+    def test_active_members_in_order(self):
+        from .models import TeamMember
+
+        TeamMember.objects.create(name="Second", role="Faculty", order=2, qualifications="CA,  CMA (USA) ,")
+        TeamMember.objects.create(name="First", role="Director", order=1, photo=make_image("p.jpg", size=(40, 50)))
+        TeamMember.objects.create(name="Hidden", role="Faculty", is_active=False)
+        data = self.client.get("/api/v1/team/").json()
+        self.assertEqual([m["name"] for m in data], ["First", "Second"])
+        self.assertEqual(data[1]["qualifications"], ["CA", "CMA (USA)"])
+        self.assertIsNone(data[1]["photo"])
+        self.assertEqual((data[0]["photo"]["width"], data[0]["photo"]["height"]), (40, 50))
+
+    def test_linkedin_must_be_linkedin(self):
+        from .models import TeamMember
+
+        with self.assertRaises(ValidationError):
+            TeamMember(name="A", role="B", linkedin="https://example.com/me").full_clean()
+
+    def test_admin_pages_load(self):
+        from django.contrib.auth import get_user_model
+
+        from .models import TeamMember
+
+        self.client.force_login(get_user_model().objects.create_superuser("admin", "a@example.com", "x"))
+        m = TeamMember.objects.create(name="A", role="B")
+        for url in ("/admin/content/teammember/", "/admin/content/teammember/add/", f"/admin/content/teammember/{m.pk}/change/"):
+            self.assertEqual(self.client.get(url).status_code, 200, url)
+
+
+@override_settings(MEDIA_ROOT=MEDIA, FRONTEND_REVALIDATE_URL="", REVALIDATE_SECRET="")
+class PlacementApiTests(TestCase):
+    def test_active_placements_in_order(self):
+        from .models import Placement
+
+        Placement.objects.create(student_name="Second", company="EY", order=2, image=make_image("a.jpg", size=(90, 160)))
+        Placement.objects.create(student_name="First", company="KPMG", role="Analyst", course="ACCA", order=1, image=make_image("b.jpg"))
+        Placement.objects.create(student_name="Hidden", company="X", is_active=False, image=make_image("c.jpg"))
+        data = self.client.get("/api/v1/placements/").json()
+        self.assertEqual([p["student_name"] for p in data], ["First", "Second"])
+        self.assertEqual((data[0]["role"], data[0]["course"]), ("Analyst", "ACCA"))
+        self.assertEqual((data[1]["image"]["width"], data[1]["image"]["height"]), (90, 160))
+
+    def test_admin_pages_load(self):
+        from django.contrib.auth import get_user_model
+
+        from .models import Placement
+
+        self.client.force_login(get_user_model().objects.create_superuser("admin", "a@example.com", "x"))
+        p = Placement.objects.create(student_name="A", company="B", image=make_image("d.jpg"))
+        for url in ("/admin/content/placement/", "/admin/content/placement/add/", f"/admin/content/placement/{p.pk}/change/"):
+            self.assertEqual(self.client.get(url).status_code, 200, url)
+
+    def test_link_must_be_instagram(self):
+        from .models import Placement
+
+        p = Placement(student_name="A", company="B", image=make_image("e.jpg"), link="https://example.com/x")
+        with self.assertRaises(ValidationError):
+            p.full_clean()
+        p.link = "https://www.instagram.com/p/DAbc123xyz/"
+        p.full_clean()
+
+    def test_placements_page_seo_seeded(self):
+        from .models import PageSeo
+
+        self.assertTrue(PageSeo.objects.filter(page="placements").exists())

@@ -14,6 +14,8 @@ from .views import (
     ResultsDetail,
     TestimonialList,
     InstagramReelList,
+    TeamMemberList,
+    PlacementList,
 )
 
 urlpatterns = [
@@ -24,6 +26,8 @@ urlpatterns = [
     path("gallery/", GalleryList.as_view(), name="gallery"),
     path("testimonials/", TestimonialList.as_view(), name="testimonials"),
     path("reels/", InstagramReelList.as_view(), name="reels"),
+    path("team/", TeamMemberList.as_view(), name="team"),
+    path("placements/", PlacementList.as_view(), name="placements"),
     path("blog/", BlogPostList.as_view(), name="blog"),
     path("blog/<slug:slug>/", BlogPostDetail.as_view(), name="blog-detail"),
     path("faqs/", FaqList.as_view(), name="faqs"),

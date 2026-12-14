@@ -32,10 +32,10 @@
   --radius-card: 0.75rem;
   --radius-inner: 0.5rem;
 
-  /* body: Familjen Grotesk · titles: Sora (geometric, like the logo). One named font each, then a generic fallback. */
-  --font-sans: var(--font-familjen), sans-serif;
-  --font-display: var(--font-sora), sans-serif;
-  --font-statement: var(--font-sora), sans-serif;
+  /* one family for everything: Plus Jakarta Sans (layout.tsx), then a generic fallback */
+  --font-sans: var(--font-jakarta), sans-serif;
+  --font-display: var(--font-jakarta), sans-serif;
+  --font-statement: var(--font-jakarta), sans-serif;
 
   /* Hero animations (all disabled under prefers-reduced-motion, see below) */
   --animate-fade-up: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -185,7 +185,7 @@ body {
   background: #fff;
   color: var(--color-ink);
 }
-/* every title uses the display font (Sora); body text stays Familjen Grotesk */
+/* every title uses the display font (Plus Jakarta Sans, like the body text) */
 /* In @layer base so a utility class (e.g. `font-sans` on a heading) can still override it. */
 @layer base {
   h1, h2, h3, h4, h5, h6 {

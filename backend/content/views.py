@@ -7,7 +7,7 @@ from rest_framework.generics import CreateAPIView, ListAPIView, RetrieveAPIView
 from rest_framework.response import Response
 from rest_framework.throttling import SimpleRateThrottle
 
-from .models import BlogPost, Brochure, Course, Faq, Gallery, HeroBanner, InstagramReel, PageSeo, Results, Testimonial
+from .models import BlogPost, Brochure, Course, Faq, Gallery, HeroBanner, InstagramReel, PageSeo, Placement, Results, TeamMember, Testimonial
 from .serializers import (
     BlogPostDetailSerializer,
     BlogPostSerializer,
@@ -22,6 +22,8 @@ from .serializers import (
     ResultsSerializer,
     TestimonialSerializer,
     InstagramReelSerializer,
+    TeamMemberSerializer,
+    PlacementSerializer,
 )
 
 
@@ -89,6 +91,26 @@ class InstagramReelList(ListAPIView):
 
     def get_queryset(self):
         return InstagramReel.objects.filter(is_active=True)
+
+
+class TeamMemberList(ListAPIView):
+    """Active team members, in display order."""
+
+    serializer_class = TeamMemberSerializer
+    pagination_class = None
+
+    def get_queryset(self):
+        return TeamMember.objects.filter(is_active=True)
+
+
+class PlacementList(ListAPIView):
+    """Active placements, in display order."""
+
+    serializer_class = PlacementSerializer
+    pagination_class = None
+
+    def get_queryset(self):
+        return Placement.objects.filter(is_active=True)
 
 
 class FaqList(ListAPIView):

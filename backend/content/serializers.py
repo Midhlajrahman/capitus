@@ -15,6 +15,8 @@ from .models import (
     HeroBanner,
     InstagramReel,
     PageSeo,
+    Placement,
+    TeamMember,
     Results,
     Testimonial,
 )
@@ -114,6 +116,32 @@ class InstagramReelSerializer(serializers.ModelSerializer):
 
     def get_cover(self, obj):
         return image_data(obj.cover, obj.cover_width, obj.cover_height, self.context.get("request"))
+
+
+class TeamMemberSerializer(serializers.ModelSerializer):
+    qualifications = serializers.SerializerMethodField()
+    photo = serializers.SerializerMethodField()
+
+    class Meta:
+        model = TeamMember
+        fields = ("id", "name", "role", "qualifications", "bio", "photo", "linkedin")
+
+    def get_qualifications(self, obj):
+        return [q.strip() for q in obj.qualifications.split(",") if q.strip()]
+
+    def get_photo(self, obj):
+        return image_data(obj.photo, obj.photo_width, obj.photo_height, self.context.get("request"))
+
+
+class PlacementSerializer(serializers.ModelSerializer):
+    image = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Placement
+        fields = ("id", "student_name", "company", "role", "course", "image", "link")
+
+    def get_image(self, obj):
+        return image_data(obj.image, obj.image_width, obj.image_height, self.context.get("request"))
 
 
 class FaqSerializer(serializers.ModelSerializer):

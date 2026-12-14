@@ -15,6 +15,7 @@ const isSet = (v: string) => !v.startsWith("[");
 
 const explore = [
   { label: "About Us", href: "/about" },
+  { label: "Placements", href: "/placements" },
   { label: "Insights", href: "/blog" },
   { label: "Contact Us", href: "/contact" },
   { label: "Campus life", href: "/gallery" },

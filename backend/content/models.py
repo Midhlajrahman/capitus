@@ -162,6 +162,7 @@ class PageSeo(BaseModel):
         BLOG = "blog", "Insights (blog)"
         GALLERY = "gallery", "Campus life (gallery)"
         CONTACT = "contact", "Contact Us"
+        PLACEMENTS = "placements", "Placements"
 
     revalidate_tags = ("seo",)
 
@@ -537,6 +538,111 @@ class InstagramReel(BaseModel):
 
     def __str__(self):
         return self.caption or self.url
+
+
+class TeamMember(BaseModel):
+    """A member of the Capitus team for the "Our team" section of the About page, shown in `order`.
+    Only real people, with their consent for the name, role and photo."""
+
+    revalidate_tags = ("team",)
+
+    name = models.CharField(max_length=80)
+    role = models.CharField(
+        max_length=80, help_text="Shown under the name, e.g. “Director”, “CMA USA Faculty” or “Student Counsellor”."
+    )
+    qualifications = models.CharField(
+        max_length=120,
+        blank=True,
+        help_text="Optional, comma-separated, e.g. “CA, CMA (USA)”. Each is shown as a small tag.",
+    )
+    bio = models.TextField(
+        "short bio", max_length=300, blank=True, help_text="Optional, one or two sentences (max 300 characters)."
+    )
+    photo = models.ImageField(
+        upload_to="team/",
+        blank=True,
+        validators=IMAGE_VALIDATORS,
+        help_text="Optional portrait, 800 × 1000 px (4:5, face in the upper half), JPG, PNG or WebP, max 5 MB. "
+        "Without one, the person's initials are shown.",
+    )
+    photo_width = models.PositiveIntegerField(null=True, blank=True, editable=False)
+    photo_height = models.PositiveIntegerField(null=True, blank=True, editable=False)
+    linkedin = models.URLField(
+        "LinkedIn profile", blank=True, help_text="Optional, e.g. https://www.linkedin.com/in/…"
+    )
+    order = models.PositiveIntegerField(default=0, help_text="Members are shown from the lowest number.")
+
+    class Meta:
+        ordering = ("order", "id")
+        verbose_name = "Team member"
+        verbose_name_plural = "Team"
+
+    def clean(self):
+        super().clean()
+        if self.linkedin and "linkedin.com/" not in self.linkedin:
+            raise ValidationError({"linkedin": "Paste a LinkedIn profile link (https://www.linkedin.com/…)."})
+
+    def save(self, *args, **kwargs):
+        measure_image(self, "photo", "photo_width", "photo_height")
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return f"{self.name} ({self.role})"
+
+
+class Placement(BaseModel):
+    """A placed student for the "Placements" section (home page) and the /placements page, shown in `order`.
+    Usually the placement poster from the Capitus Instagram “Placements” highlight, with the details typed in
+    (Instagram does not let a website read story highlights, so each poster is uploaded here).
+    Only real placements, with the student's consent."""
+
+    revalidate_tags = ("placements",)
+
+    student_name = models.CharField("student's name", max_length=80)
+    company = models.CharField(
+        max_length=100, blank=True, help_text="Optional: where the student was placed, e.g. “EY” or “Deloitte”."
+    )
+    role = models.CharField(
+        "job title", max_length=80, blank=True, help_text="Optional, e.g. “Audit Associate” or “Accounts Executive”."
+    )
+    course = models.CharField(
+        max_length=40, blank=True, help_text="Optional: the course the student did at Capitus, e.g. “ACCA” or “CMA USA”."
+    )
+    image = models.ImageField(
+        "poster",
+        upload_to="placements/",
+        validators=IMAGE_VALIDATORS,
+        help_text="The placement poster: 1080 × 1350 px (4:5, the size of an Instagram post), JPG, PNG or WebP, "
+        "max 5 MB. Shown on a 4:5 card; the whole poster opens when clicked.",
+    )
+    image_width = models.PositiveIntegerField(null=True, blank=True, editable=False)
+    image_height = models.PositiveIntegerField(null=True, blank=True, editable=False)
+    link = models.URLField(
+        "Instagram post link",
+        max_length=300,
+        blank=True,
+        help_text="Optional: the placement post on Instagram (open it, tap ⋯ → Copy link, paste here). Clicking the "
+        "card then opens that post; without a link it opens the poster full size on the website.",
+    )
+    order = models.PositiveIntegerField(default=0, help_text="Placements are shown from the lowest number (newest first is best).")
+
+    class Meta:
+        ordering = ("order", "-id")
+        verbose_name = "Placement"
+        verbose_name_plural = "Placements"
+
+    def clean(self):
+        super().clean()
+        if self.link and not self.link.startswith("https://www.instagram.com/"):
+            raise ValidationError({"link": "Paste an Instagram link, e.g. https://www.instagram.com/p/DAbc123xyz/."})
+
+    def save(self, *args, **kwargs):
+        measure_image(self, "image", "image_width", "image_height")
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return f"{self.student_name} at {self.company}" if self.company else self.student_name
+
 
 
 class Faq(BaseModel):
