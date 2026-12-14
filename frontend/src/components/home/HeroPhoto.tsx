@@ -5,7 +5,7 @@ import { ArrowRightIcon, DownloadIcon } from "../icons";
 import { Chamfer } from "../ui";
 import { CountUp } from "./CountUp";
 import { HeroCopy, HeroPhotos, HeroStage } from "./HeroPhotoSlider";
-import { HeroArrows, HeroSliderProvider } from "./HeroSlider";
+import { HeroDots, HeroSliderProvider } from "./HeroSlider";
 
 /**
  * Background-photo hero (alternative to HeroEditorial; app/page.tsx picks which one is shown).
@@ -68,8 +68,8 @@ export async function HeroPhoto() {
           <Results className="mt-8 w-fit gap-8 border-t border-white/25 pt-5 lg:hidden" labelClass="text-white/75" />
         </div>
 
-        {/* previous / next on the left and right edges (only with two or more banners) */}
-        <HeroArrows />
+        {/* slide dots, centred at the bottom (only with two or more banners) */}
+        <HeroDots className="absolute bottom-4 left-1/2 -translate-x-1/2 sm:bottom-5" />
 
         {/* desktop: white notch cut out of the photo's corner (right padding leaves room for the WhatsApp button) */}
         <div

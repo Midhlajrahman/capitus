@@ -4,7 +4,7 @@ import Image from "next/image";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import type { HeroSlide } from "@/lib/cms";
 import { onAppLoaded } from "../PageLoader";
-import { ChevronLeftIcon, ChevronRightIcon, ShieldCheckIcon } from "../icons";
+import { ShieldCheckIcon } from "../icons";
 
 /**
  * Hero slider (slides come from Django admin). Split into pieces that share state through context so the
@@ -190,42 +190,39 @@ export function HeroText({ slides }: { slides: HeroSlide[] }) {
   );
 }
 
-/** One side arrow: a large thin chevron, no box; a soft shadow keeps it visible on any photo, lime on hover. */
-const SIDE_ARROW =
-  "absolute z-10 grid h-14 w-10 -translate-y-1/2 place-items-center text-white [filter:drop-shadow(0_2px_6px_rgb(0_0_0/0.55))] transition hover:text-accent focus-visible:text-accent sm:h-16 sm:w-12";
-
 /**
- * Previous / next arrows on the left and right edges of the photo hero, halfway down the photo
- * (phones and tablets: the photo fills the top two thirds of the card). Hidden when there is only one slide.
+ * Small dots centred at the bottom of the photo hero, one per banner: the current one is a longer lime pill, the
+ * others small white dots. Each dot jumps to its banner (the hit area is larger than the dot, for fingers).
+ * Hidden when there is only one slide.
  */
-export function HeroArrows() {
+export function HeroDots({ className = "" }: { className?: string }) {
   const { active, count, go, setHold } = useSlider();
   if (count < 2) return null;
-  const hold = {
-    onPointerEnter: (e: React.PointerEvent) => e.pointerType === "mouse" && setHold("hover", true),
-    onPointerLeave: () => setHold("hover", false),
-  };
   return (
-    <>
-      <button
-        type="button"
-        onClick={() => go(active - 1)}
-        aria-label={`Previous slide (slide ${active + 1} of ${count})`}
-        className={`${SIDE_ARROW} left-1 top-[33%] sm:left-3 lg:left-4 lg:top-1/2`}
-        {...hold}
-      >
-        <ChevronLeftIcon className="h-9 w-9 sm:h-11 sm:w-11" strokeWidth={1.5} />
-      </button>
-      <button
-        type="button"
-        onClick={() => go(active + 1)}
-        aria-label={`Next slide (slide ${active + 1} of ${count})`}
-        className={`${SIDE_ARROW} right-1 top-[33%] sm:right-3 lg:right-4 lg:top-1/2`}
-        {...hold}
-      >
-        <ChevronRightIcon className="h-9 w-9 sm:h-11 sm:w-11" strokeWidth={1.5} />
-      </button>
-    </>
+    <div
+      role="group"
+      aria-label="Choose slide"
+      className={`flex items-center ${className}`}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setHold("hover", true)}
+      onPointerLeave={() => setHold("hover", false)}
+    >
+      {Array.from({ length: count }, (_, i) => (
+        <button
+          key={i}
+          type="button"
+          onClick={() => go(i)}
+          aria-label={`Show slide ${i + 1} of ${count}`}
+          aria-current={i === active || undefined}
+          className="group/dot grid h-6 place-items-center px-1"
+        >
+          <span
+            className={`block h-2 rounded-full transition-all duration-300 ${
+              i === active ? "w-6 bg-accent" : "w-2 bg-white/50 group-hover/dot:bg-white"
+            }`}
+          />
+        </button>
+      ))}
+    </div>
   );
 }
 
