@@ -1,0 +1,272 @@
+[
+{
+  "model": "content.placement",
+  "pk": 1,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-14T11:24:43.125Z",
+    "updated_at": "2026-12-14T11:28:43.839Z",
+    "student_name": "Anamika",
+    "company": "",
+    "role": "",
+    "course": "CMA",
+    "image": "placements/placement-DMIr5kkxTX5.jpg",
+    "image_width": 1080,
+    "image_height": 1350,
+    "link": "https://www.instagram.com/p/DMIr5kkxTX5/",
+    "order": 15
+  }
+},
+{
+  "model": "content.placement",
+  "pk": 2,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-14T11:24:43.144Z",
+    "updated_at": "2026-12-14T11:28:43.860Z",
+    "student_name": "Rifa Sharin",
+    "company": "",
+    "role": "",
+    "course": "CMA",
+    "image": "placements/placement-DMZsQYpxdAD.jpg",
+    "image_width": 1080,
+    "image_height": 1350,
+    "link": "https://www.instagram.com/p/DMZsQYpxdAD/",
+    "order": 14
+  }
+},
+{
+  "model": "content.placement",
+  "pk": 3,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-14T11:27:13.307Z",
+    "updated_at": "2026-12-14T11:28:43.876Z",
+    "student_name": "Shadiya",
+    "company": "",
+    "role": "",
+    "course": "CMA",
+    "image": "placements/placement-DMen_T8zTsv.jpg",
+    "image_width": 864,
+    "image_height": 1080,
+    "link": "https://www.instagram.com/p/DMen_T8zTsv/",
+    "order": 13
+  }
+},
+{
+  "model": "content.placement",
+  "pk": 4,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-14T11:27:13.390Z",
+    "updated_at": "2026-12-14T11:28:43.883Z",
+    "student_name": "Parvathi",
+    "company": "",
+    "role": "",
+    "course": "CMA",
+    "image": "placements/placement-DMhopZHzVsA.jpg",
+    "image_width": 1080,
+    "image_height": 1350,
+    "link": "https://www.instagram.com/p/DMhopZHzVsA/",
+    "order": 12
+  }
+},
+{
+  "model": "content.placement",
+  "pk": 5,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-14T11:27:13.435Z",
+    "updated_at": "2026-12-14T11:28:43.970Z",
+    "student_name": "Sayooj K.P",
+    "company": "",
+    "role": "",
+    "course": "",
+    "image": "placements/placement-Dbm6qNqRwL4.jpg",
+    "image_width": 1080,
+    "image_height": 1350,
+    "link": "https://www.instagram.com/p/Dbm6qNqRwL4/",
+    "order": 11
+  }
+},
+{
+  "model": "content.placement",
+  "pk": 6,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-14T11:27:13.476Z",
+    "updated_at": "2026-12-14T11:28:43.990Z",
+    "student_name": "Fathima Febin",
+    "company": "",
+    "role": "",
+    "course": "",
+    "image": "placements/placement-Dbm7DSIR27a.jpg",
+    "image_width": 1080,
+    "image_height": 1350,
+    "link": "https://www.instagram.com/p/Dbm7DSIR27a/",
+    "order": 10
+  }
+},
+{
+  "model": "content.placement",
+  "pk": 7,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-14T11:27:13.507Z",
+    "updated_at": "2026-12-14T11:28:44.005Z",
+    "student_name": "Ananthu N.P",
+    "company": "",
+    "role": "",
+    "course": "",
+    "image": "placements/placement-Dbr4_ERReb1.jpg",
+    "image_width": 1080,
+    "image_height": 1350,
+    "link": "https://www.instagram.com/p/Dbr4_ERReb1/",
+    "order": 9
+  }
+},
+{
+  "model": "content.placement",
+  "pk": 8,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-14T11:27:13.553Z",
+    "updated_at": "2026-12-14T11:28:44.019Z",
+    "student_name": "Muhammed Siyad K.K",
+    "company": "",
+    "role": "",
+    "course": "",
+    "image": "placements/placement-Db25cAPTR8f.jpg",
+    "image_width": 1080,
+    "image_height": 1350,
+    "link": "https://www.instagram.com/p/Db25cAPTR8f/",
+    "order": 8
+  }
+},
+{
+  "model": "content.placement",
+  "pk": 9,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-14T11:27:13.599Z",
+    "updated_at": "2026-12-14T11:28:44.027Z",
+    "student_name": "Hiba Fathima",
+    "company": "",
+    "role": "",
+    "course": "",
+    "image": "placements/placement-DcieLQUTdsH.jpg",
+    "image_width": 1080,
+    "image_height": 1350,
+    "link": "https://www.instagram.com/p/DcieLQUTdsH/",
+    "order": 7
+  }
+},
+{
+  "model": "content.placement",
+  "pk": 10,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-14T11:27:25.985Z",
+    "updated_at": "2026-12-14T11:28:44.041Z",
+    "student_name": "Fathima Irfana T.V.P",
+    "company": "",
+    "role": "",
+    "course": "",
+    "image": "placements/placement-Dc0BLUqzKFc.jpg",
+    "image_width": 1080,
+    "image_height": 1350,
+    "link": "https://www.instagram.com/p/Dc0BLUqzKFc/",
+    "order": 6
+  }
+},
+{
+  "model": "content.placement",
+  "pk": 11,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-14T11:27:39.057Z",
+    "updated_at": "2026-12-14T11:28:44.058Z",
+    "student_name": "Ashina Abdurahiman",
+    "company": "",
+    "role": "",
+    "course": "",
+    "image": "placements/placement-DdVfsAlzNgw.jpg",
+    "image_width": 1080,
+    "image_height": 1350,
+    "link": "https://www.instagram.com/p/DdVfsAlzNgw/",
+    "order": 5
+  }
+},
+{
+  "model": "content.placement",
+  "pk": 12,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-14T11:28:44.198Z",
+    "updated_at": "2026-12-14T11:28:44.198Z",
+    "student_name": "Fathima Fida P.P",
+    "company": "",
+    "role": "",
+    "course": "",
+    "image": "placements/placement-DeeGi8yzye-.jpg",
+    "image_width": 1080,
+    "image_height": 1350,
+    "link": "https://www.instagram.com/p/DeeGi8yzye-/",
+    "order": 4
+  }
+},
+{
+  "model": "content.placement",
+  "pk": 13,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-14T11:28:44.221Z",
+    "updated_at": "2026-12-14T11:28:44.221Z",
+    "student_name": "Surya K",
+    "company": "",
+    "role": "",
+    "course": "",
+    "image": "placements/placement-DfG0dLJT9Pq.jpg",
+    "image_width": 1080,
+    "image_height": 1350,
+    "link": "https://www.instagram.com/p/DfG0dLJT9Pq/",
+    "order": 3
+  }
+},
+{
+  "model": "content.placement",
+  "pk": 14,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-14T11:28:44.246Z",
+    "updated_at": "2026-12-14T11:28:44.246Z",
+    "student_name": "Ahila M.T",
+    "company": "",
+    "role": "",
+    "course": "",
+    "image": "placements/placement-Dfov6lOzgrK.jpg",
+    "image_width": 1080,
+    "image_height": 1350,
+    "link": "https://www.instagram.com/p/Dfov6lOzgrK/",
+    "order": 2
+  }
+},
+{
+  "model": "content.placement",
+  "pk": 15,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-14T11:28:44.273Z",
+    "updated_at": "2026-12-14T11:28:44.273Z",
+    "student_name": "Rishana Fabin",
+    "company": "",
+    "role": "",
+    "course": "",
+    "image": "placements/placement-DgeTpEzqBLz.jpg",
+    "image_width": 1080,
+    "image_height": 1350,
+    "link": "https://www.instagram.com/p/DgeTpEzqBLz/",
+    "order": 1
+  }
+}
+]
