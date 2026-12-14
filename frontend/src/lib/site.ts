@@ -33,14 +33,23 @@ export const site = {
   mapUrl: "[GOOGLE_MAPS_LINK]",
   openingHours: "[WORKING_HOURS]", // e.g. "Mon–Sat, 9:00 AM – 6:00 PM"
 
+  /** Keeps Google Search Console access (same code as on capitus.in). Public by design. */
+  googleSiteVerification: "DiELYPANPXje_5EWsF1xwAnYde1nJE9YIC0BS_t_MIo",
+  /** Google Analytics 4, e.g. "G-XXXXXXXXXX". Empty = no analytics is loaded. */
+  googleAnalyticsId: process.env.NEXT_PUBLIC_GA_ID ?? "",
+
+  /** Share picture (WhatsApp, Facebook, LinkedIn) of pages without their own, 1200 × 630. */
+  shareImage: "/images/share-default.png",
+
   // Certification shown in the hero. Keep a copy of the certificate on file.
   certification: "ISO 9001:2015 Certified",
   brochureUrl: "https://capitus.in/wp-content/uploads/2025/05/Capitus-Brochure-2025.pdf",
-  // Optional full-bleed hero photo (wide, >= 2000px, e.g. classroom/campus). null = gradient background.
-  heroBackground: "/images/hero-classroom.webp" as string | null, // SAMPLE (Unsplash, free licence): replace with a real Capitus photo
 
+  // the profiles linked from capitus.in
   social: [
-    // { name: "Instagram", url: "https://instagram.com/..." },  [SOCIAL_LINKS]
+    { name: "Instagram", url: "https://www.instagram.com/capitus_hub_/" },
+    { name: "LinkedIn", url: "https://www.linkedin.com/company/capitus-the-knowledge-hub/" },
+    { name: "YouTube", url: "https://www.youtube.com/channel/UC0j0rYOmikXIvRLNn5Xq1og" },
   ] as { name: string; url: string }[],
 } as const;
 

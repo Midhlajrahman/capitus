@@ -7,12 +7,11 @@
  * that MUST be confirmed by Capitus before launch (or the stat removed).
  */
 export const heroStats = [
-  { value: "500", suffix: "+", label: "Students mentored" },
   { value: "[YEARS]", suffix: "+", label: "Years of experience" },
   { value: "5", suffix: "", label: "Professional course tracks" },
   { value: "[FACULTY]", suffix: "+", label: "Expert faculty" },
 ];
-/** Hero "Backed by Results" figures (client-approved). Keep in sync with records. */
+/** Fallback for getResults() (lib/cms.ts). The live figures are edited in Django admin → Results. */
 export const heroResults = [
   { value: "500", suffix: "+", label: "Students" },
   { value: "80", suffix: "%", label: "Success Rate" },
@@ -58,11 +57,12 @@ export const reasons = [
 /**
  * "What makes us special" on course pages (from the capitus.in course pages). capitus.in repeats two
  * descriptions under the wrong titles, so those two are matched to the right point here.
+ * Read them through getStrengths() (lib/cms.ts), which fills in {successRate} from the admin.
  */
 export const strengths = [
   {
-    title: "Proven success rate – 80%",
-    body: "We take pride in maintaining an impressive 80% success rate, reflecting our commitment to quality education and consistent student achievements.",
+    title: "Proven success rate – {successRate}",
+    body: "We take pride in maintaining an impressive {successRate} success rate, reflecting our commitment to quality education and consistent student achievements.",
     icon: "chart",
   },
   {

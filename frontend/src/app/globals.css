@@ -1,34 +1,41 @@
 @import "tailwindcss";
 
 /*
- * THEME — the only place colours are defined. Swap these values to re-theme the site.
- * Capitus brand palette (priority order): 1. dark blue #04004c, 2. logo blue, 3. yellow #e9ff7a.
- * Logo blue is sampled from public/brand/capitus-mark.png (gradient #1860d0 -> #5898e8, average #3475d7).
- *   brand           #04004c  primary: headings, dark sections (white text 18:1)
- *   brand-dark      #020020  hero/footer backgrounds, body text
- *   secondary       #1f63d2  logo blue: highlights, icons, links on WHITE (5.6:1, AA)
- *   secondary-light #5b9bf0  logo highlight blue for text on DARK/photo backgrounds (7:1 on dark)
- *   accent      #e9ff7a  lime CTAs (always with brand-dark text) and highlights on dark
- *   accent-ink  #1f63d2  "accent" text on WHITE (lime fails contrast on white)
- * Tints (soft/surface/line/accent-dark) are derived from the palette.
+ * THEME — the only place colours are defined. Values match the live site (capitus.in WordPress theme presets).
+ *   brand           #04004c  navy: headings, text, primary buttons (theme-0)
+ *   brand-dark      #020020  darkest navy: hero / dark panels / footer (theme-4)
+ *   indigo          #1c228b  deep indigo cards and panels (theme-1)
+ *   secondary       #4a1dff  electric violet: highlights, links, icons on WHITE (theme gradient end)
+ *   violet          #6c5fff  violet (theme-12)
+ *   secondary-light #8a80ff  light violet: highlights on DARK backgrounds (theme-8)
+ *   accent          #e9ff7a  lime CTAs, always with navy text (theme-2)
+ *   brand-soft      #e7e8ff  lavender tint (theme-7) · surface #f7f7ff (theme-9) · muted = navy at 60% (theme-5)
  */
 @theme {
   --color-brand: #04004c;
   --color-brand-dark: #020020;
-  --color-brand-soft: #ecedfa;
-  --color-secondary: #1f63d2;
-  --color-secondary-light: #5b9bf0;
+  --color-brand-soft: #e7e8ff;
+  --color-indigo: #1c228b;
+  --color-violet: #6c5fff;
+  --color-secondary: #4a1dff;
+  --color-secondary-light: #8a80ff;
   --color-accent: #e9ff7a;
   --color-accent-dark: #d4f03c;
-  --color-accent-ink: #1f63d2;
-  --color-ink: #020020;
-  --color-muted: #4a4f6a;
-  --color-surface: #f5f6fc;
-  --color-line: #dfe1f0;
+  --color-accent-ink: #4a1dff;
+  --color-ink: #04004c;
+  --color-muted: #686694;
+  --color-surface: #f7f7ff;
+  --color-line: #e4e4f4;
   --color-whatsapp: #128c3f;
 
-  --font-sans: var(--font-anek), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-anek), ui-sans-serif, system-ui, sans-serif;
+  /* corners: rounded-card = cards, photos and panels · rounded-inner = things inside a card (photo, icon box, field) */
+  --radius-card: 0.75rem;
+  --radius-inner: 0.5rem;
+
+  /* body: Familjen Grotesk · titles: Sora (geometric, like the logo). One named font each, then a generic fallback. */
+  --font-sans: var(--font-familjen), sans-serif;
+  --font-display: var(--font-sora), sans-serif;
+  --font-statement: var(--font-sora), sans-serif;
 
   /* Hero animations (all disabled under prefers-reduced-motion, see below) */
   --animate-fade-up: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -75,28 +82,18 @@
     0%, 100% { transform: translateX(0); }
     50% { transform: translateX(4px); }
   }
-  /* page loader: mark pops in, wordmark wipes in, then the logo breathes */
-  --animate-loader-pop: loader-pop 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both;
-  --animate-loader-wipe: loader-wipe 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
-  --animate-loader-breathe: loader-breathe 1.6s ease-in-out infinite;
-  --animate-loader-fade-in: loader-fade-in 0.25s ease-out both;
+  /* page-change loader: fades in, a thin line fills (see PageLoader.tsx) */
+  --animate-loader-progress: loader-progress 1.5s cubic-bezier(0.3, 0.6, 0.3, 1) both;
+  --animate-loader-fade-in: loader-fade-in 0.2s ease-out both;
 
-  @keyframes loader-pop {
-    from { transform: scale(0.3) rotate(-25deg); opacity: 0; }
-    to { transform: none; opacity: 1; }
-  }
-  @keyframes loader-wipe {
-    from { clip-path: inset(0 100% 0 0); transform: translateX(-8px); }
-    to { clip-path: inset(0 0 0 0); transform: none; }
+  @keyframes loader-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(0.94); }
   }
   @keyframes loader-fade-in {
     from {
       opacity: 0;
     }
-  }
-  @keyframes loader-breathe {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.04); }
   }
   @keyframes word-up {
     from { transform: translateY(105%); }
@@ -188,6 +185,22 @@ body {
   background: #fff;
   color: var(--color-ink);
 }
+/* every title uses the display font (Sora); body text stays Familjen Grotesk */
+/* In @layer base so a utility class (e.g. `font-sans` on a heading) can still override it. */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+  /* font-size-adjust sizes every title by the height of its lowercase letters, so titles keep the same visual size
+     whichever display font is used: lower the value for smaller titles, raise it for bigger ones.
+     Text switched to `font-sans` is not scaled. */
+  :where(h1, h2, h3, h4, h5, h6), .font-display {
+    font-size-adjust: 0.48;
+  }
+  .font-sans {
+    font-size-adjust: none;
+  }
+}
 /* Nothing may make the page swipe sideways on phones. `clip` (unlike `hidden`) doesn't create a scroll
    container, so sticky elements keep working. */
 html,
@@ -254,7 +267,7 @@ summary::-webkit-details-marker {
 /* Logo-blue gradient text with a slow light sweep (hero highlight). Falls back to solid colour. */
 .text-shine {
   color: var(--color-secondary-light);
-  background: linear-gradient(90deg, var(--color-secondary-light) 0%, #b9d4ff 25%, var(--color-secondary-light) 50%, var(--color-secondary-light) 100%);
+  background: linear-gradient(90deg, var(--color-secondary-light) 0%, #c9c3ff 25%, var(--color-secondary-light) 50%, var(--color-secondary-light) 100%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -274,24 +287,85 @@ html:not([data-loaded]) .anim-gate * {
 }
 
 /* Scroll reveal (see components/RevealOnScroll.tsx). Only active once JS has tagged the elements.
-   Deliberately quiet: one short fade-up, nothing else. */
+   Each plays once; the variants are described in that file. */
 html[data-reveal-ready] [data-reveal-state] {
+  --reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
   transition:
-    opacity 0.5s ease-out var(--reveal-delay, 0ms),
-    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
-}
-/* scrolled past before it could animate: just show it */
-html[data-reveal-ready] [data-reveal-instant] {
-  transition: none !important;
+    opacity 0.6s ease-out var(--reveal-delay, 0ms),
+    transform 0.9s var(--reveal-ease) var(--reveal-delay, 0ms),
+    clip-path 0.9s var(--reveal-ease) var(--reveal-delay, 0ms);
 }
 html[data-reveal-ready] [data-reveal-state="hidden"] {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(40px) scale(0.97);
 }
+html[data-reveal-ready] [data-reveal-variant="soft"][data-reveal-state="hidden"] {
+  transform: translateY(16px);
+}
+/* titles: the clip moves with the text, so it looks like it rises from behind its own baseline */
+html[data-reveal-ready] [data-reveal-variant="title"] {
+  clip-path: inset(-10% -5% -12% -5%);
+}
+html[data-reveal-ready] [data-reveal-variant="title"][data-reveal-state="hidden"] {
+  clip-path: inset(-10% -5% 99% -5%);
+  transform: translateY(100%);
+}
+html[data-reveal-ready] [data-reveal-variant="wipe"] {
+  clip-path: inset(-10% -2% -10% -2%);
+}
+html[data-reveal-ready] [data-reveal-variant="wipe"][data-reveal-state="hidden"] {
+  clip-path: inset(-10% 99% -10% -2%);
+  transform: none;
+}
+html[data-reveal-ready] [data-reveal-variant="photo"] {
+  clip-path: inset(0 0 0 0);
+}
+html[data-reveal-ready] [data-reveal-variant="photo"][data-reveal-state="hidden"] {
+  clip-path: inset(0 0 99% 0);
+  transform: none;
+}
+html[data-reveal-ready] [data-reveal-variant="photo"] img {
+  transition: transform 1.3s var(--reveal-ease) var(--reveal-delay, 0ms);
+}
+html[data-reveal-ready] [data-reveal-variant="photo"][data-reveal-state="hidden"] img {
+  transform: scale(1.18);
+}
+/* progress segments (Steps) fill one after another once their card has arrived */
+html[data-reveal-ready] [data-reveal-state] [data-fill] {
+  transform-origin: left;
+  transition: transform 0.4s ease-out calc(var(--reveal-delay, 0ms) + 350ms + var(--i, 0) * 140ms);
+}
+html[data-reveal-ready] [data-reveal-state="hidden"] [data-fill] {
+  transform: scaleX(0);
+}
+/* scrolled past before it could animate: just show it */
+html[data-reveal-ready] [data-reveal-instant],
+html[data-reveal-ready] [data-reveal-instant] :is(img, [data-fill]) {
+  transition: none !important;
+}
+/* reduced motion: nothing travels or zooms, content only fades (or is uncovered) in place */
 @media (prefers-reduced-motion: reduce) {
-  html[data-reveal-ready] [data-reveal-state="hidden"] {
+  html[data-reveal-ready] [data-reveal-variant][data-reveal-state="hidden"],
+  html[data-reveal-ready] [data-reveal-variant="photo"][data-reveal-state="hidden"] img {
     transform: none;
   }
+}
+
+/* About statement: the words light up one by one as the paragraph is scrolled through (--p is each word's
+   place, 0 to 1). Browsers without scroll-driven animations simply show the full text. */
+@supports (animation-timeline: view()) {
+  .scroll-words {
+    view-timeline: --words block;
+  }
+  .scroll-words > span {
+    animation: word-lit linear both;
+    animation-timeline: --words;
+    animation-range: cover calc(16% + var(--p) * 30%) cover calc(22% + var(--p) * 30%);
+  }
+}
+@keyframes word-lit {
+  from { opacity: 0.6; } /* still readable (contrast above 4.5:1) before it lights up */
+  to { opacity: 1; }
 }
 
 /* Blog article text (HTML from the admin's rich-text editor, see components/blog/ArticleBody.tsx) */
@@ -362,4 +436,123 @@ html[data-reveal-ready] [data-reveal-state="hidden"] {
   .article-body table { font-size: 0.875rem; }
   .article-body th,
   .article-body td { padding: 0.75rem 1rem; }
+}
+
+/* ── Hero design language, shared by every section ─────────────────────────────────────────────────
+   .cut: cut corners (top-right + bottom-left), the shape of the hero's buttons and tiles. The focus
+   outline is drawn inside the shape so clip-path can't hide it. Size with --cut (default 12px). */
+.cut {
+  clip-path: polygon(0 0, calc(100% - var(--cut, 12px)) 0, 100% var(--cut, 12px), 100% 100%, var(--cut, 12px) 100%, 0 calc(100% - var(--cut, 12px)));
+}
+.cut:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -5px;
+}
+/* big uppercase titles fade from solid to soft, like the hero headline */
+.title-ink {
+  background-image: linear-gradient(to bottom, var(--color-ink) 35%, color-mix(in oklab, var(--color-ink) 55%, transparent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.title-light {
+  background-image: linear-gradient(to bottom, #fff 40%, rgb(255 255 255 / 0.5));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Glass cards ──────────────────────────────────────────────────────────────────────────────
+   .glass keeps the card's own colour (a see-through bg-white/55, bg-accent/80… class on the element) and adds
+   the frosted look: a strong blur of what is behind it (no white sheen or edge line).
+   .glass-stage puts soft brand-coloured shapes behind a light section, so the blur has something to show. */
+@layer components {
+  .glass {
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    backdrop-filter: blur(22px) saturate(180%);
+  }
+  .glass-stage {
+    position: relative;
+    isolation: isolate;
+  }
+  .glass-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(18rem 18rem at 8% 38%, rgb(108 95 255 / 0.35), transparent 70%),
+      radial-gradient(16rem 16rem at 92% 30%, rgb(233 255 122 / 0.75), transparent 70%),
+      radial-gradient(20rem 16rem at 62% 78%, rgb(74 29 255 / 0.22), transparent 70%),
+      radial-gradient(14rem 14rem at 30% 92%, rgb(233 255 122 / 0.6), transparent 70%);
+    /* fade out towards the top and bottom, so a shape near an edge is not cut off in a straight line */
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9rem, #000 calc(100% - 9rem), transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 9rem, #000 calc(100% - 9rem), transparent);
+  }
+}
+
+/* Glass buttons: the button keeps its full colour (so text contrast is unchanged) and gets a glassy finish:
+   a soft sheen across the top and a bright top edge. No backdrop-filter here: it gets painted outside the cut
+   corners (bright triangles on dark cards), and behind a solid colour it can't be seen anyway.
+   Add .glass-btn-blur only to see-through buttons that sit on a photo. */
+@layer components {
+  .glass-btn-blur {
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  .glass-btn {
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.22) 0%, rgb(255 255 255 / 0.06) 48%, rgb(255 255 255 / 0) 52%);
+    --tw-inset-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), inset 0 -1px 0 rgb(0 0 0 / 0.12);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow, 0 0 #0000), var(--tw-ring-offset-shadow, 0 0 #0000),
+      var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+/* Offcanvas menu on phones / tablets (components/MobileMenu.tsx): slides in from the right, page behind dims.
+   `allow-discrete` keeps the dialog on screen while it slides out; browsers without it simply close at once. */
+.offcanvas,
+.offcanvas::backdrop {
+  transition:
+    translate 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease,
+    display 0.35s allow-discrete,
+    overlay 0.35s allow-discrete;
+}
+.offcanvas {
+  translate: 100% 0;
+}
+.offcanvas[open] {
+  translate: 0 0;
+}
+.offcanvas::backdrop {
+  background: rgb(2 0 32 / 0.6);
+  opacity: 0;
+}
+.offcanvas[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  .offcanvas[open] {
+    translate: 100% 0;
+  }
+  .offcanvas[open]::backdrop {
+    opacity: 0;
+  }
+}
+/* reduced motion: the panel fades in place instead of sliding */
+@media (prefers-reduced-motion: reduce) {
+  .offcanvas {
+    translate: 0 0;
+    opacity: 0;
+  }
+  .offcanvas[open] {
+    opacity: 1;
+  }
+  @starting-style {
+    .offcanvas[open] {
+      translate: 0 0;
+      opacity: 0;
+    }
+  }
 }

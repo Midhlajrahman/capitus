@@ -17,7 +17,7 @@ export async function Faq({ jsonLd = false }: { jsonLd?: boolean } = {}) {
   const faqs = await getFaqs();
   if (faqs.length === 0) return null;
   return (
-    <section id="faq" aria-labelledby="faq-title" className="pb-12 sm:pb-16 lg:pb-20">
+    <section id="faq" aria-labelledby="faq-title" className="glass-stage pb-12 sm:pb-16 lg:pb-20">
       {jsonLd && (
         <script
           type="application/ld+json"
@@ -28,7 +28,7 @@ export async function Faq({ jsonLd = false }: { jsonLd?: boolean } = {}) {
       <div className="mx-auto grid w-full gap-10 px-4 sm:px-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:px-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Eyebrow>FAQ</Eyebrow>
-          <h2 id="faq-title" className={`mt-4 text-ink ${sectionTitle}`}>
+          <h2 id="faq-title" className={`title-ink mt-4 ${sectionTitle}`}>
             Questions students <span className="text-secondary">ask us most</span>
           </h2>
           <p className="mt-3 max-w-md text-[15px] leading-relaxed text-pretty text-muted sm:text-base">
@@ -37,8 +37,8 @@ export async function Faq({ jsonLd = false }: { jsonLd?: boolean } = {}) {
           </p>
 
           <div
-            data-reveal="up"
-            className="relative mt-10 rounded-[1.75rem] sm:mt-14 bg-white p-6 ring-1 ring-line shadow-[0_30px_60px_-45px_rgba(16,24,80,0.45)] sm:p-7"
+            data-reveal
+            className="relative mt-10 rounded-card sm:mt-14 glass bg-white/55 p-6 ring-1 ring-line shadow-[0_30px_60px_-45px_rgba(16,24,80,0.45)] sm:p-7"
           >
             {/* counsellor cut-out popping out of the card over a lime circle */}
             <div aria-hidden className="pointer-events-none absolute bottom-[3.75rem] right-3 h-44 w-36 sm:bottom-16 sm:right-6 sm:h-72 sm:w-56">
@@ -55,7 +55,7 @@ export async function Faq({ jsonLd = false }: { jsonLd?: boolean } = {}) {
             </div>
 
             <div className="relative max-w-[55%] sm:max-w-[52%]">
-              <p className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.14em] text-secondary">Talk to a counsellor</p>
+              <p className="whitespace-nowrap font-display text-xs font-semibold uppercase tracking-[0.14em] text-secondary">Talk to a counsellor</p>
               <p className="mt-2 font-display text-2xl font-semibold leading-tight text-ink">Still have questions?</p>
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 Get clear answers on courses, eligibility, batches and fees.
@@ -65,7 +65,7 @@ export async function Faq({ jsonLd = false }: { jsonLd?: boolean } = {}) {
             <div className="relative mt-6 flex max-w-[55%] flex-col gap-2.5 sm:max-w-[15rem]">
               <a
                 href={`tel:${site.phone.tel}`}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-brand px-4 py-3 text-sm font-semibold text-white transition hover:bg-secondary"
+                className="cut inline-flex flex-1 items-center justify-center gap-2 bg-brand px-4 py-3 text-sm font-semibold text-white transition hover:bg-secondary glass-btn"
               >
                 <PhoneIcon className="h-4 w-4" /> Call us
               </a>
@@ -73,7 +73,7 @@ export async function Faq({ jsonLd = false }: { jsonLd?: boolean } = {}) {
                 href={whatsappHref()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-white px-4 py-3 text-sm font-semibold text-ink ring-1 ring-line transition hover:ring-[#25d366]"
+                className="cut inline-flex flex-1 items-center justify-center gap-2 bg-surface px-4 py-3 text-sm font-semibold text-ink transition hover:ring-[#25d366]"
               >
                 <WhatsAppIcon className="h-4 w-4 text-[#25d366]" /> WhatsApp
               </a>
@@ -96,19 +96,19 @@ export async function Faq({ jsonLd = false }: { jsonLd?: boolean } = {}) {
               key={`${i}-${f.q}`}
               name="faq"
               open={i === 0}
-              className="faq-item group rounded-[1.25rem] bg-white ring-1 ring-line transition-[background-color,box-shadow] duration-300 hover:ring-secondary/40 open:bg-brand-soft/60 open:ring-secondary/30"
+              className="faq-item group rounded-card bg-white ring-1 ring-line transition-[background-color,box-shadow] duration-300 hover:ring-secondary/40 open:bg-brand-soft/60 open:ring-secondary/30"
             >
-              <summary className="flex cursor-pointer list-none items-center gap-4 rounded-[1.25rem] px-5 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary sm:px-6 sm:py-5">
+              <summary className="flex cursor-pointer list-none items-center gap-4 rounded-card px-5 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary sm:px-6 sm:py-5">
                 <span
                   aria-hidden
-                  className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-surface font-display text-sm font-semibold text-muted transition-colors group-open:bg-secondary group-open:text-white"
+                  className="grid h-9 w-9 shrink-0 place-items-center rounded-inner bg-surface font-display text-sm font-semibold text-muted transition-colors group-open:bg-secondary group-open:text-white"
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="flex-1 text-[0.95rem] font-semibold leading-snug text-ink sm:text-base">{f.q}</h3>
                 <span
                   aria-hidden
-                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full ring-1 ring-line transition duration-300 group-hover:ring-secondary/40 group-open:rotate-45 group-open:bg-brand group-open:text-white group-open:ring-brand"
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-inner ring-1 ring-line transition duration-300 group-hover:ring-secondary/40 group-open:rotate-45 group-open:bg-brand group-open:text-white group-open:ring-brand"
                 >
                   <PlusIcon className="h-4 w-4" />
                 </span>

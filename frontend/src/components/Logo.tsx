@@ -22,6 +22,8 @@ export function Logo({
       width={1417}
       height={247}
       loading={eager ? "eager" : "lazy"}
+      // small and loaded early anyway: never ahead of the page's main photo
+      fetchPriority="low"
       sizes="240px"
       className={className}
     />

@@ -10,14 +10,20 @@ from .views import (
     FaqList,
     GalleryList,
     HeroBannerList,
+    PageSeoList,
+    ResultsDetail,
     TestimonialList,
+    InstagramReelList,
 )
 
 urlpatterns = [
     path("hero/", HeroBannerList.as_view(), name="hero"),
     path("brochure/", BrochureDetail.as_view(), name="brochure"),
+    path("results/", ResultsDetail.as_view(), name="results"),
+    path("seo/", PageSeoList.as_view(), name="seo"),
     path("gallery/", GalleryList.as_view(), name="gallery"),
     path("testimonials/", TestimonialList.as_view(), name="testimonials"),
+    path("reels/", InstagramReelList.as_view(), name="reels"),
     path("blog/", BlogPostList.as_view(), name="blog"),
     path("blog/<slug:slug>/", BlogPostDetail.as_view(), name="blog-detail"),
     path("faqs/", FaqList.as_view(), name="faqs"),

@@ -22,7 +22,7 @@ const iconFor: Record<CourseIcon, typeof BookIcon> = {
  */
 export function ShortTermList({ courses, categories }: { courses: Course[]; categories: string[] }) {
   return (
-    <section id="short-term-courses" aria-labelledby="short-term-title" className="pb-12 sm:pb-16 lg:pb-20">
+    <section id="short-term-courses" aria-labelledby="short-term-title" className="glass-stage pb-12 sm:pb-16 lg:pb-20">
       <div className="mx-auto w-full px-4 sm:px-14 lg:px-16">
         {/* header */}
         <SectionHead
@@ -61,13 +61,13 @@ export function ShortTermGrid({ courses, categories }: { courses: Course[]; cate
                 type="button"
                 aria-pressed={on}
                 onClick={() => setFilter(f)}
-                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition ${
+                className={`inline-flex items-center gap-2 rounded-inner px-4 py-2 text-sm font-semibold transition ${
                   on ? "bg-brand text-white" : "bg-surface text-ink ring-1 ring-line hover:text-secondary hover:ring-secondary/50"
                 }`}
               >
                 {f}
                 <span
-                  className={`grid h-5 min-w-5 place-items-center rounded-full px-1 text-[11px] ${
+                  className={`grid h-5 min-w-5 place-items-center rounded-[4px] px-1 text-[11px] ${
                     on ? "bg-accent text-brand-dark" : "bg-white text-muted ring-1 ring-line"
                   }`}
                 >
@@ -86,10 +86,10 @@ export function ShortTermGrid({ courses, categories }: { courses: Course[]; cate
           return (
             <li
               key={c.id}
-              className="group relative flex flex-col rounded-[1.5rem] bg-surface p-6 ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_24px_50px_-30px_rgba(31,99,210,0.5)] hover:ring-secondary/40"
+              className="group relative flex flex-col glass rounded-card bg-surface/55 p-6 ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:bg-white/80 hover:shadow-[0_24px_50px_-30px_rgba(74,29,255,0.5)] hover:ring-secondary/40"
             >
               <div className="flex items-center justify-between">
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-white text-secondary ring-1 ring-line transition duration-300 group-hover:bg-secondary group-hover:text-white group-hover:ring-secondary">
+                <span className="grid h-11 w-11 place-items-center rounded-inner bg-white text-secondary ring-1 ring-line transition duration-300 group-hover:bg-secondary group-hover:text-white group-hover:ring-secondary">
                   <Icon className="h-5 w-5" />
                 </span>
                 {c.category && (
@@ -103,7 +103,7 @@ export function ShortTermGrid({ courses, categories }: { courses: Course[]; cate
               <div className="mt-auto pt-5">
                 <Link
                   href={`/courses/${c.slug}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-secondary after:absolute after:inset-0 after:rounded-[1.5rem]"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-secondary after:absolute after:inset-0 after:rounded-card"
                 >
                   View course
                   <ArrowRightIcon className="h-4 w-4 transition group-hover:translate-x-1" />
@@ -114,7 +114,7 @@ export function ShortTermGrid({ courses, categories }: { courses: Course[]; cate
         })}
 
         {/* counsellor card */}
-        <li className="relative isolate flex flex-col justify-between overflow-hidden rounded-[1.5rem] bg-brand p-6 text-white">
+        <li className="relative isolate flex flex-col justify-between overflow-hidden rounded-card bg-brand p-6 text-white">
           <div aria-hidden className="absolute -right-16 -top-16 -z-10 h-48 w-48 rounded-full bg-secondary/60 blur-3xl" />
           <div>
             <p className="font-display text-xl font-semibold">Not sure which course fits you?</p>
@@ -125,17 +125,17 @@ export function ShortTermGrid({ courses, categories }: { courses: Course[]; cate
           <div className="mt-6 flex flex-wrap gap-2">
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-3 rounded-full bg-accent py-1.5 pl-4 pr-1.5 text-sm font-semibold text-brand-dark transition hover:bg-accent-dark"
+              className="group inline-flex items-center gap-3 cut bg-accent py-3 px-5 text-sm font-semibold text-brand-dark transition hover:bg-accent-dark glass-btn"
             >
               Talk to a counsellor
-              <span className="grid h-7 w-7 place-items-center rounded-full bg-brand text-white">
+              <span aria-hidden className="grid place-items-center transition group-hover:translate-x-0.5">
                 <ArrowRightIcon className="h-3.5 w-3.5" />
               </span>
             </Link>
             <a
               href={`tel:${site.phone.tel}`}
               aria-label={`Call ${site.phone.display}`}
-              className="grid h-10 w-10 place-items-center rounded-full ring-1 ring-white/30 transition hover:bg-white/10"
+              className="grid h-10 w-10 place-items-center rounded-inner ring-1 ring-white/30 transition hover:bg-white/10"
             >
               <PhoneIcon className="h-4 w-4" />
             </a>

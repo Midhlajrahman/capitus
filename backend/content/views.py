@@ -1,12 +1,13 @@
 import hmac
 
 from django.conf import settings
+from django.shortcuts import get_object_or_404
 from rest_framework import status
 from rest_framework.generics import CreateAPIView, ListAPIView, RetrieveAPIView
 from rest_framework.response import Response
 from rest_framework.throttling import SimpleRateThrottle
 
-from .models import BlogPost, Brochure, Course, Faq, Gallery, HeroBanner, Testimonial
+from .models import BlogPost, Brochure, Course, Faq, Gallery, HeroBanner, InstagramReel, PageSeo, Results, Testimonial
 from .serializers import (
     BlogPostDetailSerializer,
     BlogPostSerializer,
@@ -17,7 +18,10 @@ from .serializers import (
     FaqSerializer,
     GallerySerializer,
     HeroBannerSerializer,
+    PageSeoSerializer,
+    ResultsSerializer,
     TestimonialSerializer,
+    InstagramReelSerializer,
 )
 
 
@@ -37,9 +41,24 @@ class BrochureDetail(RetrieveAPIView):
     serializer_class = BrochureSerializer
 
     def get_object(self):
-        from django.shortcuts import get_object_or_404
-
         return get_object_or_404(Brochure, pk=1, is_active=True)
+
+
+class ResultsDetail(RetrieveAPIView):
+    """The site-wide key figures (students, success rate)."""
+
+    serializer_class = ResultsSerializer
+
+    def get_object(self):
+        return get_object_or_404(Results, pk=1)
+
+
+class PageSeoList(ListAPIView):
+    """Title, description and share image of every fixed page."""
+
+    serializer_class = PageSeoSerializer
+    pagination_class = None
+    queryset = PageSeo.objects.filter(is_active=True)
 
 
 class GalleryList(ListAPIView):
@@ -60,6 +79,16 @@ class TestimonialList(ListAPIView):
 
     def get_queryset(self):
         return Testimonial.objects.filter(is_active=True)
+
+
+class InstagramReelList(ListAPIView):
+    """Active Instagram reels, in display order."""
+
+    serializer_class = InstagramReelSerializer
+    pagination_class = None
+
+    def get_queryset(self):
+        return InstagramReel.objects.filter(is_active=True)
 
 
 class FaqList(ListAPIView):

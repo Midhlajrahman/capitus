@@ -1,29 +1,35 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Bangla } from "next/font/google";
+import { Familjen_Grotesk, Sora } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { StickyContact } from "@/components/StickyContact";
 import { Header, type CourseMenu } from "@/components/Header";
 import { courseTypes, getCourses } from "@/lib/cms";
+import { Analytics } from "@/components/Analytics";
 import { PageLoader } from "@/components/PageLoader";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-// Brand font: Anek Bangla (variable weight), self-hosted by next/font. Used for body and headings.
-const anek = Anek_Bangla({ variable: "--font-anek", subsets: ["latin"], display: "swap" });
+// Brand fonts, self-hosted by next/font (both variable-weight):
+//  - Sora for titles (headings, labels, big numbers) and the home About statement: geometric like the logo,
+//    and easy to read
+//  - Familjen Grotesk (as on capitus.in) for body text, buttons and menus
+const familjen = Familjen_Grotesk({ variable: "--font-familjen", subsets: ["latin"], display: "swap" });
+const sora = Sora({ variable: "--font-sora", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} | CA, CMA & ACCA Coaching in Calicut`, template: `%s | ${site.name}` },
+  title: { default: `${site.name} | CA, CMA & ACCA Coaching in Calicut`, template: `%s | ${site.shortName}` },
   description: site.description,
   applicationName: site.name,
   openGraph: {
     type: "website",
     locale: "en_IN",
     siteName: site.name,
-    url: "/",
+    images: [{ url: site.shareImage, alt: site.name, width: 1200, height: 630 }],
   },
+  verification: { google: site.googleSiteVerification },
   twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false },
 };
@@ -53,7 +59,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // suppressHydrationWarning: browser extensions (e.g. GitMind, Grammarly, dark-mode tools) add attributes
     // to <html> before React loads. This only silences attribute diffs on this one element, not its children.
-    <html lang="en-IN" className={`${anek.variable} h-full antialiased`} suppressHydrationWarning>
+    // data-loaded: the page is shown at once (no loading screen on a full page load), so animations start straight away
+    <html lang="en-IN" data-loaded="true" className={`${familjen.variable} ${sora.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="flex min-h-full flex-col font-sans">
         <noscript>
           {/* without JS: no loader, and entrance animations run normally */}
@@ -74,6 +81,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <StickyContact />
         <RevealOnScroll />
         <SmoothScroll />
+        <Analytics />
       </body>
     </html>
   );

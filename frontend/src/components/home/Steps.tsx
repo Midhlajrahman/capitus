@@ -15,7 +15,7 @@ const rise = ["lg:mt-36", "lg:mt-24", "lg:mt-12", "lg:mt-0"];
  */
 export function Steps() {
   return (
-    <section aria-labelledby="steps-title" className="pb-12 sm:pb-16 lg:pb-20">
+    <section aria-labelledby="steps-title" className="glass-stage pb-12 sm:pb-16 lg:pb-20">
       <div className="mx-auto w-full px-4 sm:px-14 lg:px-16">
         {/* header */}
         <SectionHead
@@ -34,10 +34,10 @@ export function Steps() {
               <li
                 key={s.title}
                 data-reveal
-                className={`group relative isolate overflow-hidden rounded-[1.75rem] p-6 transition duration-300 hover:-translate-y-1.5 sm:p-7 ${rise[i]} ${
+                className={`group relative isolate overflow-hidden rounded-card p-6 transition duration-300 hover:-translate-y-1.5 sm:p-7 ${rise[i]} ${
                   goal
                     ? "bg-brand text-white shadow-[0_30px_60px_-30px_rgba(4,0,76,0.7)]"
-                    : "bg-surface text-ink ring-1 ring-line hover:bg-white hover:shadow-[0_28px_60px_-32px_rgba(31,99,210,0.5)] hover:ring-secondary/40"
+                    : "glass bg-surface/55 text-ink ring-1 ring-line hover:bg-white/80 hover:shadow-[0_28px_60px_-32px_rgba(74,29,255,0.5)] hover:ring-secondary/40"
                 }`}
               >
                 {/* watermark number */}
@@ -53,7 +53,7 @@ export function Steps() {
 
                 <div className="flex items-center justify-between">
                   <span
-                    className={`grid h-12 w-12 place-items-center rounded-2xl transition duration-300 ${
+                    className={`grid h-12 w-12 place-items-center rounded-inner transition duration-300 ${
                       goal
                         ? "bg-accent text-brand-dark"
                         : "bg-white text-secondary ring-1 ring-line group-hover:bg-secondary group-hover:text-white group-hover:ring-secondary"
@@ -62,9 +62,9 @@ export function Steps() {
                     <Icon className="h-5 w-5" />
                   </span>
                   {goal ? (
-                    <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-brand-dark">Your goal</span>
+                    <span className="cut bg-accent px-3 py-1 text-xs font-semibold text-brand-dark [--cut:6px]">Your goal</span>
                   ) : (
-                    <span className="text-xs font-semibold uppercase tracking-[0.16em] text-secondary">Step {pad(i + 1)}</span>
+                    <span className="font-display text-sm font-semibold text-secondary">/ Step {pad(i + 1)} /</span>
                   )}
                 </div>
 
@@ -76,6 +76,7 @@ export function Steps() {
                   {steps.map((_, j) => (
                     <span
                       key={j}
+                      {...(j <= i ? { "data-fill": "", style: { "--i": j } as React.CSSProperties } : {})}
                       className={`h-1 flex-1 rounded-full ${
                         j <= i ? (goal ? "bg-accent" : "bg-secondary") : goal ? "bg-white/20" : "bg-line"
                       }`}
@@ -90,7 +91,7 @@ export function Steps() {
         {/* CTA bar */}
         <div
           data-reveal
-          className="mt-6 flex flex-col gap-5 rounded-[1.5rem] bg-brand-soft p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+          className="mt-6 flex flex-col gap-5 glass rounded-card bg-brand-soft/60 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
         >
           <div>
             <p className="font-display text-xl font-semibold text-ink">Ready to take the first step?</p>
@@ -99,17 +100,17 @@ export function Steps() {
           <div className="flex flex-wrap items-center gap-3">
             <a
               href={`tel:${site.phone.tel}`}
-              className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-ink ring-1 ring-line transition hover:text-secondary hover:ring-secondary"
+              className="inline-flex items-center gap-2 rounded-inner bg-white px-4 py-2.5 text-sm font-semibold text-ink ring-1 ring-line transition hover:text-secondary hover:ring-secondary"
             >
               <PhoneIcon className="h-4 w-4" />
               {site.phone.display}
             </a>
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-4 rounded-full bg-brand py-1.5 pl-5 pr-1.5 text-sm font-semibold text-white transition hover:bg-brand-dark"
+              className="group inline-flex items-center gap-4 cut bg-brand py-3 px-5 text-sm font-semibold text-white transition hover:bg-brand-dark glass-btn"
             >
               Start step 1
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-accent text-brand-dark transition group-hover:translate-x-0.5">
+              <span aria-hidden className="grid place-items-center transition group-hover:translate-x-0.5">
                 <ArrowRightIcon className="h-4 w-4" />
               </span>
             </Link>

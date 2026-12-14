@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { heroResults } from "@/lib/content";
-import { getBrochureUrl, getHeroSlides } from "@/lib/cms";
+import { getBrochureUrl, getHeroSlides, getResults } from "@/lib/cms";
 import { ArrowRightIcon, DownloadIcon } from "../icons";
 import { CountUp } from "./CountUp";
 import { HeroBackgrounds, HeroControls, HeroSliderProvider, HeroText } from "./HeroSlider";
@@ -83,7 +82,8 @@ export async function Hero() {
   );
 }
 
-function ResultsCard({ id }: { id: string }) {
+async function ResultsCard({ id }: { id: string }) {
+  const { students, success } = await getResults();
   return (
     <aside
       aria-labelledby={id}
@@ -95,7 +95,7 @@ function ResultsCard({ id }: { id: string }) {
       </h2>
 
       <dl className="mt-4 grid grid-cols-2 divide-x divide-line sm:mt-0 sm:min-w-[18rem] lg:mt-6">
-        {heroResults.map((r, i) => (
+        {[students, success].map((r, i) => (
           <div key={r.label} className={`flex flex-col ${i === 0 ? "pr-5" : "pl-5"}`}>
             <dt className="text-sm text-muted">{r.label}</dt>
             <dd className="order-first font-display text-3xl font-bold tracking-tight text-brand sm:text-4xl lg:text-5xl">

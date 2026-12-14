@@ -33,7 +33,7 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
 function ContactItem({ icon, label, children }: { icon: React.ReactNode; label: string; children: React.ReactNode }) {
   return (
     <div className="flex gap-3.5">
-      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/[0.07] text-accent ring-1 ring-white/10">
+      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-inner bg-white/[0.07] text-accent ring-1 ring-white/10">
         {icon}
       </span>
       <div className="min-w-0 text-sm leading-relaxed">
@@ -50,7 +50,7 @@ export async function Footer() {
   const { professional, shortTerm } = await getCourses();
   return (
     <footer id="contact" className="mx-auto w-full scroll-mt-24 pt-3 sm:p-4">
-      <div className="relative isolate overflow-hidden rounded-t-[1.75rem] bg-brand-dark text-slate-300 sm:rounded-[2rem]">
+      <div className="relative isolate overflow-hidden bg-brand-dark text-slate-300 sm:rounded-card">
         <div aria-hidden className="bg-grid-light absolute inset-0 -z-10 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent_55%)]" />
         <div aria-hidden className="absolute -right-32 -top-32 -z-10 h-96 w-96 rounded-full bg-secondary/25 blur-3xl" />
 
@@ -58,19 +58,19 @@ export async function Footer() {
         <div className="grid gap-8 border-b border-white/10 px-4 py-8 sm:px-10 sm:py-10 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:px-14">
           <div>
             <Eyebrow tone="dark">Get in touch</Eyebrow>
-            <h2 className="mt-4 max-w-2xl font-display text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl lg:text-4xl">
+            <h2 className="title-light mt-4 max-w-3xl font-display text-[1.55rem] font-semibold uppercase leading-[1.12] tracking-[0.01em] sm:text-[2rem] lg:text-[2.45rem]">
               Start your journey towards a <span className="text-accent">global accounting career</span>
             </h2>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
             <a
               href={`tel:${site.phone.tel}`}
-              className="group inline-flex items-center justify-between gap-4 rounded-full bg-accent py-1.5 pl-6 pr-1.5 font-semibold text-brand-dark transition hover:bg-accent-dark"
+              className="group inline-flex items-center justify-between gap-4 cut bg-accent py-3.5 px-6 font-semibold text-brand-dark transition hover:bg-accent-dark glass-btn"
             >
               <span className="flex items-center gap-2">
                 <PhoneIcon className="h-4 w-4" /> {site.phone.display}
               </span>
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-brand-dark text-white transition group-hover:translate-x-0.5">
+              <span aria-hidden className="grid place-items-center transition group-hover:translate-x-0.5">
                 <ArrowRightIcon className="h-4 w-4" />
               </span>
             </a>
@@ -78,7 +78,7 @@ export async function Footer() {
               href={whatsappHref()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 px-6 py-3.5 font-semibold text-white ring-1 ring-white/20 transition hover:bg-white hover:text-ink"
+              className="cut inline-flex items-center justify-center gap-2 bg-white/10 px-6 py-3.5 font-semibold text-white transition hover:bg-white hover:text-ink glass-btn"
             >
               <WhatsAppIcon className="h-4 w-4" /> WhatsApp us
             </a>
@@ -105,7 +105,7 @@ export async function Footer() {
                       href={s.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex rounded-full bg-white/[0.07] px-3.5 py-1.5 text-xs font-medium text-white ring-1 ring-white/15 transition hover:bg-accent hover:text-brand-dark"
+                      className="inline-flex rounded-inner bg-white/[0.07] px-3.5 py-1.5 text-xs font-medium text-white ring-1 ring-white/15 transition hover:bg-accent hover:text-brand-dark"
                     >
                       {s.name}
                     </a>
@@ -200,18 +200,15 @@ export async function Footer() {
               © {year} {site.name}. All rights reserved.
             </p>
             <div className="flex items-center gap-5">
-              <Link href="/terms" className="hover:text-white">
-                Terms &amp; Conditions
-              </Link>
               <Link href="/privacy-policy" className="hover:text-white">
                 Privacy Policy
               </Link>
               <a
                 href="#main-content"
-                className="group inline-flex items-center gap-2 rounded-full bg-white/[0.07] py-1 pl-3 pr-1 font-medium text-white ring-1 ring-white/15 transition hover:bg-white hover:text-ink"
+                className="group inline-flex items-center gap-2 cut bg-white/[0.07] py-3.5 px-6 font-medium text-white ring-1 ring-white/15 transition hover:bg-white hover:text-ink glass-btn"
               >
                 Back to top
-                <span className="grid h-6 w-6 place-items-center rounded-full bg-accent text-brand-dark">
+                <span aria-hidden className="grid place-items-center transition group-hover:translate-x-0.5">
                   <ArrowRightIcon className="h-3 w-3 -rotate-90" />
                 </span>
               </a>

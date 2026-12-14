@@ -1,7 +1,9 @@
 
+import re
+
 from django.core.exceptions import ValidationError
 from django.core.files.images import get_image_dimensions
-from django.core.validators import FileExtensionValidator
+from django.core.validators import FileExtensionValidator, MaxValueValidator, MinValueValidator
 from django.db import models
 from django.utils import timezone
 from django_prose_editor.fields import ProseEditorField
@@ -59,10 +61,19 @@ class HeroBanner(BaseModel):
     background_image = models.ImageField(
         upload_to="hero/",
         validators=IMAGE_VALIDATORS,
-        help_text="Wide photo, at least 2000 px wide (JPG, PNG or WebP, max 5 MB).",
+        help_text="Desktop and tablet photo: 2400 × 1350 px (16:9 landscape), at least 1920 px wide (JPG, PNG or WebP, max 5 MB). Keep the people in the middle or upper part: the text covers the bottom left.",
     )
     background_width = models.PositiveIntegerField(null=True, blank=True, editable=False)
     background_height = models.PositiveIntegerField(null=True, blank=True, editable=False)
+    mobile_image = models.ImageField(
+        "phone image",
+        upload_to="hero/",
+        blank=True,
+        validators=IMAGE_VALIDATORS,
+        help_text="Phone photo (optional): 1080 × 1350 px (4:5 portrait), JPG, PNG or WebP, max 5 MB. Shown on phones (screens under 640 px wide), in the top part of the banner above the text. Empty = the desktop photo, cropped.",
+    )
+    mobile_width = models.PositiveIntegerField(null=True, blank=True, editable=False)
+    mobile_height = models.PositiveIntegerField(null=True, blank=True, editable=False)
     order = models.PositiveIntegerField(default=0, help_text="Slides are shown from the lowest number.")
 
     class Meta:
@@ -72,6 +83,7 @@ class HeroBanner(BaseModel):
 
     def save(self, *args, **kwargs):
         measure_image(self, "background_image", "background_width", "background_height")
+        measure_image(self, "mobile_image", "mobile_width", "mobile_height")
         super().save(*args, **kwargs)
 
     def __str__(self):
@@ -109,6 +121,79 @@ class Brochure(BaseModel):
 
     def __str__(self):
         return "Website brochure"
+
+
+class Results(BaseModel):
+    """The key figures shown in the hero, Why Capitus and About sections (one record for the whole site)."""
+
+    revalidate_tags = ("results",)
+
+    students = models.PositiveIntegerField(
+        default=500, validators=[MinValueValidator(1)], help_text='Students mentored. Shown with a plus sign: 500 → "500+".'
+    )
+    success_rate = models.PositiveIntegerField(
+        default=80,
+        validators=[MinValueValidator(1), MaxValueValidator(100)],
+        help_text='Success rate in percent, 1 to 100. Shown as "80%".',
+    )
+
+    class Meta:
+        verbose_name = "Results (students, success rate)"
+        verbose_name_plural = "Results (students, success rate)"
+
+    def save(self, *args, **kwargs):
+        # This is a site-wide singleton, edited in place from the admin.
+        self.pk = 1
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return f"{self.students}+ students, {self.success_rate}% success rate"
+
+
+class PageSeo(BaseModel):
+    """Google / social sharing text for one fixed page of the website. There is one record per page (created by
+    the migration); courses and blog posts have their own SEO fields instead."""
+
+    class Page(models.TextChoices):
+        HOME = "home", "Home"
+        ABOUT = "about", "About Us"
+        PROFESSIONAL = "courses-professional", "Professional courses"
+        SHORT_TERM = "courses-short-term", "Short-term courses"
+        BLOG = "blog", "Insights (blog)"
+        GALLERY = "gallery", "Campus life (gallery)"
+        CONTACT = "contact", "Contact Us"
+
+    revalidate_tags = ("seo",)
+
+    page = models.CharField(max_length=30, choices=Page.choices, unique=True)
+    seo_title = models.CharField(
+        max_length=70,
+        help_text="Browser tab / Google title, used exactly as written. Best at 50 to 60 characters (max 70).",
+    )
+    seo_description = models.CharField(
+        max_length=160, help_text="Text under the title in Google. Best at 120 to 160 characters (max 160)."
+    )
+    share_image = models.ImageField(
+        upload_to="seo/",
+        blank=True,
+        validators=IMAGE_VALIDATORS,
+        help_text="Shown when the page is shared on WhatsApp, Facebook or LinkedIn. 1200 × 630 px (JPG, PNG or WebP, "
+        "max 5 MB). Empty = the Home page's image.",
+    )
+    share_image_width = models.PositiveIntegerField(null=True, blank=True, editable=False)
+    share_image_height = models.PositiveIntegerField(null=True, blank=True, editable=False)
+
+    class Meta:
+        ordering = ("id",)
+        verbose_name = "Page SEO"
+        verbose_name_plural = "Page SEO"
+
+    def save(self, *args, **kwargs):
+        measure_image(self, "share_image", "share_image_width", "share_image_height")
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.get_page_display()
 
 
 class CourseCategory(BaseModel):
@@ -385,6 +470,73 @@ class Testimonial(BaseModel):
 
     def __str__(self):
         return self.name
+
+
+INSTAGRAM_POST_RE = re.compile(r"^https://(?:www\.)?instagram\.com/(?:[\w.]+/)?(?:reels?|p|tv)/([\w-]{5,40})/?(?:\?.*)?$")
+
+
+def instagram_shortcode(url: str) -> str:
+    """The post code in an Instagram reel or post link ("DAbc123" in instagram.com/reel/DAbc123/), or ""."""
+    m = INSTAGRAM_POST_RE.match((url or "").strip())
+    return m.group(1) if m else ""
+
+
+class InstagramReel(BaseModel):
+    """A reel from the Capitus Instagram account for the "Instagram reels" section (home page), shown in `order`.
+    Instagram does not let a website list an account's reels without a Meta developer app, so each one is added here:
+    its link and a cover picture. The site shows the covers; the reel itself plays (from Instagram) when tapped."""
+
+    revalidate_tags = ("reels",)
+
+    url = models.URLField(
+        "reel link",
+        max_length=300,
+        help_text="Open the reel on Instagram, tap ⋯ → Copy link, and paste it here "
+        "(e.g. https://www.instagram.com/reel/DAbc123xyz/).",
+    )
+    cover = models.ImageField(
+        "cover picture",
+        upload_to="reels/",
+        validators=IMAGE_VALIDATORS,
+        help_text="1080 × 1920 px (9:16 portrait), JPG, PNG or WebP, max 5 MB: a screenshot of the reel's cover "
+        "or its best frame. Shown on the card before the reel is played.",
+    )
+    cover_width = models.PositiveIntegerField(null=True, blank=True, editable=False)
+    cover_height = models.PositiveIntegerField(null=True, blank=True, editable=False)
+    caption = models.CharField(
+        max_length=100,
+        blank=True,
+        help_text="Short line under the card, e.g. “Onam celebration 2025” (optional). Also read out to screen readers.",
+    )
+    plays_here = models.BooleanField(
+        "plays on this website",
+        default=True,
+        help_text="Untick for reels with a film song or other licensed music: Instagram does not let those play on "
+        "other websites, so the card opens the reel on Instagram instead. (Reels with your own sound, shown on "
+        "Instagram as “Original audio”, play here.)",
+    )
+    order = models.PositiveIntegerField(default=0, help_text="Reels are shown from the lowest number.")
+
+    class Meta:
+        ordering = ("order", "-id")
+        verbose_name = "Instagram reel"
+        verbose_name_plural = "Instagram reels"
+
+    def clean(self):
+        super().clean()
+        if self.url and not instagram_shortcode(self.url):
+            raise ValidationError({"url": "Paste the link of an Instagram reel or post, e.g. https://www.instagram.com/reel/DAbc123xyz/."})
+
+    def save(self, *args, **kwargs):
+        measure_image(self, "cover", "cover_width", "cover_height")
+        super().save(*args, **kwargs)
+
+    @property
+    def shortcode(self) -> str:
+        return instagram_shortcode(self.url)
+
+    def __str__(self):
+        return self.caption or self.url
 
 
 class Faq(BaseModel):

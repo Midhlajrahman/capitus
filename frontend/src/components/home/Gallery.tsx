@@ -110,6 +110,7 @@ export function Gallery({
           {list.map((p, i) => (
             <li
               key={p.id ?? `${p.label}-${i}`}
+              data-reveal="photo"
               className={`relative ${
                 mosaic
                   ? (tiles[i] ?? "h-40 sm:h-52 lg:h-64")
@@ -123,12 +124,11 @@ export function Gallery({
                 type="button"
                 onClick={() => show(i)}
                 aria-label={`Open photo: ${p.label || p.alt}`}
-                className={`group absolute inset-0 overflow-hidden text-left outline-none ring-secondary ring-offset-2 focus-visible:ring-2 ${
-                  mosaic ? "rounded-[1.5rem]" : "rounded-xl sm:rounded-[1.5rem]"
-                }`}
+                className={`group absolute inset-0 overflow-hidden text-left outline-none ring-secondary ring-offset-2 focus-visible:ring-2 rounded-card`}
               >
                 <ImageSlot
                   photo={p}
+                  preload={!mosaic && i === 0}
                   sizes={
                     mosaic
                       ? i === 0
@@ -148,7 +148,7 @@ export function Gallery({
                 {/* expand icon */}
                 <span
                   aria-hidden
-                  className={`absolute right-4 top-4 ${mosaic ? "grid" : "hidden sm:grid"} h-10 w-10 place-items-center rounded-full bg-white text-ink shadow-lg transition duration-300 [@media(hover:hover)]:scale-75 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:scale-100 [@media(hover:hover)]:group-hover:opacity-100`}
+                  className={`absolute right-4 top-4 ${mosaic ? "grid" : "hidden sm:grid"} h-10 w-10 place-items-center rounded-inner bg-white text-ink shadow-lg transition duration-300 [@media(hover:hover)]:scale-75 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:scale-100 [@media(hover:hover)]:group-hover:opacity-100`}
                 >
                   <PlusIcon className="h-4 w-4" />
                 </span>
@@ -189,7 +189,7 @@ export function Gallery({
                 type="button"
                 onClick={close}
                 aria-label="Close photo viewer"
-                className="grid h-11 w-11 place-items-center rounded-full bg-white text-ink transition hover:scale-105"
+                className="grid h-11 w-11 place-items-center rounded-inner bg-white text-ink transition hover:scale-105"
               >
                 <PlusIcon className="h-5 w-5 rotate-45" />
               </button>
@@ -208,10 +208,10 @@ export function Gallery({
                   width={current.width ?? 1200}
                   height={current.height ?? 800}
                   sizes="(min-width: 1024px) 80vw, 100vw"
-                  className="animate-pop h-auto max-h-full w-auto max-w-full rounded-2xl object-contain shadow-2xl"
+                  className="animate-pop h-auto max-h-full w-auto max-w-full rounded-card object-contain shadow-2xl"
                 />
               ) : (
-                <div className="relative aspect-[3/2] w-full max-w-4xl overflow-hidden rounded-2xl">
+                <div className="relative aspect-[3/2] w-full max-w-4xl overflow-hidden rounded-card">
                   <ImageSlot photo={current} sizes="90vw" />
                 </div>
               )}
@@ -219,7 +219,7 @@ export function Gallery({
                 type="button"
                 onClick={() => step(-1)}
                 aria-label="Previous photo"
-                className="absolute left-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/15 ring-1 ring-white/25 backdrop-blur transition hover:bg-white hover:text-ink sm:left-8"
+                className="absolute left-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-inner bg-white/15 ring-1 ring-white/25 backdrop-blur transition hover:bg-white hover:text-ink sm:left-8"
               >
                 <ChevronLeftIcon className="h-5 w-5" />
               </button>
@@ -227,7 +227,7 @@ export function Gallery({
                 type="button"
                 onClick={() => step(1)}
                 aria-label="Next photo"
-                className="absolute right-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/15 ring-1 ring-white/25 backdrop-blur transition hover:bg-white hover:text-ink sm:right-8"
+                className="absolute right-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-inner bg-white/15 ring-1 ring-white/25 backdrop-blur transition hover:bg-white hover:text-ink sm:right-8"
               >
                 <ChevronRightIcon className="h-5 w-5" />
               </button>
@@ -244,7 +244,7 @@ export function Gallery({
                       onClick={() => setOpen(i)}
                       aria-label={`Show photo: ${p.label}`}
                       aria-current={i === open || undefined}
-                      className={`relative block h-12 w-16 overflow-hidden rounded-lg transition sm:h-14 sm:w-20 ${
+                      className={`relative block h-12 w-16 overflow-hidden rounded-inner transition sm:h-14 sm:w-20 ${
                         i === open ? "opacity-100 ring-2 ring-white" : "opacity-45 hover:opacity-80"
                       }`}
                     >

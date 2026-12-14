@@ -2,10 +2,14 @@
  * Content from the Django backend, cached with Next.js "use cache".
  *  - Each section has a cache tag. When content is saved in Django admin, the backend POSTs that tag to
  *    /api/revalidate and the next visitor gets the fresh content (see app/api/revalidate/route.ts).
- *  - cacheLife("hours") is a safety net: content is re-checked at least hourly even without a webhook.
+ *  - cacheLife("content") (next.config.ts) is a safety net: content is re-checked hourly even without a webhook.
+ *  - Live site: if the backend is down, every page keeps its last good version (see api.ts). The fallbacks below
+ *    are for development, or when nothing has been entered in the admin yet.
  *  - Hero: if the backend is unreachable, the built-in default slide below is used.
  *  - Gallery: if the backend is unreachable or has no photos yet, the built-in sample photos are shown.
+ *  - Instagram reels: the backend is the only source; with none active the section is hidden.
  *  - Testimonials: likewise, the built-in capitus.in reviews (content.ts) are shown until the backend has some.
+ *  - Page SEO: the built-in titles and descriptions (seo.ts) are used only if the backend is unreachable.
  *  - FAQs: the built-in questions (content.ts) are shown only if the backend is unreachable; with none active
  *    in the admin, the FAQ section is hidden.
  *  - Blog: the backend is the only source (articles have their own pages); if it is unreachable the lists are
@@ -15,11 +19,12 @@
  */
 import { cacheLife, cacheTag } from "next/cache";
 import { apiGet, type ApiImage } from "./api";
-import { faqs as builtInFaqs, photos, slot, testimonials as builtInTestimonials, type Photo, type Testimonial } from "./content";
+import { faqs as builtInFaqs, heroResults, photos, slot, strengths, testimonials as builtInTestimonials, type Photo, type Testimonial } from "./content";
+import { mediaPath } from "./media";
 import { site } from "./site";
 
 /** Cache tags the backend may revalidate. Keep in sync with `revalidate_tags` on the Django models. */
-export const CACHE_TAGS = ["hero", "brochure", "courses", "gallery", "testimonials", "faqs", "blog"] as const;
+export const CACHE_TAGS = ["hero", "brochure", "results", "seo", "courses", "gallery", "testimonials", "reels", "faqs", "blog"] as const;
 export type CacheTag = (typeof CACHE_TAGS)[number];
 
 // ---------------------------------------------------------------- hero slides
@@ -29,7 +34,10 @@ export type HeroSlide = {
   title: string;
   highlight: string;
   description: string;
+  /** Desktop and tablet photo. */
   image: string | null;
+  /** Phone photo (portrait), or null to use `image` on phones too. */
+  mobileImage: string | null;
 };
 
 type HeroResponse = {
@@ -39,6 +47,7 @@ type HeroResponse = {
   highlight: string;
   description: string;
   background_image: ApiImage;
+  mobile_image: ApiImage;
 }[];
 
 /** Used only if the backend is unreachable or has no active slides, so the page always has a hero. */
@@ -46,11 +55,12 @@ const heroFallback: HeroSlide[] = [
   {
     id: 0,
     badge: site.certification,
-    title: "CA, ACCA & CMA Coaching Institute in",
-    highlight: "Calicut, Kerala",
+    title: "Redefining success in global finance",
+    highlight: "",
     description:
-      "Capitus Global Business School offers expert coaching for CA, ACCA, CMA USA and CMA India, plus job-oriented short-term accounting courses for students and job seekers in Kozhikode.",
-    image: site.heroBackground,
+      "CA, ACCA & CMA Coaching Institute in Calicut, Kerala, with practical learning in an advanced accounting lab.",
+    image: "/images/hero-study-group.webp",
+    mobileImage: null,
   },
 ];
 
@@ -58,7 +68,7 @@ const heroFallback: HeroSlide[] = [
 export async function getHeroSlides(): Promise<HeroSlide[]> {
   "use cache";
   cacheTag("hero");
-  cacheLife("hours");
+  cacheLife("content");
 
   const data = await apiGet<HeroResponse>("hero/");
   if (!Array.isArray(data)) return heroFallback;
@@ -70,7 +80,8 @@ export async function getHeroSlides(): Promise<HeroSlide[]> {
       title: s.title.trim(),
       highlight: s.highlight?.trim() ?? "",
       description: s.description?.trim() ?? "",
-      image: s.background_image?.url ?? null,
+      image: s.background_image?.url ? mediaPath(s.background_image.url) : null,
+      mobileImage: s.mobile_image?.url ? mediaPath(s.mobile_image.url) : null,
     }));
   return slides.length > 0 ? slides : heroFallback;
 }
@@ -79,10 +90,51 @@ export async function getHeroSlides(): Promise<HeroSlide[]> {
 export async function getBrochureUrl(): Promise<string> {
   "use cache";
   cacheTag("brochure");
-  cacheLife("hours");
+  cacheLife("content");
 
   const data = await apiGet<{ url?: string | null }>("brochure/");
-  return typeof data?.url === "string" && data.url.trim() ? data.url : site.brochureUrl;
+  return typeof data?.url === "string" && data.url.trim() ? mediaPath(data.url.trim()) : site.brochureUrl;
+}
+
+// ---------------------------------------------------------------- results (students, success rate)
+export type Result = { value: string; suffix: string; label: string };
+
+/** Key figures from Django admin (Results); the built-in ones are used only if the backend is unreachable. */
+export async function getResults(): Promise<{ students: Result; success: Result }> {
+  "use cache";
+  cacheTag("results");
+  cacheLife("content");
+
+  const data = await apiGet<{ students: number; success_rate: number }>("results/");
+  const [students, success] = heroResults;
+  return {
+    students: { ...students, value: String(data?.students || students.value) },
+    success: { ...success, value: String(data?.success_rate || success.value) },
+  };
+}
+
+/** Institute strengths with the current success rate in the text. */
+export async function getStrengths() {
+  const { success } = await getResults();
+  const current = (text: string) => text.replaceAll("{successRate}", `${success.value}%`);
+  return strengths.map((s) => ({ ...s, title: current(s.title), body: current(s.body) }));
+}
+
+// ---------------------------------------------------------------- SEO of the fixed pages
+export type PageSeo = { page: string; title: string; description: string; image: ApiImage };
+
+/** Title, description and share image of the fixed pages, from Django admin (Page SEO). Used by lib/seo.ts. */
+export async function getPageSeo(): Promise<PageSeo[]> {
+  "use cache";
+  cacheTag("seo");
+
+  const data = await apiGet<PageSeo[]>("seo/");
+  if (!Array.isArray(data)) {
+    cacheLife("minutes"); // backend unreachable: check again soon
+    return [];
+  }
+  cacheLife("content");
+  return data;
 }
 
 // ---------------------------------------------------------------- gallery ("Campus life")
@@ -96,7 +148,7 @@ type GalleryResponse = {
 export async function getGallery(): Promise<Photo[]> {
   "use cache";
   cacheTag("gallery");
-  cacheLife("hours");
+  cacheLife("content");
 
   const data = await apiGet<GalleryResponse>("gallery/");
   if (!Array.isArray(data)) {
@@ -107,7 +159,7 @@ export async function getGallery(): Promise<Photo[]> {
     .filter((g) => g.image?.url)
     .map((g) => ({
       id: g.id,
-      src: g.image!.url,
+      src: mediaPath(g.image!.url),
       alt: g.image!.alt?.trim() || g.title,
       label: g.title?.trim() ?? "",
       width: g.image!.width ?? undefined,
@@ -131,7 +183,7 @@ type TestimonialResponse = {
 export async function getTestimonials(): Promise<Testimonial[]> {
   "use cache";
   cacheTag("testimonials");
-  cacheLife("hours");
+  cacheLife("content");
 
   const data = await apiGet<TestimonialResponse>("testimonials/");
   if (!Array.isArray(data)) {
@@ -146,9 +198,47 @@ export async function getTestimonials(): Promise<Testimonial[]> {
       quote: t.quote.trim(),
       ...(t.title?.trim() ? { title: t.title.trim() } : {}),
       ...(t.rating ? { rating: t.rating } : {}),
-      ...(t.photo ? { photo: t.photo } : {}),
+      ...(t.photo ? { photo: mediaPath(t.photo) } : {}),
     }));
   return list.length > 0 ? list : builtInTestimonials;
+}
+
+// ---------------------------------------------------------------- Instagram reels
+export type Reel = {
+  id: number;
+  /** The reel's Instagram link. */
+  url: string;
+  /** Post code, for the embedded player (instagram.com/reel/<shortcode>/embed/). */
+  shortcode: string;
+  caption: string;
+  cover: { src: string; width: number | null; height: number | null } | null;
+  /** False for reels with licensed music: Instagram blocks them on other sites, so the card opens Instagram. */
+  playsHere: boolean;
+};
+
+type ReelResponse = { id: number; url: string; shortcode: string; caption: string; cover: ApiImage; plays_here?: boolean }[];
+
+/** Active Instagram reels from Django admin (Instagram reels), in display order. */
+export async function getReels(): Promise<Reel[]> {
+  "use cache";
+  cacheTag("reels");
+  cacheLife("content");
+
+  const data = await apiGet<ReelResponse>("reels/");
+  if (!Array.isArray(data)) {
+    cacheLife("minutes"); // backend unreachable: check again soon
+    return [];
+  }
+  return data
+    .filter((r) => /^[\w-]{5,40}$/.test(r.shortcode ?? "") && r.url?.startsWith("https://"))
+    .map((r) => ({
+      id: r.id,
+      url: r.url,
+      shortcode: r.shortcode,
+      caption: text(r.caption),
+      cover: r.cover?.url ? { src: mediaPath(r.cover.url), width: r.cover.width, height: r.cover.height } : null,
+      playsHere: r.plays_here !== false,
+    }));
 }
 
 // ---------------------------------------------------------------- FAQs
@@ -158,7 +248,7 @@ export type Faq = { q: string; a: string };
 export async function getFaqs(): Promise<Faq[]> {
   "use cache";
   cacheTag("faqs");
-  cacheLife("hours");
+  cacheLife("content");
 
   const data = await apiGet<{ id: number; question: string; answer: string }[]>("faqs/");
   if (!Array.isArray(data)) {
@@ -214,7 +304,7 @@ function toBlogPost(p: ApiBlogPost): BlogPost {
     topic: text(p.topic),
     excerpt: text(p.excerpt),
     image: p.image?.url
-      ? { src: p.image.url, alt: text(p.image.alt) || title, width: p.image.width, height: p.image.height }
+      ? { src: mediaPath(p.image.url), alt: text(p.image.alt) || title, width: p.image.width, height: p.image.height }
       : null,
     publishedAt: text(p.published_at),
     updatedAt: text(p.updated_at),
@@ -231,22 +321,22 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
     cacheLife("minutes"); // backend unreachable: try again soon
     return [];
   }
-  cacheLife("hours");
+  cacheLife("content");
   return data.filter((p) => text(p.title) && p.slug).map(toBlogPost);
 }
 
-/** One active blog post with its article, or null if it does not exist (or the backend is down). */
+/** One active blog post with its article, or null if it does not exist. */
 export async function getBlogPost(slug: string): Promise<BlogPostDetail | null> {
   "use cache";
   cacheTag("blog");
 
   if (!/^[A-Za-z0-9_-]{1,120}$/.test(slug)) return null;
-  const p = await apiGet<ApiBlogPostDetail>(`blog/${slug}/`);
+  const p = await apiGet<ApiBlogPostDetail>(`blog/${slug}/`, { mayBeMissing: true });
   if (!p || !text(p.title) || !text(p.body)) {
     cacheLife("minutes");
     return null;
   }
-  cacheLife("hours");
+  cacheLife("content");
   return { ...toBlogPost(p), body: p.body.trim(), seoTitle: text(p.seo_title), seoDescription: text(p.seo_description) };
 }
 
@@ -289,6 +379,8 @@ export type Course = {
   icon: CourseIcon;
   /** Photo uploaded in the admin, or a labelled placeholder. */
   photo: Photo;
+  /** Last edit, ISO date-time. */
+  updatedAt: string;
 };
 
 export type CourseDetail = Course & {
@@ -306,6 +398,8 @@ export type CourseDetail = Course & {
   highlights: string[];
   modules: { title: string; description: string }[];
   faqs: { question: string; answer: string }[];
+  /** False while the page has almost no text: it stays on the site but out of Google (see MIN_COURSE_WORDS). */
+  indexable: boolean;
 };
 
 export type CourseCatalog = {
@@ -325,6 +419,7 @@ type ApiCourse = {
   category: { name: string; order: number } | null;
   icon: string;
   image: (NonNullable<ApiImage> & { alt: string }) | null;
+  updated_at: string;
 };
 
 type ApiCourseDetail = ApiCourse & {
@@ -364,8 +459,9 @@ function toCourse(c: ApiCourse): Course {
     category: c.category?.name ?? null,
     icon: ICONS.includes(c.icon) ? (c.icon as CourseIcon) : "book",
     photo: c.image?.url
-      ? { src: c.image.url, alt: text(c.image.alt) || title, label: shortTitle }
+      ? { src: mediaPath(c.image.url), alt: text(c.image.alt) || title, label: shortTitle }
       : slot(shortTitle, `${title} at Capitus`),
+    updatedAt: text(c.updated_at),
   };
 }
 
@@ -381,7 +477,7 @@ export async function getCourses(): Promise<CourseCatalog> {
     cacheLife("minutes"); // backend unreachable: try again soon
     return emptyCatalog;
   }
-  cacheLife("hours");
+  cacheLife("content");
 
   const categoryOrder = new Map<string, number>();
   const list = data
@@ -398,20 +494,23 @@ export async function getCourses(): Promise<CourseCatalog> {
   };
 }
 
-/** One active course with its detail-page content, or null if it does not exist (or the backend is down). */
+/** Pages with less course text than this rank badly and pull the whole site down, so Google is asked to skip them. */
+const MIN_COURSE_WORDS = 60;
+
+/** One active course with its detail-page content, or null if it does not exist. */
 export async function getCourse(slug: string): Promise<CourseDetail | null> {
   "use cache";
   cacheTag("courses");
 
   if (!/^[a-z0-9-]{1,80}$/.test(slug)) return null;
-  const c = await apiGet<ApiCourseDetail>(`courses/${slug}/`);
+  const c = await apiGet<ApiCourseDetail>(`courses/${slug}/`, { mayBeMissing: true });
   if (!c || !text(c.title)) {
     cacheLife("minutes");
     return null;
   }
-  cacheLife("hours");
+  cacheLife("content");
 
-  return {
+  const course = {
     ...toCourse(c),
     overview: paragraphs(c.overview),
     whyTitle: text(c.why_title),
@@ -428,4 +527,16 @@ export async function getCourse(slug: string): Promise<CourseDetail | null> {
       .filter((f) => text(f.question) && text(f.answer))
       .map((f) => ({ question: text(f.question), answer: text(f.answer) })),
   };
+  const words = [
+    ...course.overview,
+    ...course.why,
+    course.eligibility,
+    ...course.highlights,
+    ...course.modules.flatMap((m) => [m.title, m.description]),
+    ...course.faqs.flatMap((f) => [f.question, f.answer]),
+  ]
+    .join(" ")
+    .split(/\s+/)
+    .filter(Boolean).length;
+  return { ...course, indexable: words >= MIN_COURSE_WORDS };
 }

@@ -1,6 +1,7 @@
-import { CourseTypePage, courseTypeMetadata } from "@/components/courses/CourseTypePage";
+import { CourseTypePage } from "@/components/courses/CourseTypePage";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = courseTypeMetadata("professional");
+export const generateMetadata = () => pageMetadata("courses-professional");
 
 export default function ProfessionalCoursesPage() {
   return <CourseTypePage type="professional" />;

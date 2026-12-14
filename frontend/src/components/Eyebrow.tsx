@@ -1,15 +1,14 @@
 /**
- * Small label above a section heading: a short rule, then the label in normal case.
- * Deliberately quiet (no pill, no dot) so the heading below it leads.
+ * Small label above a section heading, in the hero's "/ Step 1 /" style: the label between two slashes.
+ * Deliberately quiet so the big heading below it leads.
  */
 export function Eyebrow({ children, tone = "light" }: { children: React.ReactNode; tone?: "light" | "dark" }) {
   const dark = tone === "dark";
   return (
-    <p
-      className={`inline-flex w-fit items-center gap-3 text-sm font-semibold ${dark ? "text-accent" : "text-secondary"}`}
-    >
-      <span aria-hidden className={`eyebrow-line h-px w-8 ${dark ? "bg-accent/70" : "bg-secondary/60"}`} />
+    <p data-reveal="wipe" className={`inline-flex w-fit items-center gap-2 font-display text-sm font-semibold ${dark ? "text-accent" : "text-secondary"}`}>
+      <span aria-hidden className="opacity-60">/</span>
       {children}
+      <span aria-hidden className="opacity-60">/</span>
     </p>
   );
 }

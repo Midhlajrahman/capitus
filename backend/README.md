@@ -49,8 +49,10 @@ logo or layout options, go to **Admin Interface → Themes** in the admin; no co
 | Endpoint            | Returns                                                     | Cache tag |
 | ------------------- | ----------------------------------------------------------- | --------- |
 | `GET /api/v1/hero/` | List of active hero slides (ordered by `order`, then `id`) | `hero`    |
+| `GET /api/v1/results/` | Key figures: `{ "students", "success_rate" }` | `results` |
 | `GET /api/v1/courses/` | Active courses: professional first, then short-term, each by `order`. Optional `?type=professional` or `?type=short_term` | `courses` |
 | `GET /api/v1/courses/<slug>/` | One active course with its page content (overview, facts, highlights, syllabus, FAQs); 404 if hidden or unknown | `courses` |
+| `GET /api/v1/seo/` | SEO of the fixed pages: `{ "page", "title", "description", "image" }` | `seo` |
 | `GET /api/v1/blog/` | Active blog posts, newest first: card fields (no article text) | `blog` |
 | `GET /api/v1/blog/<slug>/` | One active post with its article (`body`, cleaned HTML) and SEO fields; 404 if hidden or unknown | `blog` |
 | `GET /api/v1/faqs/` | Active site-wide FAQs (by `order`): `{ "id", "question", "answer" }` | `faqs` |
@@ -74,6 +76,11 @@ content on the next request. The call runs in the background and never blocks or
 
 ## Production notes
 
+- The website shows uploaded files at its own address (`https://<site>/media/...`, passed on to this backend), so
+  the backend itself does not need a public address for images.
+- If this backend is down, the live website keeps serving the last good copy of every page (for up to 30 days).
+  A production build of the website needs this backend running.
+
 - `DJANGO_DEBUG=false`, long random `DJANGO_SECRET_KEY`, real `DJANGO_ALLOWED_HOSTS`, a non-obvious
   `DJANGO_ADMIN_URL`, HTTPS. Use PostgreSQL (`POSTGRES_*` variables).
 - Serve `/media/` and `/static/` (`collectstatic`) from the web server; Django serves media only in DEBUG.
@@ -84,6 +91,30 @@ The enquiry forms on each course page and on the Contact page post to `POST /api
 On the Contact page the course is optional; enquiries without one show as **General enquiry** in the admin.
 Enquiries appear in the admin under **Enquiries**; staff can update the status and add notes.
 Limits: `API_ENQUIRY_RATE` per visitor (default `5/hour`); a hidden spam-trap field silently drops bot posts.
+
+## Page SEO
+
+The Google title, description and sharing image of the fixed pages (Home, About, both course lists, Insights, Campus
+life, Contact) are edited in the admin under **Page SEO**. The title is used exactly as written. A page without its own
+sharing image uses the Home page's. Courses and blog posts have their own "Search engines" fields instead.
+
+## Hero banners
+
+Home page slides are managed under **Hero banners**. Photo sizes:
+
+- **Background image** (desktop and tablet): 2400 × 1350 px, 16:9 landscape, at least 1920 px wide.
+- **Phone image** (optional): 1080 × 1350 px, 4:5 portrait, shown on screens under 640 px wide. Empty = the
+  desktop photo, cropped.
+
+Keep the people in the middle or upper part of the photo: the headline covers the bottom left.
+
+## Instagram reels
+
+The "Capitus in reels" section on the home page is managed under **Instagram reels**: the reel's link (on Instagram:
+⋯ → Copy link) and a cover picture of 1080 × 1920 px (9:16), plus an optional caption. Instagram does not let a
+website list an account's reels without a Meta developer app, so each reel is added by hand. The site shows the
+covers and plays a reel with Instagram's player only when a visitor taps it. With no active reels the section is
+hidden. API: `GET /api/v1/reels/` (cache tag `reels`).
 
 ## Campus life gallery
 
@@ -122,6 +153,10 @@ To load the seven articles from the old capitus.in blog (with their featured ima
 
     .\.venv\Scripts\python.exe manage.py import_blog
 
-It skips web addresses that already exist, so admin edits are kept. The old capitus.in addresses of these
-articles (e.g. `/cma-vs-acca-comparison-guide/`) redirect to their new `/blog/...` pages (see
+For articles that already exist it only fills empty search (SEO) fields, and restores the original "last changed" date
+while the text is still as imported, so admin edits are kept. All old capitus.in addresses (pages, courses and
+articles, e.g. `/cma-vs-acca-comparison-guide/`) redirect to their new pages (see `LEGACY_PAGES` in
 `frontend/next.config.ts`).
+
+Course pages with fewer than 60 words of course text are kept out of Google (noindex, and left out of the sitemap)
+until their content is filled in.

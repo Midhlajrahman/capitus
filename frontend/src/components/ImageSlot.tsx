@@ -6,9 +6,20 @@ import { CameraIcon } from "./icons";
  * Renders a real photo when `photo.src` is set, otherwise a clearly-labelled branded placeholder.
  * Always fills its (relatively positioned, sized) parent — no layout shift.
  */
-export function ImageSlot({ photo, sizes, className = "" }: { photo: Photo; sizes: string; className?: string }) {
+export function ImageSlot({
+  photo,
+  sizes,
+  className = "",
+  preload = false,
+}: {
+  photo: Photo;
+  sizes: string;
+  className?: string;
+  /** For the main photo at the top of a page: load it first instead of lazily. */
+  preload?: boolean;
+}) {
   if (photo.src) {
-    return <Image src={photo.src} alt={photo.alt} fill sizes={sizes} className={`object-cover ${className}`} />;
+    return <Image src={photo.src} alt={photo.alt} fill sizes={sizes} preload={preload} fetchPriority={preload ? "high" : undefined} className={`object-cover ${className}`} />;
   }
   return (
     <div

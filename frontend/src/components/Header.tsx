@@ -4,8 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
-import { ArrowRightIcon, AwardIcon, BriefcaseIcon, ChevronDownIcon, MenuIcon, PhoneIcon } from "./icons";
+import { ArrowRightIcon, AwardIcon, BriefcaseIcon, ChevronDownIcon, PhoneIcon } from "./icons";
 import { Logo } from "./Logo";
+import { MobileMenu } from "./MobileMenu";
 
 /*
  * ONE header for the whole site (rendered in the root layout, fixed to the top).
@@ -58,7 +59,7 @@ function CoursesDropdown({ menu }: { menu: CourseMenu }) {
         menu.length > 1 ? "w-[44rem]" : "w-[24rem]"
       }`}
     >
-      <div className="overflow-hidden rounded-[1.5rem] bg-white text-ink shadow-[0_30px_70px_-30px_rgba(4,0,76,0.5)] ring-1 ring-line">
+      <div className="overflow-hidden rounded-card bg-white text-ink shadow-[0_30px_70px_-30px_rgba(4,0,76,0.5)] ring-1 ring-line">
         <div className={`grid divide-x divide-line ${menu.length > 1 ? "grid-cols-2" : ""}`}>
           {menu.map((t, i) => {
             const Icon = icons[i % icons.length];
@@ -66,7 +67,7 @@ function CoursesDropdown({ menu }: { menu: CourseMenu }) {
               <div key={t.href} className="flex flex-col p-5">
                 {/* column header: the type itself is a link to its page */}
                 <Link href={t.href} onClick={releaseFocus} className="group/type flex items-start gap-3 rounded-xl">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-secondary transition group-hover/type:bg-brand group-hover/type:text-white">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-inner bg-brand-soft text-secondary transition group-hover/type:bg-brand group-hover/type:text-white">
                     <Icon className="h-[18px] w-[18px]" />
                   </span>
                   <span className="min-w-0">
@@ -123,8 +124,6 @@ function CoursesDropdown({ menu }: { menu: CourseMenu }) {
 function HeaderBar({ pathname, courseMenu }: { pathname: string | null; courseMenu: CourseMenu }) {
   const isActive = (href: string) =>
     pathname !== null && (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
-  const menuRef = useRef<HTMLDetailsElement>(null);
-  const closeMenu = () => menuRef.current?.removeAttribute("open");
   const [scrolled, setScrolled] = useState(false);
   const progressRef = useRef<HTMLDivElement>(null); // written directly: no re-render per scroll frame
 
@@ -155,14 +154,14 @@ function HeaderBar({ pathname, courseMenu }: { pathname: string | null; courseMe
   const solid = scrolled || pathname !== "/";
 
   const ease = "duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
-  const navItem = `rounded-full px-5 py-2 text-[15px] font-medium transition ${ease} ${
+  const navItem = `rounded-inner px-5 py-2 text-[15px] font-medium transition ${ease} ${
     solid ? "text-ink/75 hover:bg-brand-soft hover:text-ink" : "text-white/85 hover:bg-white/10 hover:text-white"
   }`;
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 sm:px-4">
       <div
-        className={`relative rounded-b-[2rem] border border-t-0 transition-[background-color,border-color,box-shadow,padding] ${ease} ${
+        className={`relative border border-t-0 transition-[background-color,border-color,box-shadow,padding] ${ease} ${
           solid
             ? "border-line/80 bg-white/75 pt-0 shadow-[0_18px_40px_-22px_rgba(4,0,76,0.35)] backdrop-blur-lg backdrop-saturate-150"
             : "border-transparent bg-transparent pt-8 shadow-none sm:pt-10"
@@ -188,7 +187,7 @@ function HeaderBar({ pathname, courseMenu }: { pathname: string | null; courseMe
 
           <nav aria-label="Main" className="hidden lg:block">
             <ul
-              className={`flex items-center gap-1 rounded-full p-1.5 ring-1 transition-[background-color,box-shadow] ${ease} ${
+              className={`flex items-center gap-1 rounded-card p-1.5 ring-1 transition-[background-color,box-shadow] ${ease} ${
                 solid ? "bg-surface ring-line" : "bg-white/10 ring-white/15 backdrop-blur-md"
               }`}
             >
@@ -197,7 +196,7 @@ function HeaderBar({ pathname, courseMenu }: { pathname: string | null; courseMe
                 const dropdown = courseMenu.length > 0;
                 const itemClass = `flex items-center gap-1.5 ${
                   active
-                    ? `rounded-full px-5 py-2 text-[15px] font-medium shadow-sm transition ${ease} ${solid ? "bg-brand text-white" : "bg-white text-ink"}`
+                    ? `rounded-inner px-5 py-2 text-[15px] font-medium shadow-sm transition ${ease} ${solid ? "bg-brand text-white" : "bg-white text-ink"}`
                     : navItem
                 }`;
                 if (l.href === "/courses") {
@@ -237,7 +236,7 @@ function HeaderBar({ pathname, courseMenu }: { pathname: string | null; courseMe
                 solid ? "max-w-60 opacity-100" : "pointer-events-none max-w-0 translate-x-3 opacity-0"
               }`}
             >
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-soft text-secondary">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-inner bg-brand-soft text-secondary">
                 <PhoneIcon className="h-4 w-4" />
               </span>
               <span className="whitespace-nowrap leading-tight">
@@ -248,75 +247,21 @@ function HeaderBar({ pathname, courseMenu }: { pathname: string | null; courseMe
 
             <Link
               href="/contact"
-              className={`group inline-flex items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-4 pr-1.5 text-sm font-semibold transition sm:gap-3 sm:pl-5 sm:text-[15px] ${ease} ${
-                "bg-accent text-brand-dark hover:bg-accent-dark"
-              }`}
+              className={`glass-btn cut group inline-flex items-center gap-2.5 whitespace-nowrap bg-accent px-4 py-2.5 text-sm font-semibold text-brand-dark transition hover:bg-accent-dark sm:px-5 sm:py-3 sm:text-[15px] ${ease}`}
             >
               Contact Us
-              <span
-                className={`grid h-8 w-8 place-items-center rounded-full transition group-hover:translate-x-0.5 sm:h-9 sm:w-9 ${ease} ${
-                  "bg-brand text-white"
-                }`}
-              >
-                <ArrowRightIcon className="h-4 w-4" />
-              </span>
+              <ArrowRightIcon className="h-4 w-4 -rotate-45 transition group-hover:rotate-0" />
             </Link>
 
-            <details ref={menuRef} className="relative lg:hidden">
-              <summary
-                className={`list-none cursor-pointer rounded-full p-2 transition ${ease} ${
-                  solid ? "text-ink hover:bg-brand-soft" : "text-white hover:bg-white/10"
-                }`}
-                aria-label="Open menu"
-              >
-                <MenuIcon className="h-6 w-6" />
-              </summary>
-              <nav aria-label="Mobile" className="absolute right-0 z-30 mt-3 w-56 rounded-2xl bg-white p-2 shadow-xl ring-1 ring-line">
-                <ul>
-                  {[...nav, { label: "Contact Us", href: "/contact" }].map((l) => (
-                    <li key={l.href}>
-                      {l.href === "/courses" ? (
-                        courseMenu.length > 0 && (
-                          <span className={`block px-4 pb-1 pt-2.5 text-sm font-medium ${isActive(l.href) ? "text-secondary" : "text-ink"}`}>
-                            {l.label}
-                          </span>
-                        )
-                      ) : (
-                        <Link
-                          href={l.href}
-                          onClick={closeMenu}
-                          aria-current={pathname === l.href ? "page" : undefined}
-                          className={`block rounded-xl px-4 py-2.5 text-sm font-medium hover:bg-brand-soft ${
-                            isActive(l.href) ? "bg-brand-soft text-secondary" : "text-ink"
-                          }`}
-                        >
-                          {l.label}
-                        </Link>
-                      )}
-                      {l.href === "/courses" && courseMenu.length > 0 && (
-                        <ul className="mb-1 ml-4 border-l border-line pl-2">
-                          {courseMenu.map((t) => (
-                            <li key={t.href}>
-                              <Link
-                                href={t.href}
-                                onClick={closeMenu}
-                                aria-current={pathname === t.href ? "page" : undefined}
-                                className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm hover:bg-brand-soft ${
-                                  pathname === t.href ? "font-semibold text-secondary" : "text-ink/75"
-                                }`}
-                              >
-                                {t.type}
-                                <span className="text-xs text-muted">{t.courses.length}</span>
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            </details>
+            <MobileMenu
+              links={[...nav, { label: "Contact Us", href: "/contact" }]}
+              courseMenu={courseMenu}
+              pathname={pathname}
+              isActive={isActive}
+              buttonClass={`cursor-pointer rounded-inner p-2.5 transition lg:hidden ${ease} ${
+                solid ? "text-ink hover:bg-brand-soft" : "text-white hover:bg-white/10"
+              }`}
+            />
           </div>
         </div>
 

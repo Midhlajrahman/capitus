@@ -13,6 +13,9 @@ from .models import (
     Faq,
     Gallery,
     HeroBanner,
+    InstagramReel,
+    PageSeo,
+    Results,
     Testimonial,
 )
 
@@ -40,17 +43,40 @@ class BrochureSerializer(serializers.ModelSerializer):
         return request.build_absolute_uri(url) if request and url.startswith("/") else url
 
 
+class ResultsSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Results
+        fields = ("students", "success_rate")
+
+
+class PageSeoSerializer(serializers.ModelSerializer):
+    title = serializers.CharField(source="seo_title")
+    description = serializers.CharField(source="seo_description")
+    image = serializers.SerializerMethodField()
+
+    class Meta:
+        model = PageSeo
+        fields = ("page", "title", "description", "image")
+
+    def get_image(self, obj):
+        return image_data(obj.share_image, obj.share_image_width, obj.share_image_height, self.context.get("request"))
+
+
 class HeroBannerSerializer(serializers.ModelSerializer):
     background_image = serializers.SerializerMethodField()
+    mobile_image = serializers.SerializerMethodField()
 
     class Meta:
         model = HeroBanner
-        fields = ("id", "badge", "title", "highlight", "description", "background_image")
+        fields = ("id", "badge", "title", "highlight", "description", "background_image", "mobile_image")
 
     def get_background_image(self, obj):
         return image_data(
             obj.background_image, obj.background_width, obj.background_height, self.context.get("request")
         )
+
+    def get_mobile_image(self, obj):
+        return image_data(obj.mobile_image, obj.mobile_width, obj.mobile_height, self.context.get("request"))
 
 
 class GallerySerializer(serializers.ModelSerializer):
@@ -77,6 +103,17 @@ class TestimonialSerializer(serializers.ModelSerializer):
             return None
         request = self.context.get("request")
         return request.build_absolute_uri(obj.photo.url) if request else obj.photo.url
+
+
+class InstagramReelSerializer(serializers.ModelSerializer):
+    cover = serializers.SerializerMethodField()
+
+    class Meta:
+        model = InstagramReel
+        fields = ("id", "url", "shortcode", "caption", "cover", "plays_here")
+
+    def get_cover(self, obj):
+        return image_data(obj.cover, obj.cover_width, obj.cover_height, self.context.get("request"))
 
 
 class FaqSerializer(serializers.ModelSerializer):
@@ -113,7 +150,7 @@ class CourseSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Course
-        fields = ("id", "type", "title", "short_title", "slug", "summary", "category", "icon", "image")
+        fields = ("id", "type", "title", "short_title", "slug", "summary", "category", "icon", "image", "updated_at")
 
     def get_category(self, obj):
         cat = obj.category

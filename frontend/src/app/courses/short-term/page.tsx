@@ -1,6 +1,7 @@
-import { CourseTypePage, courseTypeMetadata } from "@/components/courses/CourseTypePage";
+import { CourseTypePage } from "@/components/courses/CourseTypePage";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = courseTypeMetadata("short_term");
+export const generateMetadata = () => pageMetadata("courses-short-term");
 
 export default function ShortTermCoursesPage() {
   return <CourseTypePage type="short_term" />;

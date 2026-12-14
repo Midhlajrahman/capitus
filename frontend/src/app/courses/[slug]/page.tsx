@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { PageBanner } from "@/components/PageBanner";
 import { EnquiryForm } from "@/components/EnquiryForm";
@@ -23,19 +22,26 @@ import {
   UsersIcon,
   WhatsAppIcon,
 } from "@/components/icons";
-import {
+import { getStrengths,
   courseTypes,
   getCourse,
   getCourses,
   type Course,
   type CourseDetail,
 } from "@/lib/cms";
-import { recognitions, strengths } from "@/lib/content";
+import { recognitions } from "@/lib/content";
 import { breadcrumbJsonLd, courseJsonLd, faqJsonLd } from "@/lib/jsonld";
+import { shareImages } from "@/lib/seo";
 import { site, whatsappHref } from "@/lib/site";
 
 /** Placeholder used only when the backend has no courses at build time (Cache Components needs one param). */
 const PLACEHOLDER = "__no-courses__";
+
+/**
+ * Always send complete pages: the course text is in its normal place in the HTML, and an unknown address answers 404
+ * from the first visit. Courses added after the build are rendered on their first visit, then cached.
+ */
+export const ensureStatic = "navigation";
 
 export async function generateStaticParams() {
   const { professional, shortTerm } = await getCourses();
@@ -48,7 +54,7 @@ export async function generateMetadata({
 }: PageProps<"/courses/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const course = await getCourse(slug);
-  if (!course) return { title: "Course not found", robots: { index: false } };
+  if (!course) notFound(); // the site's 404 page, with its own title
 
   const title = course.seoTitle || course.title;
   const description = course.seoDescription || course.summary;
@@ -57,6 +63,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: path },
+    ...(course.indexable ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       type: "website",
       locale: "en_IN",
@@ -64,46 +71,22 @@ export async function generateMetadata({
       title,
       description,
       url: path,
-      ...(course.photo.src
-        ? { images: [{ url: course.photo.src, alt: course.photo.alt }] }
-        : {}),
+      images: shareImages(course.photo.src ? { url: course.photo.src } : null, course.photo.alt),
     },
   };
 }
 
-export default function CoursePage({ params }: PageProps<"/courses/[slug]">) {
-  // params are request data for courses added after the build, so the course is read inside Suspense.
-  // Courses known at build time are fully prerendered (the fallback is never shown for them).
-  return (
-    <Suspense fallback={<CourseSkeleton />}>
-      <CourseContent params={params} />
-    </Suspense>
-  );
-}
-
-function CourseSkeleton() {
-  return (
-    <div className="mx-auto w-full p-3 sm:p-4" aria-busy="true">
-      <div className="mx-2 mt-24 h-64 animate-pulse rounded-2xl bg-surface sm:mx-10 lg:mt-28" />
-      <span className="sr-only">Loading course…</span>
-    </div>
-  );
-}
-
-async function CourseContent({
-  params,
-}: {
-  params: PageProps<"/courses/[slug]">["params"];
-}) {
+export default async function CoursePage({ params }: PageProps<"/courses/[slug]">) {
   const { slug } = await params;
   const course = slug === PLACEHOLDER ? null : await getCourse(slug);
   if (!course) notFound();
 
   const { professional, shortTerm } = await getCourses();
-  const siblings = (
-    course.type === "professional" ? professional : shortTerm
-  ).filter((c) => c.slug !== course.slug);
-  const related = siblings.slice(0, 3);
+  const sameType = course.type === "professional" ? professional : shortTerm;
+  const siblings = sameType.filter((c) => c.slug !== course.slug);
+  // the next three in the list, starting again at the top: every course is linked from others, not only the first three
+  const at = sameType.findIndex((c) => c.slug === course.slug);
+  const related = [...sameType.slice(at + 1), ...sameType.slice(0, Math.max(at, 0))].slice(0, 3);
   const typeInfo = courseTypes[course.type];
   const isProfessional = course.type === "professional";
 
@@ -153,7 +136,7 @@ async function CourseContent({
         <BannerFacts course={course} />
       </PageBanner>
 
-      <div className="mx-auto grid w-full gap-8 px-4 pb-6 sm:px-14 sm:pb-8 lg:grid-cols-12 lg:gap-14 lg:px-16 lg:pb-10 xl:gap-20">
+      <div className="glass-stage mx-auto grid w-full gap-8 px-4 pb-6 sm:px-14 sm:pb-8 lg:grid-cols-12 lg:gap-14 lg:px-16 lg:pb-10 xl:gap-20">
         <div className="min-w-0 lg:col-span-8">
           {/* section links stay under the floating header while scrolling */}
           <div className="sticky top-[4.6rem] z-30 -mx-4 border-b border-line bg-white/95 px-4 backdrop-blur-md sm:-mx-14 sm:px-14 lg:top-[5.25rem] lg:mx-0 lg:px-0">
@@ -400,7 +383,8 @@ const wide = "mx-auto w-full px-4 sm:px-14 lg:px-16";
 const band = "py-9 sm:py-11 lg:py-12";
 
 /** Institute strengths, the same on every course page (as on capitus.in). */
-function WhatMakesUsSpecial() {
+async function WhatMakesUsSpecial() {
+  const strengths = await getStrengths();
   return (
     <section
       id="why-capitus"
@@ -414,7 +398,7 @@ function WhatMakesUsSpecial() {
           intro="What sets Capitus Global Business School apart, on every course we teach."
         />
         {/* a ruled grid: hairlines between the six points (the 1px gaps show the line colour) */}
-        <ul className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-6 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {strengths.map((s) => {
             const Icon = strengthIcons[s.icon];
             return (
@@ -458,7 +442,7 @@ function Recognition() {
                   height={r.height}
                   sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
                   // both certificates (cropped to their frames) share one shape, so the captions line up
-                  className="aspect-[1.9/1] h-auto w-full object-fill"
+                  className="aspect-[1.9/1] h-auto w-full rounded-inner object-fill"
                 />
                 <figcaption className="mt-4">
                   <p className="text-xs font-semibold uppercase tracking-[0.12em] text-secondary">{r.tag}</p>
@@ -492,11 +476,11 @@ function BannerFacts({ course }: { course: CourseDetail }) {
   if (facts.length === 0) return null;
 
   return (
-    <dl className="inline-flex max-w-full flex-wrap divide-x divide-line rounded-xl border border-line bg-white py-2.5">
+    <dl className="inline-flex max-w-full flex-wrap divide-x divide-white/15 border border-white/15 bg-white/[0.05] py-3 backdrop-blur">
       {facts.map(({ label, value, full }) => (
         <div key={label} className="min-w-0 px-4 sm:px-5">
-          <dt className="text-xs text-muted">{label}</dt>
-          <dd className="mt-0.5 whitespace-nowrap text-sm font-semibold text-ink" title={full !== value ? full : undefined}>
+          <dt className="text-xs text-white/55">{label}</dt>
+          <dd className="mt-0.5 whitespace-nowrap text-sm font-semibold text-white" title={full !== value ? full : undefined}>
             {value}
           </dd>
         </div>
@@ -534,7 +518,7 @@ function ModuleList({ modules }: { modules: CourseDetail["modules"] }) {
 /** Phones: a one-line call / WhatsApp prompt after the introduction (the form is further down). */
 function QuickContact({ course }: { course: CourseDetail }) {
   return (
-    <div className="mt-7 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line px-4 py-3 lg:hidden">
+    <div className="mt-7 flex flex-wrap items-center justify-between gap-3 rounded-card border border-line px-4 py-3 lg:hidden">
       <p className="text-sm font-medium text-ink">
         Questions about {course.shortTitle}?
       </p>
@@ -564,7 +548,7 @@ function EnquiryCard({ course }: { course: CourseDetail }) {
   return (
     <div
       id="enquire"
-      className="scroll-mt-36 rounded-2xl border border-line bg-white p-5 xl:p-6 shadow-[0_12px_32px_-24px_rgba(15,23,80,0.35)]"
+      className="glass scroll-mt-36 rounded-card border border-line bg-white/55 p-5 xl:p-6 shadow-[0_12px_32px_-24px_rgba(15,23,80,0.35)]"
     >
       <h2 className="font-display text-xl font-semibold leading-tight text-ink">
         Ask about {course.shortTitle}
@@ -601,14 +585,14 @@ function EnquiryCard({ course }: { course: CourseDetail }) {
 
 function RelatedCard({ c }: { c: Course }) {
   return (
-    <li className="group relative flex w-[82%] shrink-0 snap-start flex-col rounded-2xl border border-line bg-white p-5 transition duration-300 hover:border-secondary/40 sm:w-auto sm:p-6">
+    <li className="group relative flex w-[82%] shrink-0 snap-start glass flex-col rounded-card border border-line bg-white/55 p-5 transition duration-300 hover:border-secondary/40 sm:w-auto sm:p-6">
       <p className="text-xs font-semibold text-secondary">
         {c.category ?? c.shortTitle}
       </p>
       <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-ink">
         <Link
           href={`/courses/${c.slug}`}
-          className="after:absolute after:inset-0 after:rounded-2xl"
+          className="after:absolute after:inset-0 after:rounded-card"
         >
           {c.title}
         </Link>

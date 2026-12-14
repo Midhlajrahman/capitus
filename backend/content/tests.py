@@ -4,9 +4,12 @@ import tempfile
 from pathlib import Path
 from unittest import mock
 
+from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
+from django.urls import reverse
+from django.utils import timezone
 from PIL import Image
 
 from .models import HeroBanner
@@ -51,6 +54,14 @@ class HeroApiTests(TestCase):
         self.assertTrue(img["url"].startswith("http://testserver/media/hero/"))
         self.assertEqual((img["width"], img["height"]), (64, 32))
 
+    def test_phone_image_optional(self):
+        make_banner()
+        self.assertIsNone(self.client.get("/api/v1/hero/").json()[0]["mobile_image"])
+        make_banner(title="With phone image", order=1, mobile_image=make_image("phone.jpg", size=(40, 50)))
+        img = self.client.get("/api/v1/hero/").json()[1]["mobile_image"]
+        self.assertTrue(img["url"].startswith("http://testserver/media/hero/"))
+        self.assertEqual((img["width"], img["height"]), (40, 50))
+
     def test_read_only(self):
         self.assertEqual(self.client.post("/api/v1/hero/", {}).status_code, 405)
 
@@ -92,6 +103,57 @@ class HeroApiTests(TestCase):
                 b.delete()
         self.assertEqual(thread.call_count, 2)
         self.assertEqual(thread.call_args.kwargs["args"], (["hero"],))
+
+
+@override_settings(FRONTEND_REVALIDATE_URL="", REVALIDATE_SECRET="")
+class ResultsApiTests(TestCase):
+    def test_seeded_and_edited_in_place(self):
+        from .models import Results
+
+        self.assertEqual(self.client.get("/api/v1/results/").json(), {"students": 500, "success_rate": 80})
+        self.client.force_login(get_user_model().objects.create_superuser("admin", password="x"))
+        url = reverse("admin:content_results_change", args=[1])
+        self.assertEqual(self.client.get(url).status_code, 200)
+        self.assertEqual(self.client.post(url, {"students": 750, "success_rate": 85}).status_code, 302)
+        self.assertEqual(self.client.get(reverse("admin:content_results_add")).status_code, 403)  # one record only
+        self.assertEqual(Results.objects.count(), 1)
+        self.assertEqual(self.client.get("/api/v1/results/").json(), {"students": 750, "success_rate": 85})
+
+    def test_success_rate_is_a_percentage(self):
+        from .models import Results
+
+        with self.assertRaises(ValidationError):
+            Results(students=500, success_rate=101).full_clean()
+
+
+@override_settings(MEDIA_ROOT=MEDIA, FRONTEND_REVALIDATE_URL="", REVALIDATE_SECRET="")
+class PageSeoApiTests(TestCase):
+    def test_every_page_is_seeded_within_google_limits(self):
+        from .models import PageSeo
+
+        data = self.client.get("/api/v1/seo/").json()
+        self.assertEqual([p["page"] for p in data], PageSeo.Page.values)
+        for seo in PageSeo.objects.all():
+            seo.full_clean()
+
+    def test_edited_in_admin_with_share_image_and_revalidated(self):
+        self.client.force_login(get_user_model().objects.create_superuser("admin", password="x"))
+        url = reverse("admin:content_pageseo_change", args=[2])
+        self.assertEqual(self.client.get(url).status_code, 200)
+        with mock.patch("content.signals.revalidate") as revalidate, self.captureOnCommitCallbacks(execute=True):
+            res = self.client.post(url, {"seo_title": "New", "seo_description": "Text", "share_image": make_image()})
+        self.assertEqual(res.status_code, 302)
+        revalidate.assert_called_with(("seo",))
+        about = next(p for p in self.client.get("/api/v1/seo/").json() if p["page"] == "about")
+        self.assertEqual((about["title"], about["description"]), ("New", "Text"))
+        self.assertTrue(about["image"]["url"].startswith("http://testserver/media/seo/"))
+        self.assertEqual((about["image"]["width"], about["image"]["height"]), (64, 32))
+
+    def test_pages_cannot_be_added_or_deleted_and_api_is_read_only(self):
+        self.client.force_login(get_user_model().objects.create_superuser("admin", password="x"))
+        self.assertEqual(self.client.get(reverse("admin:content_pageseo_add")).status_code, 403)
+        self.assertEqual(self.client.get(reverse("admin:content_pageseo_delete", args=[1])).status_code, 403)
+        self.assertEqual(self.client.post("/api/v1/seo/", {}).status_code, 405)
 
 
 @override_settings(MEDIA_ROOT=MEDIA, FRONTEND_REVALIDATE_URL="", REVALIDATE_SECRET="")
@@ -431,6 +493,17 @@ class BlogApiTests(TestCase):
                 Image.new("RGB", (40, 25), "navy").save(images / p["image"])
             call_command("import_blog", images=images, stdout=io.StringIO())
             self.assertEqual(self.BlogPost.objects.count(), len(posts))
+            # search text filled in, and "last changed" is the article's own date, not today
+            imported = self.BlogPost.objects.get(slug=posts[1]["slug"])
+            self.assertEqual(imported.seo_description, posts[1]["seo_description"])
+            self.assertEqual(imported.updated_at.isoformat(), posts[1]["modified"])
+            # an article imported before the search text existed is completed, without touching admin edits
+            self.BlogPost.objects.filter(pk=imported.pk).update(seo_title="Mine", seo_description="", updated_at=timezone.now())
+            call_command("import_blog", images=images, stdout=io.StringIO())
+            imported.refresh_from_db()
+            self.assertEqual(imported.seo_title, "Mine")
+            self.assertEqual(imported.seo_description, posts[1]["seo_description"])
+            self.assertEqual(imported.updated_at.isoformat(), posts[1]["modified"])
             first = self.BlogPost.objects.get(slug=posts[0]["slug"])
             first.title = "Edited"
             first.save()
@@ -446,4 +519,49 @@ class BlogApiTests(TestCase):
         self.client.force_login(get_user_model().objects.create_superuser("admin", "a@example.com", "x"))
         post = self.make("post")
         for url in ("/admin/content/blogpost/", "/admin/content/blogpost/add/", f"/admin/content/blogpost/{post.pk}/change/"):
+            self.assertEqual(self.client.get(url).status_code, 200, url)
+
+
+@override_settings(MEDIA_ROOT=MEDIA, FRONTEND_REVALIDATE_URL="", REVALIDATE_SECRET="")
+class InstagramReelApiTests(TestCase):
+    def make(self, **kw):
+        from .models import InstagramReel
+
+        data = {"url": "https://www.instagram.com/reel/DAbc123xyz/", "cover": make_image("cover.jpg", size=(36, 64))}
+        data.update(kw)
+        return InstagramReel.objects.create(**data)
+
+    def test_active_reels_in_order_with_shortcode_and_cover(self):
+        self.make(caption="Second", order=2, url="https://www.instagram.com/reel/Second12/?igsh=abc")
+        self.make(caption="First", order=1)
+        self.make(caption="Hidden", is_active=False)
+        data = self.client.get("/api/v1/reels/").json()
+        self.assertEqual([r["caption"] for r in data], ["First", "Second"])
+        self.assertEqual([r["shortcode"] for r in data], ["DAbc123xyz", "Second12"])
+        self.assertEqual((data[0]["cover"]["width"], data[0]["cover"]["height"]), (36, 64))
+        self.assertTrue(data[0]["cover"]["url"].startswith("http://testserver/media/reels/"))
+        self.assertTrue(data[0]["plays_here"])
+
+    def test_only_instagram_reel_or_post_links(self):
+        from .models import InstagramReel, instagram_shortcode
+
+        for good in (
+            "https://www.instagram.com/reel/DAbc123xyz/",
+            "https://instagram.com/reels/DAbc123xyz",
+            "https://www.instagram.com/p/DAbc123xyz/?utm_source=ig_web_copy_link",
+            "https://www.instagram.com/capitus_hub_/reel/DAbc123xyz/",
+        ):
+            self.assertEqual(instagram_shortcode(good), "DAbc123xyz", good)
+        for bad in ("https://www.instagram.com/capitus_hub_/", "https://example.com/reel/DAbc123xyz/", "http://instagram.com/reel/DAbc123xyz/"):
+            self.assertEqual(instagram_shortcode(bad), "", bad)
+            reel = InstagramReel(url=bad, cover=make_image())
+            with self.assertRaises(ValidationError):
+                reel.full_clean()
+
+    def test_admin_pages_load(self):
+        from django.contrib.auth import get_user_model
+
+        self.client.force_login(get_user_model().objects.create_superuser("admin", "a@example.com", "x"))
+        reel = self.make()
+        for url in ("/admin/content/instagramreel/", "/admin/content/instagramreel/add/", f"/admin/content/instagramreel/{reel.pk}/change/"):
             self.assertEqual(self.client.get(url).status_code, 200, url)

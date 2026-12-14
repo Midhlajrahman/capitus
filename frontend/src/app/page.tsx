@@ -1,22 +1,18 @@
-import type { Metadata } from "next";
 import { About } from "@/components/home/About";
 import { Blog } from "@/components/home/Blog";
 import { Courses } from "@/components/home/Courses";
 import { Faq } from "@/components/home/Faq";
 import { GallerySection } from "@/components/home/GallerySection";
-import { HeroEditorial } from "@/components/home/HeroEditorial";
+import { HeroPhoto } from "@/components/home/HeroPhoto";
+import { ReelsSection } from "@/components/home/ReelsSection";
 import { ShortTerm } from "@/components/home/ShortTerm";
 import { Steps } from "@/components/home/Steps";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { WhyChoose } from "@/components/home/WhyChoose";
 import { organizationJsonLd, serializeJsonLd, websiteJsonLd } from "@/lib/jsonld";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "CA, ACCA & CMA Coaching Institute in Calicut, Kerala | Capitus" },
-  description:
-    "ISO 9001:2015 certified Capitus Global Business School offers CA, ACCA, CMA USA & CMA India coaching and short-term accounting courses in Calicut. Enroll now.",
-  alternates: { canonical: "/" },
-};
+export const generateMetadata = () => pageMetadata("home");
 
 export default function HomePage() {
   const jsonLd = [organizationJsonLd(), websiteJsonLd()];
@@ -30,8 +26,10 @@ export default function HomePage() {
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(data) }}
         />
       ))}
-      {/* previous photo-slider hero: <Hero /> from "@/components/home/Hero" */}
-      <HeroEditorial />
+      {/* Hidden heroes, kept to switch back to (swap the component and its import):
+          cut-out portrait: <HeroEditorial /> from "@/components/home/HeroEditorial"
+          photo slider:     <Hero /> from "@/components/home/Hero" */}
+      <HeroPhoto />
       <About />
       <WhyChoose />
       <Courses />
@@ -39,6 +37,7 @@ export default function HomePage() {
       <ShortTerm />
       <GallerySection />
       <TestimonialsSection />
+      <ReelsSection />
       <Faq jsonLd />
       <Blog />
     </>

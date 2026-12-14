@@ -7,6 +7,7 @@ import type { Testimonial } from "@/lib/content";
 import { Eyebrow } from "../Eyebrow";
 import { sectionTitle } from "../SectionHead";
 import { StarIcon } from "../icons";
+import { DarkGlow } from "../ui";
 
 const initial = (name: string) => name.replace(/[^A-Za-z]/g, "").charAt(0).toUpperCase() || "S";
 
@@ -41,16 +42,16 @@ function QuoteIcon(p: React.SVGProps<SVGSVGElement>) {
 function ReviewCard({ t, hidden }: { t: Testimonial; hidden?: boolean }) {
   return (
     <li aria-hidden={hidden || undefined} className="w-[18.5rem] shrink-0 sm:w-[23rem]">
-      <figure className="group flex h-full flex-col rounded-[1.5rem] bg-white p-6 ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(31,99,210,0.5)] hover:ring-secondary/40">
+      <figure className="group glass flex h-full flex-col rounded-card bg-white/80 p-6 ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(74,29,255,0.5)] hover:ring-secondary/40">
         <figcaption className="flex items-center gap-3">
           <Avatar t={t} />
           <span className="min-w-0 flex-1 leading-tight">
-            <span className="block truncate font-semibold capitalize text-ink">{t.name}</span>
+            <span className="block truncate font-display font-semibold capitalize text-ink">{t.name}</span>
             <span className="mt-0.5 block text-xs text-muted">{t.designation}</span>
           </span>
           <span
             aria-hidden
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-secondary transition duration-300 group-hover:bg-secondary group-hover:text-white"
+            className="cut grid h-10 w-10 shrink-0 place-items-center bg-accent text-brand-dark transition duration-300 [--cut:8px] group-hover:bg-brand group-hover:text-accent"
           >
             <QuoteIcon className="h-4 w-4" />
           </span>
@@ -77,6 +78,8 @@ function ReviewCard({ t, hidden }: { t: Testimonial; hidden?: boolean }) {
  * Driven by requestAnimationFrame (not CSS) so it can also be dragged / swiped: the row follows the
  * pointer, keeps a little momentum on release, then resumes auto-scrolling. touch-action: pan-y keeps
  * vertical page scrolling on touch devices. Only the DOM transform is written — no re-renders per frame.
+ * The loop only runs while the row is on (or near) the screen, so it costs nothing while the visitor reads the rest
+ * of the page (moving it every frame also made the browser re-check every scroll animation on the page).
  */
 function Row({ items, dir, seconds }: { items: Testimonial[]; dir: "left" | "right"; seconds: number }) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -102,6 +105,7 @@ function Row({ items, dir, seconds }: { items: Testimonial[]; dir: "left" | "rig
     };
 
     const tick = (now: number) => {
+      raf = 0;
       const dt = Math.min(now - last, 64);
       last = now;
       if (!drag) {
@@ -115,8 +119,19 @@ function Row({ items, dir, seconds }: { items: Testimonial[]; dir: "left" | "rig
         offset = wrapOffset(offset);
         apply();
       }
-      raf = requestAnimationFrame(tick);
+      if (onScreen) raf = requestAnimationFrame(tick);
     };
+    let onScreen = false;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        onScreen = entry.isIntersecting;
+        if (onScreen && !raf) {
+          last = performance.now(); // carry on from where it stopped, without a jump
+          raf = requestAnimationFrame(tick);
+        }
+      },
+      { rootMargin: "200px 0px" },
+    );
 
     const onDown = (e: PointerEvent) => {
       if (e.pointerType === "mouse" && e.button !== 0) return;
@@ -164,6 +179,7 @@ function Row({ items, dir, seconds }: { items: Testimonial[]; dir: "left" | "rig
     });
 
     ro.observe(track);
+    io.observe(wrap);
     wrap.addEventListener("pointerdown", onDown);
     wrap.addEventListener("pointermove", onMove);
     wrap.addEventListener("pointerup", onUp);
@@ -173,9 +189,9 @@ function Row({ items, dir, seconds }: { items: Testimonial[]; dir: "left" | "rig
     wrap.addEventListener("focusin", onFocusIn);
     wrap.addEventListener("focusout", onFocusOut);
     apply();
-    raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
+      io.disconnect();
       ro.disconnect();
       wrap.removeEventListener("pointerdown", onDown);
       wrap.removeEventListener("pointermove", onMove);
@@ -216,19 +232,20 @@ export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) 
   const rows = [testimonials.slice(0, half), testimonials.slice(half)].filter((r) => r.length);
 
   return (
-    <section id="results" aria-labelledby="testimonials-title" className="px-3 pb-12 sm:px-4 sm:pb-16 lg:pb-20">
-      <div className="relative isolate overflow-hidden rounded-[2rem] bg-linear-to-b from-brand-soft via-brand-soft/60 to-surface py-12 sm:py-16">
-        <div aria-hidden className="bg-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,black,transparent)]" />
+    <section id="results" aria-labelledby="testimonials-title" className="pb-12 sm:px-4 sm:pb-16 lg:pb-20">
+      <div className="relative isolate overflow-hidden bg-brand-dark sm:rounded-card py-14 text-white sm:py-20">
+        <DarkGlow />
+        <div aria-hidden className="absolute inset-x-0 top-10 -z-10 hidden h-px bg-white/10 sm:block" />
 
         {/* header */}
         <div className="mx-auto max-w-2xl px-4 sm:px-6 sm:text-center">
           <div className="flex sm:justify-center">
-            <Eyebrow>Voices of success</Eyebrow>
+            <Eyebrow tone="dark">Voices of success</Eyebrow>
           </div>
-          <h2 id="testimonials-title" className={`mt-4 text-ink ${sectionTitle}`}>
-            What Our <span className="text-secondary">Students</span> Say
+          <h2 id="testimonials-title" className={`title-light mt-4 ${sectionTitle}`}>
+            What our <span className="text-accent">students</span> say
           </h2>
-          <p className="mt-3 text-[15px] text-pretty text-muted sm:mt-4 sm:text-base">Real experiences from students who trained with Capitus.</p>
+          <p className="mt-4 text-[15px] text-pretty text-white/65 sm:text-base">Real experiences from students who trained with Capitus.</p>
 
         </div>
 
@@ -238,7 +255,7 @@ export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) 
               data-no-reveal
               aria-label="Student reviews"
               role="region"
-              className="review-rows mt-10 space-y-4 sm:mt-12 sm:space-y-5 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
+              className="review-rows mt-10 space-y-4 sm:mt-12 sm:space-y-5"
             >
               {rows.map((r, i) => (
                 <Row key={i} items={r} dir={i % 2 ? "right" : "left"} seconds={i % 2 ? 80 : 70} />
@@ -246,7 +263,7 @@ export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) 
             </div>
           </>
         ) : (
-          <div className="mx-auto mt-10 max-w-2xl rounded-2xl border border-dashed border-line bg-white p-8 text-center">
+          <div className="mx-auto mt-10 max-w-2xl rounded-card border border-dashed border-line bg-white p-8 text-center">
             <p className="text-muted">
               Student stories will be published here soon. Want to hear from our students directly?{" "}
               <Link href="/contact" className="font-semibold text-secondary underline underline-offset-4">

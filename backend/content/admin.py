@@ -14,6 +14,9 @@ from .models import (
     Faq,
     Gallery,
     HeroBanner,
+    InstagramReel,
+    PageSeo,
+    Results,
     Testimonial,
 )
 
@@ -34,6 +37,39 @@ class BrochureAdmin(admin.ModelAdmin):
         return False
 
 
+@admin.register(Results)
+class ResultsAdmin(admin.ModelAdmin):
+    fields = ("students", "success_rate")
+    list_display = ("__str__", "students", "success_rate", "updated_at")
+
+    def has_add_permission(self, request):
+        return not Results.objects.exists()
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(PageSeo)
+class PageSeoAdmin(admin.ModelAdmin):
+    """SEO of the fixed pages. Courses and blog posts have their own SEO fields."""
+
+    fields = ("page", "seo_title", "seo_description", "share_image", "preview")
+    readonly_fields = ("page", "preview")
+    list_display = ("page", "seo_title", "seo_description", "updated_at")
+
+    def has_add_permission(self, request):
+        return False  # one record per page, created by the migration
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    @admin.display(description="Current image")
+    def preview(self, obj):
+        if obj and obj.share_image:
+            return format_html('<img src="{}" alt="" style="max-width:420px;height:auto" />', obj.share_image.url)
+        return "No image uploaded yet."
+
+
 @admin.register(HeroBanner)
 class HeroBannerAdmin(admin.ModelAdmin):
     list_display = ("thumbnail", "__str__", "is_active", "order", "updated_at")
@@ -42,11 +78,36 @@ class HeroBannerAdmin(admin.ModelAdmin):
     list_filter = ("is_active",)
     search_fields = ("title", "highlight", "description")
     fieldsets = (
-        ("Text", {"fields": ("badge", "title", "highlight", "description")}),
-        ("Background photo", {"fields": ("background_image", "preview")}),
-        ("Display", {"fields": ("is_active", "order")}),
+        (
+            "Text",
+            {
+                "fields": ("badge", "title", "highlight", "description"),
+                "description": (
+                    "Title is the big headline: keep it short, about 4 to 6 words. "
+                    "Put the search keywords (CA, ACCA, CMA, Calicut) in the description, in one or two lines."
+                ),
+            },
+        ),
+        (
+            "Photos",
+            {
+                "fields": ("background_image", "preview", "mobile_image", "mobile_preview"),
+                "description": (
+                    "Desktop and tablet: 2400 × 1350 px (16:9 landscape). "
+                    "Phone (optional): 1080 × 1350 px (4:5 portrait); without it, phones show the desktop photo cropped. "
+                    "Use sharp photos with the people in the middle or upper part: the text covers the bottom left."
+                ),
+            },
+        ),
+        (
+            "Display",
+            {
+                "fields": ("is_active", "order"),
+                "description": "All active banners rotate in the home page slider, lowest order number first. With one active banner there is no slider.",
+            },
+        ),
     )
-    readonly_fields = ("preview",)
+    readonly_fields = ("preview", "mobile_preview")
 
     @admin.display(description="Photo")
     def thumbnail(self, obj):
@@ -67,6 +128,17 @@ class HeroBannerAdmin(admin.ModelAdmin):
                 obj.background_height or "?",
             )
         return "No photo uploaded yet."
+
+    @admin.display(description="Current phone image")
+    def mobile_preview(self, obj):
+        if obj and obj.mobile_image:
+            return format_html(
+                '<img src="{}" alt="" style="max-width:200px;border-radius:12px" /><br>{} × {} px',
+                obj.mobile_image.url,
+                obj.mobile_width or "?",
+                obj.mobile_height or "?",
+            )
+        return "No phone image: phones show the desktop photo, cropped."
 
 
 class HighlightInline(admin.TabularInline):
@@ -239,6 +311,51 @@ class TestimonialAdmin(admin.ModelAdmin):
     @admin.display(description="Review")
     def short_quote(self, obj):
         return obj.quote if len(obj.quote) <= 80 else obj.quote[:77].rstrip() + "…"
+
+
+@admin.register(InstagramReel)
+class InstagramReelAdmin(admin.ModelAdmin):
+    """Reels for the home page "Instagram reels" section: link + cover picture."""
+
+    list_display = ("thumb", "__str__", "plays_here", "is_active", "order", "updated_at")
+    list_display_links = ("thumb", "__str__")
+    list_editable = ("plays_here", "is_active", "order")
+    list_filter = ("is_active", "plays_here")
+    search_fields = ("caption", "url")
+    fieldsets = (
+        (
+            None,
+            {
+                "fields": ("url", "cover", "cover_preview", "caption", "plays_here"),
+                "description": (
+                    "On Instagram, open the reel, tap ⋯ → Copy link and paste it below. "
+                    "Cover picture: 1080 × 1920 px (9:16 portrait), e.g. a screenshot of the reel's cover. "
+                    "The section shows on the home page once at least one reel is active."
+                ),
+            },
+        ),
+        ("Display", {"fields": ("is_active", "order")}),
+    )
+    readonly_fields = ("cover_preview",)
+
+    @admin.display(description="Cover")
+    def thumb(self, obj):
+        if obj.cover:
+            return format_html(
+                '<img src="{}" alt="" style="width:36px;height:64px;object-fit:cover;border-radius:6px" />', obj.cover.url
+            )
+        return "—"
+
+    @admin.display(description="Current cover")
+    def cover_preview(self, obj):
+        if obj and obj.cover:
+            return format_html(
+                '<img src="{}" alt="" style="max-width:180px;border-radius:12px" /><br>{} × {} px',
+                obj.cover.url,
+                obj.cover_width or "?",
+                obj.cover_height or "?",
+            )
+        return "No cover uploaded yet."
 
 
 @admin.register(Faq)

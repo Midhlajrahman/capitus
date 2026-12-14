@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { Eyebrow } from "@/components/Eyebrow";
 import { JsonLd } from "@/components/JsonLd";
@@ -7,14 +6,10 @@ import { Faq } from "@/components/home/Faq";
 import { ArrowRightIcon, ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/icons";
 import { getCourses } from "@/lib/cms";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
+import { pageMetadata } from "@/lib/seo";
 import { fullAddress, site, whatsappHref } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact Us",
-  description:
-    "Contact Capitus Global Business School, Calicut: call, WhatsApp or email us, or visit our campus at Stadium Junction, Kozhikode.",
-  alternates: { canonical: "/contact" },
-};
+export const generateMetadata = () => pageMetadata("contact");
 
 const isSet = (v: string) => !v.startsWith("[");
 const mapsQuery = encodeURIComponent(`${site.name}, ${fullAddress()}`);
@@ -73,7 +68,7 @@ async function Enquiry() {
   ];
 
   return (
-    <section id="enquire" aria-labelledby="enquire-title" className="scroll-mt-28 pb-12 sm:pb-16 lg:pb-20">
+    <section id="enquire" aria-labelledby="enquire-title" className="glass-stage scroll-mt-28 pb-12 sm:pb-16 lg:pb-20">
       <div className="mx-auto grid w-full gap-10 px-4 sm:px-14 lg:grid-cols-12 lg:gap-16 lg:px-16">
         {/* left: guidance, stays in view while the form is filled */}
         <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
@@ -111,7 +106,7 @@ async function Enquiry() {
 
         {/* right: the form, the only raised panel in the section */}
         <div className="lg:col-span-7">
-          <div className="rounded-[1.75rem] border border-line bg-white p-6 shadow-[0_30px_70px_-50px_rgba(15,23,80,0.45)] sm:p-10">
+          <div className="glass rounded-card border border-line bg-white/55 p-6 shadow-[0_30px_70px_-50px_rgba(15,23,80,0.45)] sm:p-10">
             <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1 border-b border-line pb-5">
               <h3 className="font-display text-xl font-semibold text-ink">Your details</h3>
               <p className="text-sm text-muted">
@@ -140,7 +135,7 @@ export default function ContactPage() {
       />
 
       {/* contact channels */}
-      <section aria-labelledby="channels-title" className="pb-12 pt-6 sm:pb-16 sm:pt-10 lg:pb-20">
+      <section aria-labelledby="channels-title" className="glass-stage pb-12 pt-6 sm:pb-16 sm:pt-10 lg:pb-20">
         <div className="mx-auto w-full px-4 sm:px-14 lg:px-16">
           <h2 id="channels-title" className="sr-only">
             Ways to reach us
@@ -151,18 +146,18 @@ export default function ContactPage() {
                 <a
                   href={c.href}
                   {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="group flex h-full flex-col rounded-[1.5rem] bg-white p-6 ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(31,99,210,0.5)] hover:ring-secondary/40"
+                  className="group glass flex h-full flex-col rounded-card bg-white/55 p-6 ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(74,29,255,0.5)] hover:ring-secondary/40"
                 >
                   <span className="flex items-center justify-between">
-                    <span className={`grid h-12 w-12 place-items-center rounded-2xl ${c.tone}`}>
+                    <span className={`grid h-12 w-12 place-items-center rounded-inner ${c.tone}`}>
                       <c.icon className="h-5 w-5" />
                     </span>
-                    <span className="grid h-9 w-9 place-items-center rounded-full text-muted ring-1 ring-line transition duration-300 group-hover:-rotate-45 group-hover:bg-brand group-hover:text-white group-hover:ring-brand">
+                    <span className="grid h-9 w-9 place-items-center rounded-inner text-muted ring-1 ring-line transition duration-300 group-hover:-rotate-45 group-hover:bg-brand group-hover:text-white group-hover:ring-brand">
                       <ArrowRightIcon className="h-4 w-4" />
                     </span>
                   </span>
                   <span className="mt-6 text-sm font-medium text-muted">{c.label}</span>
-                  <span className="mt-1 break-words font-display text-lg font-semibold text-ink">{c.value}</span>
+                  <span className="mt-1 break-words font-sans text-lg font-semibold text-ink">{c.value}</span>
                   <span className="mt-auto pt-3 text-sm text-secondary">{c.note}</span>
                 </a>
               </li>
@@ -174,16 +169,16 @@ export default function ContactPage() {
       <Enquiry />
 
       {/* location */}
-      <section aria-labelledby="location-title" className="pb-12 sm:pb-16 lg:pb-20">
+      <section aria-labelledby="location-title" className="glass-stage pb-12 sm:pb-16 lg:pb-20">
         <div className="mx-auto grid w-full gap-6 px-4 sm:px-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8 lg:px-16">
-          <div className="flex flex-col rounded-[1.75rem] bg-surface p-6 ring-1 ring-line sm:p-8">
+          <div className="glass flex flex-col rounded-card bg-surface/55 p-6 ring-1 ring-line sm:p-8">
             <Eyebrow>Our campus</Eyebrow>
             <h2 id="location-title" className="mt-4 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
               Visit us in <span className="text-secondary">Calicut</span>
             </h2>
             <address className="mt-6 space-y-5 not-italic">
               <p className="flex gap-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-secondary ring-1 ring-line">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-inner bg-white text-secondary ring-1 ring-line">
                   <PinIcon className="h-5 w-5" />
                 </span>
                 <span className="text-sm leading-relaxed text-muted">
@@ -192,7 +187,7 @@ export default function ContactPage() {
                 </span>
               </p>
               <p className="flex gap-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-secondary ring-1 ring-line">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-inner bg-white text-secondary ring-1 ring-line">
                   <PhoneIcon className="h-5 w-5" />
                 </span>
                 <span className="text-sm leading-relaxed text-muted">
@@ -204,7 +199,7 @@ export default function ContactPage() {
               </p>
               {isSet(site.openingHours) && (
                 <p className="flex gap-4">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-secondary ring-1 ring-line">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-inner bg-white text-secondary ring-1 ring-line">
                     <ClockIcon className="h-5 w-5" />
                   </span>
                   <span className="text-sm leading-relaxed text-muted">
@@ -218,16 +213,16 @@ export default function ContactPage() {
               href={directionsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-8 inline-flex w-fit items-center gap-4 rounded-full bg-brand py-1.5 pl-6 pr-1.5 font-semibold text-white transition hover:bg-secondary lg:mt-auto"
+              className="group mt-8 inline-flex w-fit items-center gap-4 cut bg-brand py-3.5 px-6 font-semibold text-white transition hover:bg-secondary lg:mt-auto glass-btn"
             >
               Get directions
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-accent text-brand transition group-hover:translate-x-0.5">
+              <span aria-hidden className="grid place-items-center transition group-hover:translate-x-0.5">
                 <ArrowRightIcon className="h-4 w-4" />
               </span>
             </a>
           </div>
 
-          <div data-reveal="zoom" className="relative min-h-80 overflow-hidden rounded-[1.75rem] bg-surface ring-1 ring-line lg:min-h-[28rem]">
+          <div data-reveal="photo" className="relative min-h-80 overflow-hidden rounded-card bg-surface ring-1 ring-line lg:min-h-[28rem]">
             <iframe
               title={`Map showing ${site.name}`}
               src={`https://www.google.com/maps?q=${mapsQuery}&output=embed`}

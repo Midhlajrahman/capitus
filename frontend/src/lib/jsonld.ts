@@ -1,4 +1,5 @@
 import type { BlogPostDetail, CourseDetail } from "./cms";
+import { publicMediaUrl } from "./media";
 import { site } from "./site";
 
 /** Serialise JSON-LD safely: escape `<` so content can never close the script tag. */
@@ -16,6 +17,8 @@ export function organizationJsonLd() {
     description: site.description,
     telephone: site.phone.tel,
     email: site.email,
+    logo: `${site.url}/brand/capitus-logo.png`,
+    image: `${site.url}${site.shareImage}`,
     address: {
       "@type": "PostalAddress",
       streetAddress: site.address.street,
@@ -69,7 +72,7 @@ export function courseJsonLd(c: CourseDetail) {
     url: `${site.url}/courses/${c.slug}`,
     inLanguage: "en-IN",
     provider: { "@type": "EducationalOrganization", "@id": `${site.url}/#organization`, name: site.name, url: site.url },
-    ...(c.photo.src ? { image: c.photo.src } : {}),
+    ...(c.photo.src ? { image: publicMediaUrl(c.photo.src) } : {}),
     ...(c.modules.length ? { syllabusSections: c.modules.map((m) => ({ "@type": "Syllabus", name: m.title, ...(m.description ? { description: m.description } : {}) })) } : {}),
   };
 }
@@ -87,7 +90,7 @@ export function blogPostingJsonLd(p: BlogPostDetail) {
     inLanguage: "en-IN",
     datePublished: p.publishedAt,
     ...(p.updatedAt ? { dateModified: p.updatedAt } : {}),
-    ...(p.image ? { image: p.image.src } : {}),
+    ...(p.image ? { image: publicMediaUrl(p.image.src) } : {}),
     articleSection: p.topic,
     author: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: site.url },
     publisher: { "@id": `${site.url}/#organization` },

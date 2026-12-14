@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useId } from "react";
+import { useActionState, useEffect, useId } from "react";
+import { trackEvent } from "@/components/Analytics";
 import { ArrowRightIcon, CheckIcon, ChevronDownIcon } from "@/components/icons";
 import {
   sendEnquiry,
@@ -15,7 +16,7 @@ const inputClass =
 const labelClass = "block text-sm font-medium text-ink";
 /** Roomier fields for the full-width layout on the contact page. */
 const wideInputClass =
-  "mt-2 block w-full rounded-xl border border-line bg-surface/60 px-4 py-3 text-[0.95rem] text-ink placeholder:text-muted/50 transition hover:border-brand/30 focus:border-brand focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand/10 aria-[invalid=true]:border-red-500";
+  "mt-2 block w-full rounded-inner border border-line bg-surface/60 px-4 py-3 text-[0.95rem] text-ink placeholder:text-muted/50 transition hover:border-brand/30 focus:border-brand focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand/10 aria-[invalid=true]:border-red-500";
 
 /** Marks a required field: a red star, read out as "required". */
 function Required() {
@@ -55,6 +56,9 @@ export function EnquiryForm({
     sendEnquiry.bind(null, courseSlug),
     initial,
   );
+  useEffect(() => {
+    if (state.status === "success") trackEvent("generate_lead");
+  }, [state]);
   const hasCourses = !courseSlug && !!courses?.some((g) => g.options.length);
   const uid = useId();
   const id = (f: string) => `${uid}-${f}`;
@@ -225,10 +229,10 @@ export function EnquiryForm({
           <button
             type="submit"
             disabled={pending}
-            className="group inline-flex items-center justify-center gap-4 rounded-full bg-brand py-1.5 pl-6 pr-1.5 font-semibold text-white transition hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-wait disabled:opacity-70"
+            className="group inline-flex items-center justify-center gap-4 cut bg-brand py-3.5 px-6 font-semibold text-white transition hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-wait disabled:opacity-70 glass-btn"
           >
             {pending ? "Sending…" : submitLabel}
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-accent text-brand transition group-hover:translate-x-0.5">
+            <span aria-hidden className="grid place-items-center transition group-hover:translate-x-0.5">
               <ArrowRightIcon className="h-4 w-4" />
             </span>
           </button>

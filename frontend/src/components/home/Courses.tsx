@@ -10,29 +10,29 @@ const pad = (n: number) => String(n).padStart(2, "0");
 /** Standard course card: photo with tag + arrow, title, summary, footer link. Whole card is clickable. */
 export function CourseTile({ c, i }: { c: Course; i: number }) {
   return (
-    <li className="group relative flex flex-col rounded-[1.75rem] bg-white p-3 ring-1 ring-line transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_-32px_rgba(31,99,210,0.55)] hover:ring-secondary/40">
-      <div className="relative h-52 overflow-hidden rounded-[1.25rem] sm:h-56">
+    <li className="glass group relative flex flex-col rounded-card bg-white/55 p-3 ring-1 ring-line transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_-32px_rgba(74,29,255,0.55)] hover:ring-secondary/40">
+      <div className="relative h-52 overflow-hidden rounded-inner sm:h-56">
         <ImageSlot
           photo={c.photo}
           sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
           className="transition duration-700 group-hover:scale-110"
         />
         <div aria-hidden className="absolute inset-0 bg-linear-to-t from-brand-dark/40 to-transparent" />
-        <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-secondary shadow-sm backdrop-blur">
+        <span className="cut absolute left-3 top-3 bg-white/95 px-3 py-1 [--cut:6px] text-xs font-semibold text-secondary shadow-sm backdrop-blur">
           {c.shortTitle}
         </span>
         <span
           aria-hidden
-          className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-white/95 text-ink shadow-sm transition duration-300 group-hover:rotate-0 group-hover:bg-accent -rotate-45"
+          className="cut absolute right-3 top-3 grid h-10 w-10 place-items-center bg-white/95 [--cut:8px] text-ink shadow-sm transition duration-300 group-hover:rotate-0 group-hover:bg-accent -rotate-45"
         >
           <ArrowRightIcon className="h-4 w-4" />
         </span>
       </div>
 
       <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
-        <span className="font-display text-sm font-semibold text-secondary/50">{pad(i + 1)}</span>
+        <span className="font-display text-sm font-semibold text-secondary/60">/ {pad(i + 1)} /</span>
         <h3 className="mt-1 font-display text-xl font-semibold leading-snug text-ink">
-          <Link href={`/courses/${c.slug}`} className="after:absolute after:inset-0 after:rounded-[1.75rem]">
+          <Link href={`/courses/${c.slug}`} className="after:absolute after:inset-0 after:rounded-card">
             {c.title}
           </Link>
         </h3>
@@ -62,7 +62,7 @@ export async function Courses() {
   if (professional.length === 0 && shortTerm.length === 0) return null;
 
   return (
-    <section id="courses" aria-labelledby="courses-title" className="pb-12 sm:pb-16 lg:pb-20">
+    <section id="courses" aria-labelledby="courses-title" className="glass-stage pb-12 sm:pb-16 lg:pb-20">
       <div className="mx-auto w-full px-4 sm:px-14 lg:px-16">
         {/* header */}
         <SectionHead
@@ -80,12 +80,12 @@ export async function Courses() {
           ))}
 
           {shortTerm.length > 0 && (
-            <li className="group relative isolate grid overflow-hidden rounded-[1.75rem] bg-brand text-white sm:col-span-2 lg:grid-cols-[1.1fr_1fr]">
+            <li className="group relative isolate grid overflow-hidden rounded-card bg-brand text-white sm:col-span-2 lg:grid-cols-[1.1fr_1fr]">
               <div aria-hidden className="bg-grid-light absolute inset-0 -z-10 opacity-60" />
               <div aria-hidden className="absolute -left-16 -top-16 -z-10 h-64 w-64 rounded-full bg-secondary/50 blur-3xl" />
 
               <div className="flex flex-col p-7 sm:p-9">
-                <span className="w-fit rounded-full bg-accent px-3 py-1 text-xs font-semibold text-brand-dark">
+                <span className="cut w-fit bg-accent px-3 py-1 text-xs font-semibold text-brand-dark [--cut:6px]">
                   Job-oriented · {shortTerm.length} {shortTerm.length === 1 ? "course" : "courses"}
                 </span>
                 <h3 className="mt-5 font-display text-2xl font-semibold leading-snug sm:text-3xl">
@@ -107,15 +107,15 @@ export async function Courses() {
                     </li>
                   ))}
                 </ul>
-                <span className="mt-7 inline-flex w-fit items-center gap-4 rounded-full bg-white py-1.5 pl-5 pr-1.5 text-sm font-semibold text-ink transition group-hover:bg-accent">
+                <span className="mt-7 inline-flex w-fit items-center gap-4 cut bg-white py-3 px-5 text-sm font-semibold text-ink transition group-hover:bg-accent glass-btn">
                   Explore short-term courses
-                  <span className="grid h-8 w-8 place-items-center rounded-full bg-brand text-white">
+                  <span aria-hidden className="grid place-items-center transition group-hover:translate-x-0.5">
                     <ArrowRightIcon className="h-4 w-4 transition group-hover:translate-x-0.5" />
                   </span>
                 </span>
               </div>
 
-              <div className="relative m-3 mt-0 h-56 overflow-hidden rounded-[1.25rem] lg:ml-0 lg:mt-3 lg:h-auto">
+              <div className="relative m-3 mt-0 h-56 overflow-hidden rounded-inner lg:ml-0 lg:mt-3 lg:h-auto">
                 <ImageSlot
                   photo={photos.shortTermFeature}
                   sizes="(min-width: 1024px) 30vw, 100vw"

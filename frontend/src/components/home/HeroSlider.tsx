@@ -4,28 +4,28 @@ import Image from "next/image";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import type { HeroSlide } from "@/lib/cms";
 import { onAppLoaded } from "../PageLoader";
-import { ShieldCheckIcon } from "../icons";
+import { ChevronLeftIcon, ChevronRightIcon, ShieldCheckIcon } from "../icons";
 
 /**
  * Hero slider (slides come from Django admin). Split into pieces that share state through context so the
  * server-rendered Hero keeps its layout: <HeroSliderProvider> wraps the card, <HeroBackgrounds> crossfades
- * the photos, <HeroText> stacks every slide's text in one grid cell (no height jump) and fades in the active slide's text, <HeroControls> shows progress bars + pause.
- * Autoplay starts after the page loader, pauses on hover / keyboard focus / hidden tab / pause button.
+ * the photos, <HeroText> stacks every slide's text in one grid cell (no height jump) and fades in the active slide's text, <HeroControls> shows progress bars.
+ * Autoplay starts after the page loader, waits on hover / keyboard focus / hidden tab.
  * With a single slide it renders exactly like a static hero (no controls, no timer).
  */
-const DURATION_MS = 6500;
+const DURATION_MS = 10000;
 
 type Ctx = {
   active: number;
   count: number;
-  paused: boolean;
   go: (i: number) => void;
-  togglePause: () => void;
   setHold: (key: string, on: boolean) => void;
   progressRef: React.RefObject<HTMLSpanElement | null>;
+  /** Callback ref for extra timer lines (several controls can show the same timer). */
+  trackProgress: (el: HTMLSpanElement | null) => void;
 };
 const SliderContext = createContext<Ctx | null>(null);
-const useSlider = () => {
+export const useSlider = () => {
   const ctx = useContext(SliderContext);
   if (!ctx) throw new Error("Hero slider parts must be inside <HeroSliderProvider>");
   return ctx;
@@ -33,15 +33,15 @@ const useSlider = () => {
 
 export function HeroSliderProvider({ count, children }: { count: number; children: React.ReactNode }) {
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
   const holds = useRef(new Set<string>()); // hover / focus / hidden tab / loader
   const elapsed = useRef(0);
   const progressRef = useRef<HTMLSpanElement | null>(null);
-  const pausedRef = useRef(paused);
-
-  useEffect(() => {
-    pausedRef.current = paused;
-  }, [paused]);
+  const progressEls = useRef(new Set<HTMLSpanElement>());
+  const trackProgress = useCallback((el: HTMLSpanElement | null) => {
+    // drop lines that left the page, then add the new one
+    for (const e of progressEls.current) if (!e.isConnected) progressEls.current.delete(e);
+    if (el) progressEls.current.add(el);
+  }, []);
 
   const go = useCallback(
     (i: number) => {
@@ -68,8 +68,10 @@ export function HeroSliderProvider({ count, children }: { count: number; childre
     const tick = (now: number) => {
       const dt = Math.min(now - last, 100);
       last = now;
-      if (!pausedRef.current && holds.current.size === 0) elapsed.current += dt;
-      if (progressRef.current) progressRef.current.style.transform = `scaleX(${Math.min(1, elapsed.current / DURATION_MS)})`;
+      if (holds.current.size === 0) elapsed.current += dt;
+      const fill = `scaleX(${Math.min(1, elapsed.current / DURATION_MS)})`;
+      if (progressRef.current) progressRef.current.style.transform = fill;
+      for (const el of progressEls.current) el.style.transform = fill;
       if (elapsed.current >= DURATION_MS) {
         elapsed.current = 0;
         setActive((a) => (a + 1) % count);
@@ -86,7 +88,7 @@ export function HeroSliderProvider({ count, children }: { count: number; childre
 
   return (
     <SliderContext.Provider
-      value={{ active, count, paused, go, togglePause: () => setPaused((p) => !p), setHold, progressRef }}
+      value={{ active, count, go, setHold, progressRef, trackProgress }}
     >
       {children}
     </SliderContext.Provider>
@@ -188,17 +190,42 @@ export function HeroText({ slides }: { slides: HeroSlide[] }) {
   );
 }
 
-/** Progress bars (click to jump) + pause/play. Hidden when there is only one slide. */
-export function HeroControls() {
-  const { active, count, paused, go, togglePause, setHold, progressRef } = useSlider();
+const ARROW =
+  "grid h-9 w-9 place-items-center rounded-inner bg-white/15 text-white ring-1 ring-white/30 backdrop-blur-md transition hover:bg-accent hover:text-brand-dark hover:ring-accent";
+
+/** Previous / next buttons for the photo hero (placed by the parent). Hidden when there is only one slide. */
+export function HeroArrows({ className = "" }: { className?: string }) {
+  const { active, count, go, setHold } = useSlider();
   if (count < 2) return null;
   return (
     <div
-      className="mt-5 flex animate-fade-up items-center gap-3 sm:mt-7 [animation-delay:850ms]"
-      onMouseEnter={() => setHold("hover", true)}
-      onMouseLeave={() => setHold("hover", false)}
+      role="group"
+      aria-label={`Slides (slide ${active + 1} of ${count})`}
+      className={`flex items-center gap-2 ${className}`}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setHold("hover", true)}
+      onPointerLeave={() => setHold("hover", false)}
     >
-      <div className="flex items-center gap-2" role="group" aria-label="Choose slide">
+      <button type="button" onClick={() => go(active - 1)} aria-label="Previous slide" className={ARROW}>
+        <ChevronLeftIcon className="h-4 w-4" />
+      </button>
+      <button type="button" onClick={() => go(active + 1)} aria-label="Next slide" className={ARROW}>
+        <ChevronRightIcon className="h-4 w-4" />
+      </button>
+    </div>
+  );
+}
+
+/** Progress bars (click to jump; older hero designs). Hidden when there is only one slide. */
+export function HeroControls({ className = "mt-5 animate-fade-up sm:mt-7 [animation-delay:850ms]" }: { className?: string }) {
+  const { active, count, go, setHold, progressRef } = useSlider();
+  if (count < 2) return null;
+  return (
+    <div
+      className={`flex items-center gap-3 ${className}`}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setHold("hover", true)}
+      onPointerLeave={() => setHold("hover", false)}
+    >
+      <div className="flex items-center gap-1.5" role="group" aria-label="Choose slide">
         {Array.from({ length: count }, (_, i) => (
           <button
             key={i}
@@ -206,10 +233,11 @@ export function HeroControls() {
             onClick={() => go(i)}
             aria-label={`Show slide ${i + 1} of ${count}`}
             aria-current={i === active || undefined}
-            className="group relative h-6 w-10 sm:w-14"
+            className="group relative h-6 w-6 sm:w-7"
           >
             <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 overflow-hidden rounded-full bg-white/25 transition group-hover:bg-white/40">
               <span
+                key={i === active ? "on" : "off"} // new element each time, so the timer's fill never sticks
                 ref={i === active ? progressRef : undefined}
                 className="absolute inset-0 origin-left rounded-full bg-accent"
                 style={{ transform: i < active ? "scaleX(1)" : "scaleX(0)" }} // active bar: filled by the timer
@@ -218,21 +246,6 @@ export function HeroControls() {
           </button>
         ))}
       </div>
-      <button
-        type="button"
-        onClick={togglePause}
-        aria-label={paused ? "Play slides" : "Pause slides"}
-        className="grid h-8 w-8 place-items-center rounded-full bg-white/10 ring-1 ring-white/25 backdrop-blur-md transition hover:bg-white hover:text-ink"
-      >
-        {paused ? (
-          <span aria-hidden className="ml-0.5 h-0 w-0 border-y-[5px] border-l-[8px] border-y-transparent border-l-current" />
-        ) : (
-          <span aria-hidden className="flex gap-[3px]">
-            <span className="h-2.5 w-[3px] rounded-sm bg-current" />
-            <span className="h-2.5 w-[3px] rounded-sm bg-current" />
-          </span>
-        )}
-      </button>
     </div>
   );
 }

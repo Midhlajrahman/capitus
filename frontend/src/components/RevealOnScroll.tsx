@@ -5,8 +5,11 @@ import { Suspense, useEffect } from "react";
 import { onAppLoaded } from "./PageLoader";
 
 /**
- * Site-wide scroll reveal: content below the hero fades up gently as it enters the viewport (siblings a
- * moment apart). Elements opt in automatically (see SELECTOR) or explicitly with `data-reveal`.
+ * Site-wide scroll reveal, played once as content enters the viewport (things arriving together come in one
+ * after another). Elements opt in automatically (see SELECTOR) or explicitly with `data-reveal="<variant>"`:
+ *   rise (default) cards and blocks lift into place · title (every h2) rises from behind its own baseline
+ *   wipe  labels open left to right · photo  uncovers while the picture settles · soft  small fade-up for text
+ * The looks live in globals.css ("Scroll reveal"). Inside a revealed element nothing else is revealed separately.
  * `data-no-reveal` on an ancestor opts out. Without JS nothing is hidden (needs <html data-reveal-ready>).
  */
 const SELECTOR = [
@@ -62,7 +65,18 @@ function RevealOnScrollEffects() {
 }
 
 /** Scrolling faster than this (px per second) shows content at once instead of animating it in. */
-const FAST_SCROLL = 1600;
+const FAST_SCROLL = 3500;
+
+/** Gap between things that arrive together, and how long to wait before handing an element back (ms). */
+const STAGGER = 90;
+const LONGEST_REVEAL = 1500;
+
+const VARIANTS = ["rise", "title", "wipe", "photo", "soft"];
+function variantOf(el: HTMLElement): string {
+  const asked = el.dataset.reveal;
+  if (asked && VARIANTS.includes(asked)) return asked;
+  return el.tagName === "H2" ? "title" : "rise";
+}
 
 function setupReveal(): () => void {
   const root = document.documentElement;
@@ -105,30 +119,28 @@ function setupReveal(): () => void {
 
   const io = new IntersectionObserver(
     (entries) => {
-      const vh = window.innerHeight;
+      const arrived = new Map<Element | null, number>(); // per parent: how many came in just now
       for (const entry of entries) {
         const el = entry.target as HTMLElement;
         const box = entry.boundingClientRect;
-        if (!entry.isIntersecting) {
-          // scrolled straight past it (fast scroll / jump link): show it at once, no animation
-          if (box.bottom < 0) showNow(el);
-          continue;
-        }
-        if (currentSpeed() > FAST_SCROLL) {
+        if (!entry.isIntersecting) continue;
+        // scrolled straight past it (jump link, End key) or flicking by: show it at once, no animation
+        if (box.bottom < 0 || currentSpeed() > FAST_SCROLL) {
           showNow(el);
           continue;
         }
         io.unobserve(el);
-        // Normally this fires just BEFORE the element scrolls into view (see rootMargin), so the animation
-        // is under way as it appears. If it is already well on screen (fast scrolling), skip the stagger.
-        if (box.top < vh * 0.75) el.style.setProperty("--reveal-delay", "0ms");
+        const order = arrived.get(el.parentElement) ?? 0;
+        arrived.set(el.parentElement, order + 1);
+        const delay = Math.min(order, 5) * STAGGER;
+        el.style.setProperty("--reveal-delay", `${delay}ms`);
         el.dataset.revealState = "shown";
-        const delay = parseInt(el.style.getPropertyValue("--reveal-delay")) || 0;
-        finish(el, delay + 900);
+        finish(el, delay + LONGEST_REVEAL);
       }
     },
-    // start 15% of a screen below the fold, as soon as any part is inside that zone
-    { rootMargin: "0px 0px 15% 0px", threshold: 0 },
+    // Bottom: start once the element is a little way INTO the screen, so the motion is actually seen.
+    // Top: everything above the screen counts too, otherwise something jumped past in one go is never reported.
+    { rootMargin: "100000px 0px -8% 0px", threshold: 0 },
   );
   root.dataset.revealReady = "true";
 
@@ -140,14 +152,19 @@ function setupReveal(): () => void {
     for (const el of els) {
       if (el.dataset.revealState || el.dataset.revealed) continue;
       if (el.closest("#main-content") || el.closest("[data-no-reveal]")) continue;
+      if (el.parentElement?.closest(SELECTOR)) continue; // moves with the block it sits in
       if (!isHydrated(el)) {
         pending++;
         continue;
       }
-      // stagger siblings: 2nd card waits a little, 3rd a little more…
-      const parent = el.parentElement;
-      const index = parent ? Array.prototype.indexOf.call(parent.children, el) : 0;
-      el.style.setProperty("--reveal-delay", `${Math.min(index, 4) * 70}ms`);
+      // Already on screen (or above it): leave it alone, hiding it now would make it blink.
+      // Off to the side (cards further along a swipe row): keep it visible, so swiping never shows blanks.
+      const box = el.getBoundingClientRect();
+      if (box.top < window.innerHeight * 0.92 || box.left >= window.innerWidth) {
+        el.dataset.revealed = "true";
+        continue;
+      }
+      el.dataset.revealVariant = variantOf(el);
       el.dataset.revealState = "hidden";
       io.observe(el);
     }
