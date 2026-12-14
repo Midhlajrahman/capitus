@@ -1,0 +1,2822 @@
+[
+{
+  "model": "content.herobanner",
+  "pk": 1,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-09T08:00:53.884Z",
+    "updated_at": "2026-12-14T06:31:35.458Z",
+    "badge": "ISO 9001:2015 Certified",
+    "title": "CA, ACCA & CMA Coaching Institute in",
+    "highlight": "Calicut, Kerala",
+    "description": "Capitus Global Business School offers expert coaching for CA, ACCA, CMA USA and CMA India, plus job-oriented short-term accounting courses for students and job seekers in Kozhikode.",
+    "background_image": "hero/hero-classroom.webp",
+    "background_width": 2400,
+    "background_height": 1600,
+    "mobile_image": "",
+    "mobile_width": null,
+    "mobile_height": null,
+    "order": 1
+  }
+},
+{
+  "model": "content.herobanner",
+  "pk": 6,
+  "fields": {
+    "is_active": false,
+    "created_at": "2026-12-11T06:16:28.200Z",
+    "updated_at": "2026-12-14T06:31:35.441Z",
+    "badge": "ISO 9001:2015 Certified",
+    "title": "Redefining success in global finance",
+    "highlight": "",
+    "description": "CA, ACCA & CMA Coaching Institute in Calicut, Kerala, with practical learning in an advanced accounting lab.",
+    "background_image": "hero/hero-study-group.webp",
+    "background_width": 2000,
+    "background_height": 1333,
+    "mobile_image": "",
+    "mobile_width": null,
+    "mobile_height": null,
+    "order": 0
+  }
+},
+{
+  "model": "content.herobanner",
+  "pk": 7,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-14T05:20:00.537Z",
+    "updated_at": "2026-12-14T05:20:00.537Z",
+    "badge": "ISO 9001:2015 Certified",
+    "title": "Graduate into a global finance career",
+    "highlight": "",
+    "description": "CA, ACCA & CMA Coaching Institute in Calicut, Kerala, guiding students from enrolment to exam day.",
+    "background_image": "hero/hero-graduation-desktop.webp",
+    "background_width": 2400,
+    "background_height": 1350,
+    "mobile_image": "hero/hero-graduation-phone.webp",
+    "mobile_width": 1080,
+    "mobile_height": 1350,
+    "order": 2
+  }
+},
+{
+  "model": "content.brochure",
+  "pk": 1,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T08:32:29.535Z",
+    "updated_at": "2026-12-10T08:33:05.045Z",
+    "file": "brochure/Capitus-Brochure-2025.pdf",
+    "external_url": ""
+  }
+},
+{
+  "model": "content.results",
+  "pk": 1,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-11T06:23:49.375Z",
+    "updated_at": "2026-12-11T06:24:10.406Z",
+    "students": 500,
+    "success_rate": 80
+  }
+},
+{
+  "model": "content.pageseo",
+  "pk": 1,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-11T08:31:26.722Z",
+    "updated_at": "2026-12-11T08:31:26.722Z",
+    "page": "home",
+    "seo_title": "CA, ACCA & CMA Coaching Institute in Calicut | Capitus",
+    "seo_description": "ISO 9001:2015 certified Capitus Global Business School offers CA, ACCA, CMA USA & CMA India coaching and short-term accounting courses in Calicut. Enroll now.",
+    "share_image": "",
+    "share_image_width": null,
+    "share_image_height": null
+  }
+},
+{
+  "model": "content.pageseo",
+  "pk": 2,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-11T08:31:26.722Z",
+    "updated_at": "2026-12-11T08:31:26.722Z",
+    "page": "about",
+    "seo_title": "About Capitus | Accounting Institute in Calicut, Kerala",
+    "seo_description": "Capitus Global Business School is an ISO 9001:2015 certified institute in Calicut offering CA, ACCA, CMA USA, CMA India and short-term accounting courses.",
+    "share_image": "",
+    "share_image_width": null,
+    "share_image_height": null
+  }
+},
+{
+  "model": "content.pageseo",
+  "pk": 3,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-11T08:31:26.722Z",
+    "updated_at": "2026-12-11T08:31:26.722Z",
+    "page": "courses-professional",
+    "seo_title": "CA, ACCA & CMA Professional Courses in Calicut | Capitus",
+    "seo_description": "Professional accounting courses at Capitus Global Business School, Calicut: coaching for globally recognised qualifications.",
+    "share_image": "",
+    "share_image_width": null,
+    "share_image_height": null
+  }
+},
+{
+  "model": "content.pageseo",
+  "pk": 4,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-11T08:31:26.724Z",
+    "updated_at": "2026-12-11T08:31:26.724Z",
+    "page": "courses-short-term",
+    "seo_title": "Short-Term Accounting Courses in Calicut | Capitus",
+    "seo_description": "Short-term, job-oriented accounting and office skill courses at Capitus Global Business School, Calicut.",
+    "share_image": "",
+    "share_image_width": null,
+    "share_image_height": null
+  }
+},
+{
+  "model": "content.pageseo",
+  "pk": 5,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-11T08:31:26.724Z",
+    "updated_at": "2026-12-11T08:31:26.724Z",
+    "page": "blog",
+    "seo_title": "Career Guides for CA, ACCA & CMA Students | Capitus",
+    "seo_description": "Career guides and course advice from Capitus Global Business School for CA, ACCA, CMA USA and CMA India aspirants.",
+    "share_image": "",
+    "share_image_width": null,
+    "share_image_height": null
+  }
+},
+{
+  "model": "content.pageseo",
+  "pk": 6,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-11T08:31:26.724Z",
+    "updated_at": "2026-12-11T08:31:26.724Z",
+    "page": "gallery",
+    "seo_title": "Campus Life — Photo Gallery | Capitus Global Business School",
+    "seo_description": "Photos of classrooms, mentoring sessions, events and student life at Capitus Global Business School in Calicut, Kerala.",
+    "share_image": "",
+    "share_image_width": null,
+    "share_image_height": null
+  }
+},
+{
+  "model": "content.pageseo",
+  "pk": 7,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-11T08:31:26.724Z",
+    "updated_at": "2026-12-11T08:31:26.724Z",
+    "page": "contact",
+    "seo_title": "Contact Us | Capitus Global Business School",
+    "seo_description": "Contact Capitus Global Business School, Calicut: call, WhatsApp or email us, or visit our campus at Stadium Junction, Kozhikode.",
+    "share_image": "",
+    "share_image_width": null,
+    "share_image_height": null
+  }
+},
+{
+  "model": "content.coursecategory",
+  "pk": 1,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-09T08:16:12.131Z",
+    "updated_at": "2026-12-09T08:16:12.131Z",
+    "name": "Accounting",
+    "order": 1
+  }
+},
+{
+  "model": "content.coursecategory",
+  "pk": 2,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-09T08:16:12.133Z",
+    "updated_at": "2026-12-09T08:16:12.133Z",
+    "name": "Software & office",
+    "order": 2
+  }
+},
+{
+  "model": "content.coursecategory",
+  "pk": 3,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-09T08:16:12.133Z",
+    "updated_at": "2026-12-09T08:16:12.133Z",
+    "name": "Foundation",
+    "order": 3
+  }
+},
+{
+  "model": "content.course",
+  "pk": 1,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-09T08:16:12.134Z",
+    "updated_at": "2026-12-09T10:34:01.308Z",
+    "course_type": "professional",
+    "title": "Chartered Accountancy (CA) Coaching",
+    "short_title": "CA",
+    "slug": "ca",
+    "summary": "Structured coaching for the ICAI Chartered Accountancy pathway, with concept-focused classes and regular practice.",
+    "category": null,
+    "icon": "",
+    "image": "courses/ca-sample.webp",
+    "image_alt": "Tax forms and a calculator on a desk",
+    "image_width": 1400,
+    "image_height": 803,
+    "order": 1,
+    "overview": "At Capitus, we don’t just prepare students for exams — we prepare them for careers. Our graduates have gone on to work with leading organisations across India and internationally, taking up high-impact roles such as Chartered Accountant, Financial Analyst, Chief Financial Officer (CFO), Internal Auditor, Management Consultant and Tax Advisor.\n\nThe finance and accounting profession is growing faster than ever. The demand for qualified professionals in auditing, taxation, financial consulting and corporate finance is at an all-time high — and Capitus exists to make sure students from Calicut and across Kerala can compete and win at the highest levels.",
+    "why_title": "Why CA courses are more important than ever?",
+    "why_text": "In today’s fast-evolving financial landscape, pursuing a Chartered Accountancy (CA) course has become more valuable than ever. As businesses expand globally and financial regulations become more complex, the demand for skilled financial professionals continues to rise. A CA qualification equips students with in-depth knowledge of accounting, taxation, auditing and financial management — making them highly sought-after across industries.\n\nCA courses open a wide range of career opportunities. From working in top multinational companies to establishing an independent practice, CA professionals enjoy flexibility, job security and strong earning potential, and the qualification is recognised internationally. Choosing a CA course today is a smart investment toward a stable, respected and rewarding career.",
+    "duration": "",
+    "mode": "",
+    "awarding_body": "ICAI (Institute of Chartered Accountants of India)",
+    "eligibility": "",
+    "seo_title": "Best CA Coaching Institute in Calicut",
+    "seo_description": "CA coaching in Calicut at Capitus: expert faculty, results-focused training and career guidance for roles in audit, taxation and finance."
+  }
+},
+{
+  "model": "content.course",
+  "pk": 2,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-09T08:16:12.136Z",
+    "updated_at": "2026-12-09T10:34:01.326Z",
+    "course_type": "professional",
+    "title": "ACCA Coaching",
+    "short_title": "ACCA",
+    "slug": "acca",
+    "summary": "Preparation for the globally recognised Association of Chartered Certified Accountants qualification.",
+    "category": null,
+    "icon": "",
+    "image": "courses/acca-sample.webp",
+    "image_alt": "Accounting documents and a calculator",
+    "image_width": 1400,
+    "image_height": 984,
+    "order": 2,
+    "overview": "Build a global career in finance with expert ACCA coaching in Calicut at Capitus. Designed for those who want to start a career as accountants with excellent training, this programme offers global recognition and a wide range of job opportunities. The course is open to Plus Two students and is structured in three levels.\n\nStart your accounting career today as an ACCA professional with a leading accounting institute in Calicut. With flexible exam schedules, expert faculty and hands-on training, Capitus ensures strong results and career success.",
+    "why_title": "How ACCA is shaping careers in global finance today",
+    "why_text": "In today’s rapidly changing business environment, the demand for globally skilled finance professionals is higher than ever. The Association of Chartered Certified Accountants (ACCA) qualification has emerged as one of the most valuable qualifications for those aiming to build a career in accounting, finance and management. ACCA professionals play a key role in preparing the analytical and strategic plans needed to drive a business forward, which opens up many career opportunities in the global accounting sector.\n\nACCA professionals enjoy excellent career prospects and income potential. From roles such as financial analyst and auditor to senior positions such as finance manager or CFO, the opportunities are vast. Employers value ACCA members for their expertise, professionalism and ability to adapt to dynamic business environments.",
+    "duration": "",
+    "mode": "",
+    "awarding_body": "ACCA (UK)",
+    "eligibility": "Plus Two students can join the ACCA course.",
+    "seo_title": "ACCA Coaching Institute in Calicut",
+    "seo_description": "ACCA coaching in Calicut at Capitus for Plus Two students and graduates: expert faculty, flexible exam schedules and hands-on training."
+  }
+},
+{
+  "model": "content.course",
+  "pk": 3,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-09T08:16:12.137Z",
+    "updated_at": "2026-12-09T10:34:01.341Z",
+    "course_type": "professional",
+    "title": "CMA USA Coaching",
+    "short_title": "CMA USA",
+    "slug": "cma-usa",
+    "summary": "Coaching for the US Certified Management Accountant credential, focused on management accounting and financial strategy.",
+    "category": null,
+    "icon": "",
+    "image": "courses/cma-usa-sample.webp",
+    "image_alt": "Business analytics dashboard with performance charts",
+    "image_width": 1400,
+    "image_height": 854,
+    "order": 3,
+    "overview": "Advance your career in global finance with Capitus’s leading CMA USA course. Recognised as one of the best CMA institutes in Kozhikode, Capitus ensures strong exam preparation and career readiness through practical training, expert faculty and a results-oriented approach.\n\nThis globally recognised programme builds in-demand skills in financial planning, analysis, control and decision-making, making you a valuable asset in top companies. The course covers key areas such as cost management, performance analysis and strategic financial management, and opens doors to rewarding roles across international markets.",
+    "why_title": "Why CMA USA is a smart choice for a global finance career",
+    "why_text": "The global accounting industry is undergoing a major transformation: professionals must go beyond basic bookkeeping to play a strategic role in business growth and decision-making. The Certified Management Accountant (CMA USA) has become one of the most in-demand qualifications for a career in management accounting and financial leadership, and global employers increasingly prefer CMA USA professionals for their ability to handle advanced financial tasks, analyse data and support key business strategies.\n\nCMA USA offers strong global recognition and industry relevance, especially in multinational companies seeking skilled finance experts. At Capitus, the CMA USA course ensures career readiness through expert faculty, practical training, mock tests and exam-focused preparation, helping students succeed with confidence.",
+    "duration": "",
+    "mode": "",
+    "awarding_body": "IMA (Institute of Management Accountants, USA)",
+    "eligibility": "",
+    "seo_title": "Best CMA USA Coaching Centre in Calicut",
+    "seo_description": "CMA USA coaching in Calicut at Capitus: expert faculty, practical training, mock tests and exam-focused preparation for a global finance career."
+  }
+},
+{
+  "model": "content.course",
+  "pk": 4,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-09T08:16:12.137Z",
+    "updated_at": "2026-12-09T10:34:01.341Z",
+    "course_type": "professional",
+    "title": "CMA India Coaching",
+    "short_title": "CMA India",
+    "slug": "cma-india",
+    "summary": "Coaching for the Cost and Management Accountant qualification in India, built around cost, management and financial accounting.",
+    "category": null,
+    "icon": "",
+    "image": "courses/cma-india-sample.webp",
+    "image_alt": "Person reviewing and signing financial documents",
+    "image_width": 1400,
+    "image_height": 934,
+    "order": 4,
+    "overview": "Take the first step towards a rewarding career in accounting and finance at Capitus Global Business School. Our Cost and Management Accountant (CMA IND) course is designed for students who want to start a career in an emerging global accounting environment. It is one of the most prestigious professional qualifications in India, offered by the Institute of Cost Accountants of India (ICMAI), for students who aim to build a career in accounting, finance and business strategy.\n\nWith the growing need for skilled finance professionals, companies are choosing CMA-qualified candidates for their analytical thinking and ability to optimise costs and improve profitability.",
+    "why_title": "Why CMA (IND) is gaining more career relevance",
+    "why_text": "Businesses increasingly seek finance professionals who contribute beyond traditional accounting. Companies focus on cost control, budgeting, financial planning and strategic decision-making to improve profitability and efficiency — exactly the skills CMA professionals are trained in, making them valuable in manufacturing, banking, IT, healthcare and consulting. This demand has made CMA (IND) one of the most promising career choices in finance and accounting.\n\nAt Capitus, the CMA (IND) course is designed for maximum success and career readiness. With expert faculty, practical training sessions and a results-oriented approach, students receive the right guidance at every step of their journey.",
+    "duration": "",
+    "mode": "",
+    "awarding_body": "ICMAI (Institute of Cost Accountants of India)",
+    "eligibility": "",
+    "seo_title": "CMA (IND) Coaching Institute in Calicut",
+    "seo_description": "CMA India coaching in Calicut at Capitus Global Business School: expert faculty, practical sessions and a results-oriented approach."
+  }
+},
+{
+  "model": "content.course",
+  "pk": 5,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-09T08:16:12.137Z",
+    "updated_at": "2026-12-09T10:40:15.551Z",
+    "course_type": "short_term",
+    "title": "Certification in Indian Accounting",
+    "short_title": "",
+    "slug": "certification-in-indian-accounting",
+    "summary": "Learn Indian accounting, GST, TDS, and payroll with practical training for real-world careers.",
+    "category": 1,
+    "icon": "calculator",
+    "image": "",
+    "image_alt": "",
+    "image_width": null,
+    "image_height": null,
+    "order": 1,
+    "overview": "Build a strong foundation in accounting and finance with the Certification in Indian Accounting at Capitus. Designed for students, graduates and job seekers, this industry-oriented programme provides practical training in the essential accounting and taxation concepts required in today’s business environment.\n\nWith a strong focus on real-time applications, you will learn how accounting processes work in businesses across various industries. The course covers Practical Accounting, Tally Prime, GST, Income Tax, MS Office, ESI & EPF and Business Laws, helping you develop both technical knowledge and real-world skills.",
+    "why_title": "Why the Certification in Indian Accounting is a smart career choice",
+    "why_text": "Learners gain exposure to accounting software, taxation procedures, payroll compliance, financial reporting and office productivity tools through practical sessions and guided training. Along with technical expertise, the programme includes Skill Development Training to improve communication, professionalism and workplace readiness — preparing you for careers in accounting, taxation, finance, administration and payroll management.",
+    "duration": "2 months",
+    "mode": "",
+    "awarding_body": "",
+    "eligibility": "Students, graduates and job seekers — whether you are a beginner or looking to upgrade your accounting skills.",
+    "seo_title": "Certification in Indian Accounting, Calicut",
+    "seo_description": "2-month Certification in Indian Accounting at Capitus, Calicut: practical accounting, Tally Prime, GST, Income Tax, ESI & EPF and MS Office."
+  }
+},
+{
+  "model": "content.course",
+  "pk": 6,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-09T08:16:12.137Z",
+    "updated_at": "2026-12-09T10:40:15.630Z",
+    "course_type": "short_term",
+    "title": "Diploma in Financial Accounting",
+    "short_title": "",
+    "slug": "diploma-in-financial-accounting",
+    "summary": "Build strong financial accounting skills with hands-on training in taxation and reporting.",
+    "category": 1,
+    "icon": "file",
+    "image": "",
+    "image_alt": "",
+    "image_width": null,
+    "image_height": null,
+    "order": 2,
+    "overview": "Build a strong foundation in accounting and finance with the 3-month Diploma in Financial Accounting at Capitus. This intensive, industry-oriented programme is created for students, graduates and job seekers, and is designed to bridge the gap between academic theory and real-world work, with comprehensive hands-on training in accounting, local taxation and core compliance.\n\nThe curriculum ranges from software such as Tally Prime Advanced, Zoho Books and MS Office to frameworks such as Goods and Services Tax (GST), Income Tax, ESI & PF and Business Laws. Alongside technical training, the programme offers advanced Skill Development, a dedicated Language Lab and Placement Training to improve communication, workplace readiness and professional confidence.",
+    "why_title": "Why the Diploma in Financial Accounting is a smart career move",
+    "why_text": "The course combines core accounting concepts with hands-on training in industry-standard software, helping you gain the confidence to handle real-world accounting tasks efficiently.\n\nOn completion, you will be prepared for roles such as Accountant, Accounts Assistant, Accounts Executive, Tax Assistant, Payroll Executive and Finance Coordinator across various industries.",
+    "duration": "3 months",
+    "mode": "",
+    "awarding_body": "",
+    "eligibility": "Students, graduates and job seekers.",
+    "seo_title": "Diploma in Financial Accounting, Calicut",
+    "seo_description": "3-month Diploma in Financial Accounting at Capitus, Calicut: Tally Prime, GST, Income Tax, ESI & PF, Zoho Books, MS Office and a language lab."
+  }
+},
+{
+  "model": "content.course",
+  "pk": 7,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-09T08:16:12.137Z",
+    "updated_at": "2026-12-09T10:40:15.575Z",
+    "course_type": "short_term",
+    "title": "Certification in Gulf Accounting",
+    "short_title": "",
+    "slug": "certification-in-gulf-accounting",
+    "summary": "Master Gulf accounting and VAT practices for career opportunities across GCC countries.",
+    "category": 1,
+    "icon": "globe",
+    "image": "",
+    "image_alt": "",
+    "image_width": null,
+    "image_height": null,
+    "order": 3,
+    "overview": "Build a successful finance career in the UAE with the Certification in Gulf Accounting at Capitus. This industry-oriented course teaches practical accounting skills such as Tally Prime, MS Office, UAE VAT and UAE Corporate Tax, along with Skill Development Training. Designed by industry experts, it puts you in charge of Gulf accounting systems and business requirements.\n\nThe course covers the essential accounting and finance skills required in today’s Gulf job market, including computerised accounting and financial reporting. Under the guidance of experienced faculty and industry experts, students gain practical experience with Gulf accounting systems, tax procedures and real-time business practices.",
+    "why_title": "Why Gulf Accounting is a smart choice for a career in the GCC",
+    "why_text": "The growing, highly competitive GCC job market is increasingly demanding skilled accounting professionals. Through practical training, career-oriented learning and expert guidance, students become confident professionals ready to work in global business environments. The programme also includes interview preparation, communication skill enhancement and placement assistance.",
+    "duration": "",
+    "mode": "",
+    "awarding_body": "",
+    "eligibility": "Students and accounting aspirants aiming for accounting jobs in the UAE and the Gulf (GCC).",
+    "seo_title": "Certification in Gulf Accounting, Calicut",
+    "seo_description": "Certification in Gulf Accounting at Capitus, Calicut: Tally Prime, UAE VAT, UAE Corporate Tax and MS Office, with placement assistance."
+  }
+},
+{
+  "model": "content.course",
+  "pk": 8,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-09T08:16:12.137Z",
+    "updated_at": "2026-12-09T10:40:15.601Z",
+    "course_type": "short_term",
+    "title": "Masters in Indian and Foreign Accounting",
+    "short_title": "",
+    "slug": "masters-in-indian-and-foreign-accounting",
+    "summary": "Learn Indian and international accounting practices for global career opportunities.",
+    "category": 1,
+    "icon": "globe",
+    "image": "",
+    "image_alt": "",
+    "image_width": null,
+    "image_height": null,
+    "order": 4,
+    "overview": "Step into the world of global finance with the Master’s in Indian and Foreign Accounting at Capitus. This 6-month programme is designed to help students and accounting aspirants get high-paying jobs in the global accounting environment. Through expert-level training and real-time practical exposure, you gain the confidence and technical expertise international companies require.\n\nThe programme gives you the skills to build an accounting career in India, the Gulf and other countries. It covers Practical Accounting, Tally Prime, GST, Income Tax, UAE VAT, UAE Corporate Tax, Advanced Zoho Books, Business Laws and Auditing, with simulation-based return filing for GST, TDS, ESI and EPF for real-world experience in taxation and compliance.",
+    "why_title": "Why Indian and foreign accounting is a smart choice for a global career",
+    "why_text": "Since the pandemic, the global business world has shifted into high gear, creating strong demand for finance professionals with expertise in both Indian and foreign accounting practices. Finance professionals are sought after globally, and Capitus has crafted this programme with that in mind.\n\nBeyond technical learning, the programme focuses on professional skill development, communication training, interview preparation and workplace-based practical sessions, so you finish job-ready with the accounting tools, tax systems and financial practices followed by leading companies in India and abroad.",
+    "duration": "6 months",
+    "mode": "",
+    "awarding_body": "",
+    "eligibility": "Freshers and working professionals who want accounting careers in India, the Gulf or abroad.",
+    "seo_title": "Master’s in Indian & Foreign Accounting",
+    "seo_description": "6-month Master’s in Indian and Foreign Accounting at Capitus, Calicut: GST, Income Tax, UAE VAT and Corporate Tax, Zoho Books and auditing."
+  }
+},
+{
+  "model": "content.course",
+  "pk": 9,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-09T08:16:12.137Z",
+    "updated_at": "2026-12-09T08:16:12.137Z",
+    "course_type": "short_term",
+    "title": "Masters in Financial Accounting",
+    "short_title": "",
+    "slug": "masters-in-financial-accounting",
+    "summary": "Develop advanced accounting, taxation, and financial management skills with expert guidance.",
+    "category": 1,
+    "icon": "chart",
+    "image": "",
+    "image_alt": "",
+    "image_width": null,
+    "image_height": null,
+    "order": 5,
+    "overview": "",
+    "why_title": "",
+    "why_text": "",
+    "duration": "",
+    "mode": "",
+    "awarding_body": "",
+    "eligibility": "",
+    "seo_title": "",
+    "seo_description": ""
+  }
+},
+{
+  "model": "content.course",
+  "pk": 10,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-09T08:16:12.137Z",
+    "updated_at": "2026-12-09T10:40:15.620Z",
+    "course_type": "short_term",
+    "title": "International Accounting Professional",
+    "short_title": "",
+    "slug": "international-accounting-professional",
+    "summary": "Gain global accounting skills and professional expertise for international career growth.",
+    "category": 1,
+    "icon": "briefcase",
+    "image": "",
+    "image_alt": "",
+    "image_width": null,
+    "image_height": null,
+    "order": 6,
+    "overview": "Build a powerful global career in finance and accounting with the International Accounting Professional programme at Capitus. This 5-month, intensive, industry-oriented programme is designed for students, graduates and job seekers who want to make their mark in the corporate world, in India and abroad.\n\nYou receive in-depth, hands-on training in core accounting, local taxation and international tax laws, with a strong emphasis on real-time corporate applications: financial accounting, payroll, Tally Prime, GST with simulation software, Income Tax, UAE VAT and UAE Corporate Tax, using tools such as Tally Prime, Zoho Books and MS Excel.",
+    "why_title": "Why international accounting is a smart choice for a global finance career",
+    "why_text": "The programme also includes advanced Skill Development and Placement Training to build communication skills, workplace readiness and professional confidence. It opens opportunities in accounting firms, multinational companies, corporate finance departments and GCC-based organisations, in roles such as Accountant, Accounts Executive, Finance Executive, Payroll Executive and Audit Assistant.",
+    "duration": "5 months",
+    "mode": "",
+    "awarding_body": "",
+    "eligibility": "Students, graduates and job seekers. Suitable for beginners and commerce graduates.",
+    "seo_title": "International Accounting Course in Calicut",
+    "seo_description": "5-month International Accounting Professional course at Capitus, Calicut: Tally Prime, GST, Income Tax, UAE VAT and Corporate Tax, placement training."
+  }
+},
+{
+  "model": "content.course",
+  "pk": 11,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-09T08:16:12.137Z",
+    "updated_at": "2026-12-09T10:40:15.638Z",
+    "course_type": "short_term",
+    "title": "MS Office",
+    "short_title": "",
+    "slug": "ms-office",
+    "summary": "Learn Word, Excel, PowerPoint, and Outlook for professional office productivity.",
+    "category": 2,
+    "icon": "file",
+    "image": "",
+    "image_alt": "",
+    "image_width": null,
+    "image_height": null,
+    "order": 7,
+    "overview": "Build essential computer and office skills with the MS Office course at Capitus. This 1-month practical programme is for students, graduates and job seekers who want to boost their productivity and professional efficiency with Microsoft Office tools.\n\nThe course covers Advanced Word, Advanced Excel and Advanced PowerPoint through hands-on training focused on real workplace tasks: document creation, data management, reporting, presentations and advanced spreadsheet techniques. Technical training is combined with building workplace readiness and professional confidence.",
+    "why_title": "Why MS Office skills are a smart choice for your career",
+    "why_text": "Microsoft Office tools are used in offices across every sector. Strong Word, Excel and PowerPoint skills improve your productivity and professional efficiency, and they are among the industry-relevant skills companies across various sectors look for.",
+    "duration": "1 month",
+    "mode": "",
+    "awarding_body": "",
+    "eligibility": "Students, graduates and job seekers.",
+    "seo_title": "MS Office Course in Calicut",
+    "seo_description": "1-month MS Office course at Capitus, Calicut: Advanced Word, Excel and PowerPoint with hands-on training for the workplace."
+  }
+},
+{
+  "model": "content.course",
+  "pk": 12,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-09T08:16:12.137Z",
+    "updated_at": "2026-12-09T10:40:15.649Z",
+    "course_type": "short_term",
+    "title": "Zoho",
+    "short_title": "",
+    "slug": "zoho",
+    "summary": "Learn Zoho tools for accounting, CRM, automation, and business management.",
+    "category": 2,
+    "icon": "chart",
+    "image": "",
+    "image_alt": "",
+    "image_width": null,
+    "image_height": null,
+    "order": 8,
+    "overview": "Build a strong career in accounting and finance with the Zoho accounting programme at Capitus. This 1-month intensive programme is for students, graduates and job seekers, and gives you hands-on experience with modern accounting software used by businesses worldwide.\n\nYou get practical training on Zoho Books, covering company setup, invoicing, banking, budgeting, multi-currency transactions, TDS accounting, payroll basics and advanced accounting features. Skill Development Training sessions also build your professional and workplace skills.",
+    "why_title": "Why Zoho Books is a smart choice for an accounting career",
+    "why_text": "Zoho Books is modern accounting software used by businesses worldwide. With real-time learning and industry-focused training, you become a job-ready accounting professional who can efficiently handle modern business accounting processes.",
+    "duration": "1 month",
+    "mode": "",
+    "awarding_body": "",
+    "eligibility": "Students, graduates and job seekers.",
+    "seo_title": "Zoho Books Course in Calicut",
+    "seo_description": "1-month Zoho Books course at Capitus, Calicut: company setup, invoicing, banking, budgeting, multi-currency, TDS and payroll basics."
+  }
+},
+{
+  "model": "content.course",
+  "pk": 13,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-09T08:16:12.144Z",
+    "updated_at": "2026-12-09T10:40:15.663Z",
+    "course_type": "short_term",
+    "title": "Tally",
+    "short_title": "",
+    "slug": "tally",
+    "summary": "Master Tally with practical training in GST, payroll, inventory, and financial accounting.",
+    "category": 2,
+    "icon": "calculator",
+    "image": "",
+    "image_alt": "",
+    "image_width": null,
+    "image_height": null,
+    "order": 9,
+    "overview": "Build practical accounting skills with the Tally course at Capitus. This 1-month, industry-oriented programme is for students, graduates and job seekers who want hands-on expertise in Tally Prime and modern business accounting.\n\nThe course covers GST accounting, POS, TDS, bank reconciliation, MIS reports, multi-currency transactions, branch accounting, manufacturing and BOM, and the advanced Tally features required in today’s accounting industry. With a strong focus on real-time applications, you will see how businesses manage their day-to-day financial operations, and skill development training improves your communication and workplace readiness.",
+    "why_title": "Why Tally Prime is a smart choice for an accounting career",
+    "why_text": "Hands-on expertise in Tally Prime and its advanced features, as required in today’s accounting industry, shows employers you can manage a business’s day-to-day financial operations, from GST and TDS to bank reconciliation and MIS reports.",
+    "duration": "1 month",
+    "mode": "",
+    "awarding_body": "",
+    "eligibility": "Students, graduates and job seekers.",
+    "seo_title": "Tally Prime Course in Calicut",
+    "seo_description": "1-month Tally Prime course at Capitus, Calicut: GST, TDS, POS, bank reconciliation, MIS reports, branch accounting and manufacturing (BOM)."
+  }
+},
+{
+  "model": "content.course",
+  "pk": 14,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-09T08:16:12.145Z",
+    "updated_at": "2026-12-09T10:40:15.613Z",
+    "course_type": "short_term",
+    "title": "Office Administration",
+    "short_title": "",
+    "slug": "office-administration",
+    "summary": "Build essential office management and communication skills for modern workplaces.",
+    "category": 2,
+    "icon": "briefcase",
+    "image": "",
+    "image_alt": "",
+    "image_width": null,
+    "image_height": null,
+    "order": 10,
+    "overview": "Build a strong foundation in office management and compliance with the Office Administration programme at Capitus. This 3-month, industry-oriented programme is designed for students, graduates and job seekers, and provides practical training in the key administrative concepts needed in the corporate world today.\n\nStudents gain practical skills in Word, Excel and PowerPoint, Tally Prime, Advanced Zoho Books and AI tools, with an emphasis on real-time applications. The curriculum also covers key compliance and operations through simulation, including UAE Corporate Tax, Business Laws, GST, TDS and filing of ESI & EPF returns.",
+    "why_title": "Why office administration is a smart career choice",
+    "why_text": "Participants develop skills in office management, business communication, documentation, record keeping and customer service. These job-ready skills open opportunities in corporate offices, educational institutions, healthcare organisations, government departments and other professional sectors.",
+    "duration": "3 months",
+    "mode": "",
+    "awarding_body": "",
+    "eligibility": "Students, graduates and job seekers.",
+    "seo_title": "Office Administration Course in Calicut",
+    "seo_description": "3-month Office Administration programme at Capitus, Calicut: MS Office, computer basics, CV preparation, office manners and skill development."
+  }
+},
+{
+  "model": "content.course",
+  "pk": 15,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-09T08:16:12.146Z",
+    "updated_at": "2026-12-09T08:56:20.508Z",
+    "course_type": "short_term",
+    "title": "CAT",
+    "short_title": "",
+    "slug": "cat",
+    "summary": "Start your accounting journey with CAT. Build strong fundamentals and step confidently into ACCA or other advanced finance programs.",
+    "category": 3,
+    "icon": "book",
+    "image": "",
+    "image_alt": "",
+    "image_width": null,
+    "image_height": null,
+    "order": 11,
+    "overview": "",
+    "why_title": "",
+    "why_text": "",
+    "duration": "",
+    "mode": "",
+    "awarding_body": "",
+    "eligibility": "",
+    "seo_title": "",
+    "seo_description": ""
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 29,
+  "fields": {
+    "order": 0,
+    "course": 2,
+    "text": "Flexible exam schedules"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 30,
+  "fields": {
+    "order": 1,
+    "course": 2,
+    "text": "Expert faculty and hands-on training"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 33,
+  "fields": {
+    "order": 0,
+    "course": 3,
+    "text": "Mock tests and exam-focused preparation"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 34,
+  "fields": {
+    "order": 1,
+    "course": 3,
+    "text": "Practical training with expert faculty"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 37,
+  "fields": {
+    "order": 0,
+    "course": 4,
+    "text": "Practical training sessions with expert faculty"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 38,
+  "fields": {
+    "order": 1,
+    "course": 4,
+    "text": "Guidance at every step of your CMA journey"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 41,
+  "fields": {
+    "order": 0,
+    "course": 5,
+    "text": "Hands-on, practical sessions on real accounting work"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 42,
+  "fields": {
+    "order": 1,
+    "course": 5,
+    "text": "Skill Development Training for communication and workplace readiness"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 43,
+  "fields": {
+    "order": 2,
+    "course": 5,
+    "text": "Prepares you for roles in accounting, taxation, payroll and office administration"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 44,
+  "fields": {
+    "order": 0,
+    "course": 7,
+    "text": "Practical experience with Gulf accounting systems and tax procedures"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 45,
+  "fields": {
+    "order": 1,
+    "course": 7,
+    "text": "Interview preparation and communication skill enhancement"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 46,
+  "fields": {
+    "order": 2,
+    "course": 7,
+    "text": "Placement assistance"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 47,
+  "fields": {
+    "order": 0,
+    "course": 8,
+    "text": "Simulation-based return filing for GST, TDS, ESI and EPF"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 48,
+  "fields": {
+    "order": 1,
+    "course": 8,
+    "text": "Indian and foreign (UAE) taxation in one programme"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 49,
+  "fields": {
+    "order": 2,
+    "course": 8,
+    "text": "Communication training and interview preparation"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 50,
+  "fields": {
+    "order": 0,
+    "course": 14,
+    "text": "Hands-on MS Office and computer skills"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 51,
+  "fields": {
+    "order": 1,
+    "course": 14,
+    "text": "CV preparation and self-introduction practice"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 52,
+  "fields": {
+    "order": 2,
+    "course": 14,
+    "text": "Opportunities in corporate offices, education, healthcare and government"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 53,
+  "fields": {
+    "order": 0,
+    "course": 10,
+    "text": "GST practical training using simulation software"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 54,
+  "fields": {
+    "order": 1,
+    "course": 10,
+    "text": "Skill Development and Placement Training"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 55,
+  "fields": {
+    "order": 2,
+    "course": 10,
+    "text": "Roles such as Accountant, Accounts Executive, Payroll Executive and Audit Assistant"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 56,
+  "fields": {
+    "order": 0,
+    "course": 6,
+    "text": "Dedicated Language Lab sessions"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 57,
+  "fields": {
+    "order": 1,
+    "course": 6,
+    "text": "Skill Development and Placement Training"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 58,
+  "fields": {
+    "order": 2,
+    "course": 6,
+    "text": "Roles such as Accountant, Tax Assistant, Payroll Executive and Finance Coordinator"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 59,
+  "fields": {
+    "order": 0,
+    "course": 11,
+    "text": "Hands-on practice on real workplace tasks"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 60,
+  "fields": {
+    "order": 1,
+    "course": 11,
+    "text": "Skills companies across sectors look for"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 61,
+  "fields": {
+    "order": 0,
+    "course": 12,
+    "text": "Hands-on Zoho Books practice"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 62,
+  "fields": {
+    "order": 1,
+    "course": 12,
+    "text": "Skill Development Training"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 63,
+  "fields": {
+    "order": 0,
+    "course": 13,
+    "text": "Hands-on Tally Prime practice on real business scenarios"
+  }
+},
+{
+  "model": "content.coursehighlight",
+  "pk": 64,
+  "fields": {
+    "order": 1,
+    "course": 13,
+    "text": "Skill Development Training"
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 17,
+  "fields": {
+    "order": 0,
+    "course": 1,
+    "title": "CA Foundation",
+    "description": "The entry level of the ICAI Chartered Accountancy course."
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 18,
+  "fields": {
+    "order": 1,
+    "course": 1,
+    "title": "CA Intermediate",
+    "description": "The second level of the ICAI Chartered Accountancy course."
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 19,
+  "fields": {
+    "order": 2,
+    "course": 1,
+    "title": "CA Final",
+    "description": "The final level, leading to membership of ICAI as a Chartered Accountant."
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 20,
+  "fields": {
+    "order": 0,
+    "course": 2,
+    "title": "Applied Knowledge",
+    "description": "Business and Technology, Management Accounting and Financial Accounting."
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 21,
+  "fields": {
+    "order": 1,
+    "course": 2,
+    "title": "Applied Skills",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 22,
+  "fields": {
+    "order": 2,
+    "course": 2,
+    "title": "Strategic Professional",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 23,
+  "fields": {
+    "order": 0,
+    "course": 3,
+    "title": "Part 1: Financial Planning, Performance and Analytics",
+    "description": "Includes cost management and performance analysis."
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 24,
+  "fields": {
+    "order": 1,
+    "course": 3,
+    "title": "Part 2: Strategic Financial Management",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 25,
+  "fields": {
+    "order": 0,
+    "course": 4,
+    "title": "CMA Foundation",
+    "description": "The entry level of the ICMAI course."
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 26,
+  "fields": {
+    "order": 1,
+    "course": 4,
+    "title": "CMA Intermediate",
+    "description": "The second level of the ICMAI course."
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 27,
+  "fields": {
+    "order": 2,
+    "course": 4,
+    "title": "CMA Final",
+    "description": "The final level, leading to the Cost and Management Accountant qualification."
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 28,
+  "fields": {
+    "order": 0,
+    "course": 5,
+    "title": "Practical Accounting",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 29,
+  "fields": {
+    "order": 1,
+    "course": 5,
+    "title": "Tally Prime",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 30,
+  "fields": {
+    "order": 2,
+    "course": 5,
+    "title": "Goods and Services Tax (GST)",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 31,
+  "fields": {
+    "order": 3,
+    "course": 5,
+    "title": "Income Tax",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 32,
+  "fields": {
+    "order": 4,
+    "course": 5,
+    "title": "MS Office",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 33,
+  "fields": {
+    "order": 5,
+    "course": 5,
+    "title": "ESI & EPF",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 34,
+  "fields": {
+    "order": 6,
+    "course": 5,
+    "title": "Business Laws",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 35,
+  "fields": {
+    "order": 7,
+    "course": 5,
+    "title": "Skill Development Training",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 36,
+  "fields": {
+    "order": 0,
+    "course": 7,
+    "title": "Practical Accounting",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 37,
+  "fields": {
+    "order": 1,
+    "course": 7,
+    "title": "Tally Prime",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 38,
+  "fields": {
+    "order": 2,
+    "course": 7,
+    "title": "UAE VAT",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 39,
+  "fields": {
+    "order": 3,
+    "course": 7,
+    "title": "UAE Corporate Tax",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 40,
+  "fields": {
+    "order": 4,
+    "course": 7,
+    "title": "MS Office",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 41,
+  "fields": {
+    "order": 5,
+    "course": 7,
+    "title": "Skill Development Training",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 42,
+  "fields": {
+    "order": 0,
+    "course": 8,
+    "title": "Practical Accounting",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 43,
+  "fields": {
+    "order": 1,
+    "course": 8,
+    "title": "Tally Prime",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 44,
+  "fields": {
+    "order": 2,
+    "course": 8,
+    "title": "Goods and Services Tax (GST)",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 45,
+  "fields": {
+    "order": 3,
+    "course": 8,
+    "title": "Income Tax",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 46,
+  "fields": {
+    "order": 4,
+    "course": 8,
+    "title": "UAE VAT and UAE Corporate Tax",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 47,
+  "fields": {
+    "order": 5,
+    "course": 8,
+    "title": "Advanced Zoho Books",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 48,
+  "fields": {
+    "order": 6,
+    "course": 8,
+    "title": "Business Laws and Auditing",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 49,
+  "fields": {
+    "order": 7,
+    "course": 8,
+    "title": "Simulation-based return filing",
+    "description": "GST, TDS, ESI and EPF returns."
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 50,
+  "fields": {
+    "order": 8,
+    "course": 8,
+    "title": "Skill Development Training",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 51,
+  "fields": {
+    "order": 0,
+    "course": 14,
+    "title": "Word, Excel and PowerPoint",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 52,
+  "fields": {
+    "order": 1,
+    "course": 14,
+    "title": "Computer basics",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 53,
+  "fields": {
+    "order": 2,
+    "course": 14,
+    "title": "CV preparation",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 54,
+  "fields": {
+    "order": 3,
+    "course": 14,
+    "title": "Self introduction",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 55,
+  "fields": {
+    "order": 4,
+    "course": 14,
+    "title": "Office manners",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 56,
+  "fields": {
+    "order": 5,
+    "course": 14,
+    "title": "Skill Development Training",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 57,
+  "fields": {
+    "order": 0,
+    "course": 10,
+    "title": "Practical Accounting",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 58,
+  "fields": {
+    "order": 1,
+    "course": 10,
+    "title": "Tally Prime",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 59,
+  "fields": {
+    "order": 2,
+    "course": 10,
+    "title": "GST",
+    "description": "Practical training using simulation software."
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 60,
+  "fields": {
+    "order": 3,
+    "course": 10,
+    "title": "MS Office, ESI & PF",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 61,
+  "fields": {
+    "order": 4,
+    "course": 10,
+    "title": "Income Tax",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 62,
+  "fields": {
+    "order": 5,
+    "course": 10,
+    "title": "UAE VAT and UAE Corporate Tax",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 63,
+  "fields": {
+    "order": 6,
+    "course": 10,
+    "title": "Skill Development Training",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 64,
+  "fields": {
+    "order": 0,
+    "course": 6,
+    "title": "Practical Accounting",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 65,
+  "fields": {
+    "order": 1,
+    "course": 6,
+    "title": "Tally Prime Advanced",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 66,
+  "fields": {
+    "order": 2,
+    "course": 6,
+    "title": "Goods and Services Tax (GST)",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 67,
+  "fields": {
+    "order": 3,
+    "course": 6,
+    "title": "Income Tax",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 68,
+  "fields": {
+    "order": 4,
+    "course": 6,
+    "title": "ESI & PF and Business Laws",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 69,
+  "fields": {
+    "order": 5,
+    "course": 6,
+    "title": "Zoho Books and MS Office",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 70,
+  "fields": {
+    "order": 6,
+    "course": 6,
+    "title": "Skill Development Training",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 71,
+  "fields": {
+    "order": 0,
+    "course": 11,
+    "title": "Advanced Word",
+    "description": "Document creation."
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 72,
+  "fields": {
+    "order": 1,
+    "course": 11,
+    "title": "Advanced Excel",
+    "description": "Data management, reporting and advanced spreadsheet techniques."
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 73,
+  "fields": {
+    "order": 2,
+    "course": 11,
+    "title": "Advanced PowerPoint",
+    "description": "Presentations."
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 74,
+  "fields": {
+    "order": 3,
+    "course": 11,
+    "title": "Skill Development Training",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 75,
+  "fields": {
+    "order": 0,
+    "course": 12,
+    "title": "Introduction to Zoho Books",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 76,
+  "fields": {
+    "order": 1,
+    "course": 12,
+    "title": "Account settings and company creation",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 77,
+  "fields": {
+    "order": 2,
+    "course": 12,
+    "title": "Supplier and customer creation",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 78,
+  "fields": {
+    "order": 3,
+    "course": 12,
+    "title": "Chart of accounts",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 79,
+  "fields": {
+    "order": 4,
+    "course": 12,
+    "title": "TDS accounting",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 80,
+  "fields": {
+    "order": 5,
+    "course": 12,
+    "title": "Employee timesheet",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 81,
+  "fields": {
+    "order": 6,
+    "course": 12,
+    "title": "Invoicing, banking and budgeting",
+    "description": "Including multi-currency transactions and payroll basics."
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 82,
+  "fields": {
+    "order": 0,
+    "course": 13,
+    "title": "Tally Prime introduction",
+    "description": "Including migration from ERP 9 and loading a company on startup."
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 83,
+  "fields": {
+    "order": 1,
+    "course": 13,
+    "title": "Ledgers, groups and chart of accounts",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 84,
+  "fields": {
+    "order": 2,
+    "course": 13,
+    "title": "GST",
+    "description": "Enabling, settings, entries and settlement."
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 85,
+  "fields": {
+    "order": 3,
+    "course": 13,
+    "title": "Bank reconciliation",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 86,
+  "fields": {
+    "order": 4,
+    "course": 13,
+    "title": "MIS reports",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 87,
+  "fields": {
+    "order": 5,
+    "course": 13,
+    "title": "POS, TDS and multi-currency transactions",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursemodule",
+  "pk": 88,
+  "fields": {
+    "order": 6,
+    "course": 13,
+    "title": "Branch accounting, manufacturing and BOM",
+    "description": ""
+  }
+},
+{
+  "model": "content.coursefaq",
+  "pk": 9,
+  "fields": {
+    "order": 0,
+    "course": 1,
+    "question": "What careers can I build after CA?",
+    "answer": "CA professionals work as Chartered Accountants, Financial Analysts, Chief Financial Officers (CFO), Internal Auditors, Management Consultants and Tax Advisors, in leading organisations across India and abroad — or set up their own practice."
+  }
+},
+{
+  "model": "content.coursefaq",
+  "pk": 10,
+  "fields": {
+    "order": 1,
+    "course": 1,
+    "question": "Why is the CA qualification in demand?",
+    "answer": "As businesses expand globally and financial regulations become more complex, companies need professionals with in-depth knowledge of accounting, taxation, auditing and financial management. The demand for qualified professionals in these areas is at an all-time high."
+  }
+},
+{
+  "model": "content.coursefaq",
+  "pk": 11,
+  "fields": {
+    "order": 0,
+    "course": 2,
+    "question": "Who can join the ACCA course?",
+    "answer": "The ACCA course is open to Plus Two students."
+  }
+},
+{
+  "model": "content.coursefaq",
+  "pk": 12,
+  "fields": {
+    "order": 1,
+    "course": 2,
+    "question": "How is the ACCA course structured?",
+    "answer": "ACCA is structured in three levels. The first, Applied Knowledge, covers Business and Technology, Management Accounting and Financial Accounting."
+  }
+},
+{
+  "model": "content.coursefaq",
+  "pk": 13,
+  "fields": {
+    "order": 2,
+    "course": 2,
+    "question": "What jobs can I get after ACCA?",
+    "answer": "ACCA professionals work in roles such as financial analyst and auditor, and grow into senior positions such as finance manager or CFO, in India and abroad."
+  }
+},
+{
+  "model": "content.coursefaq",
+  "pk": 14,
+  "fields": {
+    "order": 0,
+    "course": 3,
+    "question": "What does the CMA USA course cover?",
+    "answer": "Financial planning, analysis, control and decision-making, including cost management, performance analysis and strategic financial management."
+  }
+},
+{
+  "model": "content.coursefaq",
+  "pk": 15,
+  "fields": {
+    "order": 1,
+    "course": 3,
+    "question": "How does Capitus prepare students for the CMA USA exam?",
+    "answer": "Through expert faculty, practical training, mock tests and exam-focused preparation, with a results-oriented approach."
+  }
+},
+{
+  "model": "content.coursefaq",
+  "pk": 16,
+  "fields": {
+    "order": 0,
+    "course": 4,
+    "question": "Who awards the CMA (IND) qualification?",
+    "answer": "CMA (IND) is offered by the Institute of Cost Accountants of India (ICMAI). It is one of the most prestigious professional qualifications in India."
+  }
+},
+{
+  "model": "content.coursefaq",
+  "pk": 17,
+  "fields": {
+    "order": 1,
+    "course": 4,
+    "question": "Which industries hire CMA professionals?",
+    "answer": "CMA professionals are valued in manufacturing, banking, IT, healthcare and consulting, for their skills in cost control, budgeting, financial planning and strategic decision-making."
+  }
+},
+{
+  "model": "content.coursefaq",
+  "pk": 18,
+  "fields": {
+    "order": 0,
+    "course": 5,
+    "question": "How long is the Certification in Indian Accounting?",
+    "answer": "The course runs for 2 months."
+  }
+},
+{
+  "model": "content.coursefaq",
+  "pk": 19,
+  "fields": {
+    "order": 1,
+    "course": 5,
+    "question": "Who can join?",
+    "answer": "Students, graduates and job seekers — beginners as well as those looking to upgrade their accounting skills."
+  }
+},
+{
+  "model": "content.coursefaq",
+  "pk": 20,
+  "fields": {
+    "order": 0,
+    "course": 7,
+    "question": "Who is the Gulf Accounting course for?",
+    "answer": "Students and accounting aspirants who want accounting jobs in the UAE and the Gulf."
+  }
+},
+{
+  "model": "content.coursefaq",
+  "pk": 21,
+  "fields": {
+    "order": 1,
+    "course": 7,
+    "question": "Does the course include placement support?",
+    "answer": "Yes. The programme includes interview preparation, communication skill enhancement and placement assistance."
+  }
+},
+{
+  "model": "content.coursefaq",
+  "pk": 22,
+  "fields": {
+    "order": 0,
+    "course": 8,
+    "question": "How long is the Master’s in Indian and Foreign Accounting?",
+    "answer": "The programme runs for 6 months."
+  }
+},
+{
+  "model": "content.coursefaq",
+  "pk": 23,
+  "fields": {
+    "order": 1,
+    "course": 8,
+    "question": "Is it suitable for freshers?",
+    "answer": "Yes. Whether you are a fresher or a working professional, the course prepares you for accounting careers in India and abroad."
+  }
+},
+{
+  "model": "content.coursefaq",
+  "pk": 24,
+  "fields": {
+    "order": 0,
+    "course": 14,
+    "question": "How long is the Office Administration course?",
+    "answer": "The programme runs for 3 months."
+  }
+},
+{
+  "model": "content.coursefaq",
+  "pk": 25,
+  "fields": {
+    "order": 1,
+    "course": 14,
+    "question": "Where can I work after this course?",
+    "answer": "In corporate offices, educational institutions, healthcare organisations, government departments and other professional sectors."
+  }
+},
+{
+  "model": "content.coursefaq",
+  "pk": 26,
+  "fields": {
+    "order": 0,
+    "course": 10,
+    "question": "How long is the International Accounting Professional course?",
+    "answer": "The programme runs for 5 months."
+  }
+},
+{
+  "model": "content.coursefaq",
+  "pk": 27,
+  "fields": {
+    "order": 1,
+    "course": 10,
+    "question": "What jobs can I apply for after this course?",
+    "answer": "Roles such as Accountant, Accounts Executive, Finance Executive, Payroll Executive and Audit Assistant, in accounting firms, multinational companies, corporate finance departments and GCC-based organisations."
+  }
+},
+{
+  "model": "content.coursefaq",
+  "pk": 28,
+  "fields": {
+    "order": 0,
+    "course": 6,
+    "question": "How long is the Diploma in Financial Accounting?",
+    "answer": "The course runs for 3 months."
+  }
+},
+{
+  "model": "content.coursefaq",
+  "pk": 29,
+  "fields": {
+    "order": 1,
+    "course": 6,
+    "question": "What jobs can I get after the diploma?",
+    "answer": "Roles such as Accountant, Accounts Assistant, Accounts Executive, Tax Assistant, Payroll Executive and Finance Coordinator."
+  }
+},
+{
+  "model": "content.coursefaq",
+  "pk": 30,
+  "fields": {
+    "order": 0,
+    "course": 11,
+    "question": "How long is the MS Office course?",
+    "answer": "The course runs for 1 month."
+  }
+},
+{
+  "model": "content.coursefaq",
+  "pk": 31,
+  "fields": {
+    "order": 0,
+    "course": 12,
+    "question": "How long is the Zoho course?",
+    "answer": "The course runs for 1 month."
+  }
+},
+{
+  "model": "content.coursefaq",
+  "pk": 32,
+  "fields": {
+    "order": 0,
+    "course": 13,
+    "question": "How long is the Tally course?",
+    "answer": "The course runs for 1 month."
+  }
+},
+{
+  "model": "content.enquiry",
+  "pk": 2,
+  "fields": {
+    "name": "Midhlaj Rahman",
+    "phone": "9037126305",
+    "email": "midhlajrahman26@gmail.com",
+    "course": 1,
+    "course_title": "Chartered Accountancy (CA) Coaching",
+    "message": "Hello",
+    "status": "new",
+    "notes": "",
+    "created_at": "2026-12-10T05:05:22.605Z"
+  }
+},
+{
+  "model": "content.enquiry",
+  "pk": 3,
+  "fields": {
+    "name": "Midhlaj Rahman",
+    "phone": "9037126305",
+    "email": "midhlajrahman26@gmail.com",
+    "course": null,
+    "course_title": "",
+    "message": "this is the test content for testing the enquiry form functionality",
+    "status": "new",
+    "notes": "",
+    "created_at": "2026-12-10T07:45:08.185Z"
+  }
+},
+{
+  "model": "content.gallery",
+  "pk": 1,
+  "fields": {
+    "is_active": false,
+    "created_at": "2026-12-10T05:06:19.660Z",
+    "updated_at": "2026-12-10T05:14:25.880Z",
+    "title": "Campus",
+    "image": "gallery/gallery-campus.webp",
+    "image_alt": "University building with a green lawn",
+    "image_width": 1200,
+    "image_height": 786,
+    "order": 1
+  }
+},
+{
+  "model": "content.gallery",
+  "pk": 2,
+  "fields": {
+    "is_active": false,
+    "created_at": "2026-12-10T05:06:19.729Z",
+    "updated_at": "2026-12-10T05:06:19.729Z",
+    "title": "Classroom",
+    "image": "gallery/gallery-classroom.webp",
+    "image_alt": "Large lecture hall set up for a session",
+    "image_width": 1200,
+    "image_height": 801,
+    "order": 2
+  }
+},
+{
+  "model": "content.gallery",
+  "pk": 3,
+  "fields": {
+    "is_active": false,
+    "created_at": "2026-12-10T05:06:19.759Z",
+    "updated_at": "2026-12-10T05:06:19.759Z",
+    "title": "Library",
+    "image": "gallery/gallery-library.webp",
+    "image_alt": "Library shelves filled with books",
+    "image_width": 1200,
+    "image_height": 704,
+    "order": 3
+  }
+},
+{
+  "model": "content.gallery",
+  "pk": 4,
+  "fields": {
+    "is_active": false,
+    "created_at": "2026-12-10T05:06:19.782Z",
+    "updated_at": "2026-12-10T05:06:19.782Z",
+    "title": "Seminar",
+    "image": "gallery/gallery-seminar.webp",
+    "image_alt": "Audience at a seminar",
+    "image_width": 1200,
+    "image_height": 800,
+    "order": 4
+  }
+},
+{
+  "model": "content.gallery",
+  "pk": 5,
+  "fields": {
+    "is_active": false,
+    "created_at": "2026-12-10T05:06:19.814Z",
+    "updated_at": "2026-12-10T05:06:19.814Z",
+    "title": "Students",
+    "image": "gallery/gallery-students.webp",
+    "image_alt": "Graduates throwing their caps in the air",
+    "image_width": 1200,
+    "image_height": 800,
+    "order": 5
+  }
+},
+{
+  "model": "content.gallery",
+  "pk": 6,
+  "fields": {
+    "is_active": false,
+    "created_at": "2026-12-10T05:06:19.841Z",
+    "updated_at": "2026-12-10T05:06:19.841Z",
+    "title": "Events",
+    "image": "gallery/gallery-events.webp",
+    "image_alt": "Students in a group discussion at an event",
+    "image_width": 1200,
+    "image_height": 800,
+    "order": 6
+  }
+},
+{
+  "model": "content.gallery",
+  "pk": 8,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T09:31:35.736Z",
+    "updated_at": "2026-12-10T09:31:35.736Z",
+    "title": "Convocation & Freshers Day",
+    "image": "gallery/convocation-freshers-day.webp",
+    "image_alt": "Students and faculty at the Capitus Convocation and Freshers Day",
+    "image_width": 604,
+    "image_height": 402,
+    "order": 1
+  }
+},
+{
+  "model": "content.gallery",
+  "pk": 9,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T09:31:35.752Z",
+    "updated_at": "2026-12-10T09:31:35.752Z",
+    "title": "Practical lab",
+    "image": "gallery/practical-lab.webp",
+    "image_alt": "The computer practical lab at Capitus, Calicut",
+    "image_width": 480,
+    "image_height": 832,
+    "order": 2
+  }
+},
+{
+  "model": "content.gallery",
+  "pk": 10,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T09:31:35.764Z",
+    "updated_at": "2026-12-10T09:31:35.764Z",
+    "title": "Food fest",
+    "image": "gallery/food-fest.webp",
+    "image_alt": "Capitus students running a stall at the college food fest",
+    "image_width": 430,
+    "image_height": 322,
+    "order": 3
+  }
+},
+{
+  "model": "content.gallery",
+  "pk": 11,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T09:31:35.779Z",
+    "updated_at": "2026-12-10T09:31:35.779Z",
+    "title": "Onam celebration",
+    "image": "gallery/onam-celebration.webp",
+    "image_alt": "Capitus students in traditional dress celebrating Onam",
+    "image_width": 271,
+    "image_height": 362,
+    "order": 4
+  }
+},
+{
+  "model": "content.gallery",
+  "pk": 12,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T09:31:35.792Z",
+    "updated_at": "2026-12-10T09:31:35.792Z",
+    "title": "Graduation",
+    "image": "gallery/graduation-ceremony.webp",
+    "image_alt": "Capitus graduates in gowns at the convocation ceremony",
+    "image_width": 422,
+    "image_height": 280,
+    "order": 5
+  }
+},
+{
+  "model": "content.gallery",
+  "pk": 13,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T09:31:35.806Z",
+    "updated_at": "2026-12-10T09:31:35.806Z",
+    "title": "Celebrations",
+    "image": "gallery/student-celebration.webp",
+    "image_alt": "Capitus students and faculty at a campus celebration",
+    "image_width": 430,
+    "image_height": 238,
+    "order": 6
+  }
+},
+{
+  "model": "content.gallery",
+  "pk": 14,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T09:31:35.818Z",
+    "updated_at": "2026-12-10T09:31:35.818Z",
+    "title": "Our students",
+    "image": "gallery/students.webp",
+    "image_alt": "Capitus students together in a classroom",
+    "image_width": 307,
+    "image_height": 344,
+    "order": 7
+  }
+},
+{
+  "model": "content.gallery",
+  "pk": 15,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T09:31:35.838Z",
+    "updated_at": "2026-12-10T09:31:35.838Z",
+    "title": "Recognition",
+    "image": "gallery/recognition.webp",
+    "image_alt": "A Capitus student receiving a certificate from the management team",
+    "image_width": 248,
+    "image_height": 330,
+    "order": 8
+  }
+},
+{
+  "model": "content.gallery",
+  "pk": 16,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T09:31:35.857Z",
+    "updated_at": "2026-12-10T09:31:35.857Z",
+    "title": "Student events",
+    "image": "gallery/student-events.webp",
+    "image_alt": "Capitus students at a decorated campus event",
+    "image_width": 248,
+    "image_height": 330,
+    "order": 9
+  }
+},
+{
+  "model": "content.gallery",
+  "pk": 17,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T09:31:35.873Z",
+    "updated_at": "2026-12-10T09:31:35.873Z",
+    "title": "Parents meet",
+    "image": "gallery/parents-meet.webp",
+    "image_alt": "Parents attending a meeting at Capitus",
+    "image_width": 248,
+    "image_height": 271,
+    "order": 10
+  }
+},
+{
+  "model": "content.gallery",
+  "pk": 18,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T09:31:35.890Z",
+    "updated_at": "2026-12-10T09:31:35.890Z",
+    "title": "Award ceremony",
+    "image": "gallery/award-ceremony.webp",
+    "image_alt": "A Capitus student receiving an award at the convocation",
+    "image_width": 327,
+    "image_height": 217,
+    "order": 11
+  }
+},
+{
+  "model": "content.testimonial",
+  "pk": 1,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T05:33:07.722Z",
+    "updated_at": "2026-12-10T05:36:58.734Z",
+    "name": "Nihal T",
+    "designation": "Student",
+    "quote": "The study materials and online resources offered by capitus are outstanding. From detailed notes to practice exams, everything is designed to help students succeed on their CMA exams.",
+    "title": "",
+    "rating": null,
+    "photo": "testimonials/nihal-t.webp",
+    "order": 1
+  }
+},
+{
+  "model": "content.testimonial",
+  "pk": 2,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T05:33:07.738Z",
+    "updated_at": "2026-12-10T05:33:07.738Z",
+    "name": "Nashath",
+    "designation": "Student",
+    "quote": "I can confidently say this CMA coaching center stands out from all other institute in providing quality education. The workshop system is very helpful, and the classes are well-structured. They focus on conceptual clarity and exam-oriented preparation. Highly recommended for CMA aspirants!- “The best CMA institute”",
+    "title": "",
+    "rating": null,
+    "photo": "testimonials/nashath.webp",
+    "order": 2
+  }
+},
+{
+  "model": "content.testimonial",
+  "pk": 3,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T05:33:07.749Z",
+    "updated_at": "2026-12-10T05:33:07.749Z",
+    "name": "Habeer Hussain",
+    "designation": "Student",
+    "quote": "The CMA USA institution provides an exceptionally well-structured curriculum that is both comprehensive and easy to follow. The course material is up-to-date and relevant, making it a perfect fit for anyone aiming for a global career in management accounting.",
+    "title": "",
+    "rating": null,
+    "photo": "testimonials/habeer-hussain.webp",
+    "order": 3
+  }
+},
+{
+  "model": "content.testimonial",
+  "pk": 4,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T05:33:07.767Z",
+    "updated_at": "2026-12-10T05:33:07.767Z",
+    "name": "Vaheeda Sulfi",
+    "designation": "Student",
+    "quote": "One of the best institute for cma studies in calicut , Their teaching method and their mentorship will help us to get conceptual clarity and it will help us to attend the exam confidently",
+    "title": "",
+    "rating": null,
+    "photo": "testimonials/vaheeda-sulfi.webp",
+    "order": 4
+  }
+},
+{
+  "model": "content.testimonial",
+  "pk": 5,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T05:33:07.778Z",
+    "updated_at": "2026-12-10T05:33:07.778Z",
+    "name": "Farseena K",
+    "designation": "Student",
+    "quote": "In my personal opinion…. capitus is the best institution… capitus The knowledge Hub provides the best quality class with experienced friendly facilities….it is a best choice for those who pursuing CMA or looking forward to.. Capitus is a comfort zone that provides the best to students with all facilities. I Am so proud as an student.",
+    "title": "",
+    "rating": null,
+    "photo": "testimonials/farseena-k.webp",
+    "order": 5
+  }
+},
+{
+  "model": "content.testimonial",
+  "pk": 6,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T05:33:07.791Z",
+    "updated_at": "2026-12-10T05:33:07.791Z",
+    "name": "sreelakshmi BV",
+    "designation": "Student",
+    "quote": "There was a lot of tension when choosing to study a difficult course like CMA. I decided to join Capitus based on the knowledge I heard about it. Now I feel that it was a good decision taken in life. Especially if we talk about the faculties there, the classes are taken in such a way that you don’t feel that you are taking such a tough course.",
+    "title": "",
+    "rating": null,
+    "photo": "testimonials/sreelakshmi-bv.webp",
+    "order": 6
+  }
+},
+{
+  "model": "content.testimonial",
+  "pk": 7,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T05:33:07.803Z",
+    "updated_at": "2026-12-10T05:33:07.803Z",
+    "name": "Abija Jishu",
+    "designation": "Student",
+    "quote": "Capitus institution is very good. There are faculties that support learning in a good way. Working, homework and exams are very helpful. There are teachers there who understand all the difficulties of children.",
+    "title": "",
+    "rating": null,
+    "photo": "testimonials/abija-jishu.webp",
+    "order": 7
+  }
+},
+{
+  "model": "content.testimonial",
+  "pk": 8,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T05:33:07.818Z",
+    "updated_at": "2026-12-10T05:33:07.818Z",
+    "name": "Muhammed Ramshad Ck",
+    "designation": "Student",
+    "quote": "In my personal opinion..Capitus is the best institution in calicut with lowest coaching fee and Best classes…Their Faculty pool is very muchhh🩶💯 am so proud as an student",
+    "title": "",
+    "rating": null,
+    "photo": "testimonials/muhammed-ramshad-ck.webp",
+    "order": 8
+  }
+},
+{
+  "model": "content.testimonial",
+  "pk": 9,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T05:33:07.833Z",
+    "updated_at": "2026-12-10T05:33:07.833Z",
+    "name": "Sandra vs",
+    "designation": "Student",
+    "quote": "The faculties in Capitus Institution are very friendly. Classes are taken very well here, everything is explained and understood. The facilities here are good.",
+    "title": "",
+    "rating": null,
+    "photo": "testimonials/sandra-vs.webp",
+    "order": 9
+  }
+},
+{
+  "model": "content.testimonial",
+  "pk": 10,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T05:33:07.845Z",
+    "updated_at": "2026-12-10T05:33:07.845Z",
+    "name": "Liya Fathima",
+    "designation": "Student",
+    "quote": "First of all heartfully thankyou.. I hope the hands of capitus lead to me success Management and faculties are nice I am totally satisfied ☺️🤝",
+    "title": "",
+    "rating": null,
+    "photo": "testimonials/liya-fathima.webp",
+    "order": 10
+  }
+},
+{
+  "model": "content.testimonial",
+  "pk": 11,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T05:33:07.858Z",
+    "updated_at": "2026-12-10T05:33:07.858Z",
+    "name": "Aneesha Siddiq",
+    "designation": "Student",
+    "quote": "The only institute in Kerala which sticks to its words and provides high quality classes and study sessions!!. Best at everything!!👍🏻 it is the authorized institution formed for CA &CMA with good faculty and staff support.",
+    "title": "",
+    "rating": null,
+    "photo": "testimonials/aneesha-siddiq.webp",
+    "order": 11
+  }
+},
+{
+  "model": "content.testimonial",
+  "pk": 12,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T05:33:07.873Z",
+    "updated_at": "2026-12-10T05:33:07.873Z",
+    "name": "Muzammil Mavoor",
+    "designation": "Student",
+    "quote": "For better coching for CA, CMA and CS, best option in calicut which i suggest is capitus the knowledge hub They are superb in providing proper monitoring and the ambience. they are best to lead their students in to success❤️",
+    "title": "",
+    "rating": null,
+    "photo": "testimonials/muzammil-mavoor.webp",
+    "order": 12
+  }
+},
+{
+  "model": "content.instagramreel",
+  "pk": 2,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-14T05:35:39.093Z",
+    "updated_at": "2026-12-14T05:35:39.093Z",
+    "url": "https://www.instagram.com/reel/Dg4wxRMTYwT/",
+    "cover": "reels/Dg4wxRMTYwT.jpg",
+    "cover_width": 640,
+    "cover_height": 1136,
+    "caption": "Financial performance: when you are asked to change the profit",
+    "plays_here": true,
+    "order": 1
+  }
+},
+{
+  "model": "content.instagramreel",
+  "pk": 3,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-14T05:35:39.114Z",
+    "updated_at": "2026-12-14T05:35:39.114Z",
+    "url": "https://www.instagram.com/reel/DguAmu8xM7_/",
+    "cover": "reels/DguAmu8xM7_.jpg",
+    "cover_width": 640,
+    "cover_height": 1136,
+    "caption": "How was the exam? Students share the real story",
+    "plays_here": true,
+    "order": 2
+  }
+},
+{
+  "model": "content.instagramreel",
+  "pk": 4,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-14T05:35:39.165Z",
+    "updated_at": "2026-12-14T05:35:39.165Z",
+    "url": "https://www.instagram.com/reel/DgZwh9jT-48/",
+    "cover": "reels/DgZwh9jT-48.jpg",
+    "cover_width": 540,
+    "cover_height": 960,
+    "caption": "Why record a loss early? The conservatism concept",
+    "plays_here": true,
+    "order": 5
+  }
+},
+{
+  "model": "content.instagramreel",
+  "pk": 5,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-14T05:35:39.182Z",
+    "updated_at": "2026-12-14T05:35:39.183Z",
+    "url": "https://www.instagram.com/reel/DgUFSk_z0nN/",
+    "cover": "reels/DgUFSk_z0nN.jpg",
+    "cover_width": 540,
+    "cover_height": 960,
+    "caption": "Parents meeting at Capitus",
+    "plays_here": false,
+    "order": 6
+  }
+},
+{
+  "model": "content.instagramreel",
+  "pk": 6,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-14T05:35:39.198Z",
+    "updated_at": "2026-12-14T05:35:39.198Z",
+    "url": "https://www.instagram.com/reel/DgKXKgrzjAL/",
+    "cover": "reels/DgKXKgrzjAL.jpg",
+    "cover_width": 540,
+    "cover_height": 960,
+    "caption": "CMA Inter batch farewell",
+    "plays_here": false,
+    "order": 7
+  }
+},
+{
+  "model": "content.instagramreel",
+  "pk": 7,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-14T05:35:39.214Z",
+    "updated_at": "2026-12-14T05:35:39.214Z",
+    "url": "https://www.instagram.com/reel/DgADJKUTDjt/",
+    "cover": "reels/DgADJKUTDjt.jpg",
+    "cover_width": 540,
+    "cover_height": 960,
+    "caption": "Ready for 2027? 7 skills to stay career-ready",
+    "plays_here": true,
+    "order": 8
+  }
+},
+{
+  "model": "content.instagramreel",
+  "pk": 8,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-14T05:35:39.225Z",
+    "updated_at": "2026-12-14T05:35:39.225Z",
+    "url": "https://www.instagram.com/reel/Df83KbuTjeV/",
+    "cover": "reels/Df83KbuTjeV.jpg",
+    "cover_width": 540,
+    "cover_height": 960,
+    "caption": "What is marginal analysis?",
+    "plays_here": true,
+    "order": 9
+  }
+},
+{
+  "model": "content.instagramreel",
+  "pk": 9,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-14T05:35:39.238Z",
+    "updated_at": "2026-12-14T05:35:39.238Z",
+    "url": "https://www.instagram.com/reel/Df1Rdw_Tbzu/",
+    "cover": "reels/Df1Rdw_Tbzu.jpg",
+    "cover_width": 540,
+    "cover_height": 960,
+    "caption": "CAT model exam at Capitus",
+    "plays_here": false,
+    "order": 10
+  }
+},
+{
+  "model": "content.instagramreel",
+  "pk": 10,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-14T06:02:17.011Z",
+    "updated_at": "2026-12-14T06:02:17.011Z",
+    "url": "https://www.instagram.com/reel/DgrczqCTHBp/",
+    "cover": "reels/DgrczqCTHBp.jpg",
+    "cover_width": 540,
+    "cover_height": 960,
+    "caption": "Warranty vs guarantee: what is the difference?",
+    "plays_here": true,
+    "order": 3
+  }
+},
+{
+  "model": "content.instagramreel",
+  "pk": 11,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-14T06:02:17.046Z",
+    "updated_at": "2026-12-14T06:02:17.046Z",
+    "url": "https://www.instagram.com/reel/DgkCl7GqJnX/",
+    "cover": "reels/DgkCl7GqJnX.jpg",
+    "cover_width": 480,
+    "cover_height": 853,
+    "caption": "CMA CAT exam tips: attempting the paper and the OMR sheet",
+    "plays_here": true,
+    "order": 4
+  }
+},
+{
+  "model": "content.faq",
+  "pk": 1,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T06:10:00.022Z",
+    "updated_at": "2026-12-10T06:10:00.022Z",
+    "question": "Which course is right for me: CA, ACCA or CMA?",
+    "answer": "It depends on where you want to work and the role you want. CA is the leading qualification for audit, taxation and practice in India. ACCA is recognised internationally and suits careers with global firms. CMA (USA or India) focuses on management accounting, costing and financial strategy within companies. Our counsellors can help you compare them based on your goals.",
+    "order": 1
+  }
+},
+{
+  "model": "content.faq",
+  "pk": 2,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T06:10:00.022Z",
+    "updated_at": "2026-12-10T06:10:00.022Z",
+    "question": "Can I join ACCA or CMA USA after Class 12?",
+    "answer": "Students can generally begin ACCA after Class 12. CMA USA requires a bachelor's degree to be certified, but many students begin preparing during graduation. Eligibility rules are set by each professional body, so please contact us to check your specific situation.",
+    "order": 2
+  }
+},
+{
+  "model": "content.faq",
+  "pk": 3,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T06:10:00.022Z",
+    "updated_at": "2026-12-10T06:10:00.022Z",
+    "question": "What is the difference between CMA USA and CMA India?",
+    "answer": "CMA USA is awarded by the Institute of Management Accountants (IMA) and is recognised internationally, with two exam parts. CMA India is awarded by the Institute of Cost Accountants of India (ICMAI) and has Foundation, Intermediate and Final levels, with strong recognition in Indian industry and cost audit.",
+    "order": 3
+  }
+},
+{
+  "model": "content.faq",
+  "pk": 4,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T06:10:00.022Z",
+    "updated_at": "2026-12-10T06:10:00.022Z",
+    "question": "Do you offer short-term accounting courses for job seekers?",
+    "answer": "Yes. Capitus offers short-term accounting courses designed to build practical accounting skills and improve career opportunities for students and job seekers.",
+    "order": 4
+  }
+},
+{
+  "model": "content.faq",
+  "pk": 5,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T06:10:00.022Z",
+    "updated_at": "2026-12-10T06:10:00.022Z",
+    "question": "Where is Capitus Global Business School located?",
+    "answer": "We are located in Calicut (Kozhikode), Kerala. See the address and contact details at the bottom of this page, or call us and our team will help.",
+    "order": 5
+  }
+},
+{
+  "model": "content.faq",
+  "pk": 6,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T06:10:00.022Z",
+    "updated_at": "2026-12-10T06:10:00.022Z",
+    "question": "How do I enrol or get details about fees and batch timings?",
+    "answer": "Call us or message us on WhatsApp. Our team will share current batch timings, fees and admission steps.",
+    "order": 6
+  }
+},
+{
+  "model": "content.blogpost",
+  "pk": 1,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T06:24:20.189Z",
+    "updated_at": "2026-09-24T05:47:24Z",
+    "title": "CMA USA Jobs in India: Roles, Skills and Career Opportunities",
+    "slug": "cma-usa-jobs-in-india-roles-skills-and-career-opportunities",
+    "topic": "CMA USA",
+    "excerpt": "CMA USA Jobs in India are becoming an important career option for commerce graduates and finance professionals looking to build careers in management accounting, financial planning, analysis and corporate finance.",
+    "body": "<p>CMA USA Jobs in India are becoming an important career option for commerce graduates and finance professionals looking to build careers in management accounting, financial planning, analysis and corporate finance. The CMA (Certified Management Accountant) certification is offered by the Institute of Management Accountants (IMA) and focuses on financial planning, performance management, cost management, analytics, corporate finance and strategic decision-making. The CMA exam consists of two parts covering 12 key competencies. For students and professionals in India, understanding the available CMA USA jobs, career roles, required skills and growth opportunities can help them make better career decisions.</p><h2>What Is CMA USA?</h2><p>CMA USA stands for Certified Management Accountant, a professional certification offered by IMA. Unlike qualifications that primarily focus on historical financial reporting or statutory compliance, the CMA curriculum places significant emphasis on areas such as:</p><ul><li>Financial planning and analysis</li><li>Budgeting and forecasting</li><li>Performance management</li><li>Cost management</li><li>Financial statement analysis</li><li>Corporate finance</li><li>Business decision analysis</li><li>Risk management</li><li>Technology and analytics</li></ul><p>These areas are covered across the two CMA exam parts. This makes CMA particularly relevant to finance roles where professionals are expected to analyse financial information and support business decisions.</p><h3>CMA USA Career Growth in India</h3><p>CMA USA can support a long-term career in accounting, financial planning, management accounting, corporate finance, and business analysis. The qualification focuses on practical areas such as financial planning and analysis, budgeting, forecasting, performance management, cost management, corporate finance, risk management, and business decision-making. These skills can be useful as professionals take on greater financial and strategic responsibilities within an organization.</p><p>Career progression can vary depending on a person’s education, work experience, technical skills, performance, industry, and the requirements of the employer. For example, a professional may start in an entry-level finance or accounting position and gradually move into positions with greater responsibility</p><h2>Career Opportunities After CMA USA in India: Jobs &amp; Roles</h2><p>CMA USA does not lead to one single job title. The qualification can support careers across different finance and management accounting functions. Some relevant roles include:</p><h4>1. Financial Analyst</h4><p>Financial Analysts help businesses make informed financial decisions by analysing financial data, identifying trends, evaluating performance, and providing insights for future planning. They work with financial statements, budgets, forecasts, and business data to support management in improving profitability and controlling costs. A CMA USA qualification provides relevant knowledge in financial planning, analysis, reporting, and business decision-making.</p><p><strong>Typical responsibilities include:</strong></p><ul><li>Analysing financial statements and business data</li><li>Preparing financial reports and performance summaries</li><li>Comparing actual results with budgets and forecasts</li><li>Supporting financial planning and forecasting</li><li>Preparing and analysing financial models</li><li>Identifying cost, revenue, and profitability trends</li><li>Providing financial insights to support business decisions</li></ul><h4>2. FP &amp; A Analyst</h4><p>FP&amp;A (Financial Planning and Analysis) Analysts help organizations plan their finances, monitor performance, and make informed business decisions. They work with budgets, forecasts, financial reports, and business data to identify trends, understand variances, and support management in achieving financial goals. The CMA USA curriculum closely aligns with many of these responsibilities, particularly in planning, budgeting, forecasting, performance management, and financial analysis.</p><p><strong>Typical responsibilities include:</strong></p><ul><li>Preparing and managing budgets</li><li>Developing financial forecasts</li><li>Conducting variance analysis</li><li>Preparing management reports</li><li>Supporting financial planning and decision-making</li></ul><h4>3. Management Accountant</h4><p>Management Accountants help organizations understand their financial performance and use financial information to make better internal business decisions. They work closely with management on planning, budgeting, costs, and performance evaluation. The CMA USA qualification is particularly relevant to this career path because management accounting and financial management are central areas of the CMA curriculum.</p><p><strong>Typical responsibilities include:</strong></p><ul><li>Cost and financial analysis</li><li>Budgeting and forecasting</li><li>Management reporting and decision support</li><li>Monitoring business performance</li></ul><h4>4. Cost Accountant / Cost Analyst</h4><p>Cost Accountants and Cost Analysts focus on understanding and managing the costs involved in producing products or delivering services. They analyse cost data to identify inefficiencies, support pricing decisions, and help businesses improve profitability. Cost management and analysis are important components of the CMA USA curriculum.</p><p><strong>Typical responsibilities include:</strong></p><ul><li>Analysing and reporting costs</li><li>Monitoring cost variances</li><li>Supporting cost planning and control</li><li>Evaluating profitability</li></ul><h4>5. Finance Business Partner</h4><p>Finance Business Partners work closely with finance, operational, and business teams to connect financial information with business goals. They help managers understand financial performance, evaluate opportunities, and make informed decisions. CMA knowledge in financial analysis, planning, and strategic decision-making can support this career path.</p><p><strong>Typical responsibilities include:</strong></p><ul><li>Analysing business performance</li><li>Supporting budgets and forecasts</li><li>Providing financial insights</li><li>Advising business teams on decisions</li></ul><h4>6. Corporate Finance Roles</h4><p>CMA professionals can also explore various roles within corporate finance, where financial analysis is used to support business growth, investment, and strategic planning. These roles may involve evaluating financial opportunities, analysing investments, and assessing the financial impact of major business decisions. Corporate finance and capital investment are covered in CMA Part 2.</p><p><strong>Typical responsibilities include:</strong></p><ul><li>Financial and investment analysis</li><li>Supporting capital decisions</li><li>Evaluating financial risks</li><li>Analysing business opportunities</li></ul><h4>7. Internal Audit &amp; Risk-Related Roles</h4><p>CMA USA can also provide relevant knowledge for certain internal audit and risk-related positions. Professionals in these roles help organizations evaluate internal processes, identify financial risks, and strengthen controls. The CMA curriculum includes internal controls and enterprise risk management, while relevant professional experience can include areas such as auditing, risk evaluation, and financial management.</p><p><strong>Typical responsibilities include:</strong></p><ul><li>Reviewing internal controls</li><li>Identifying financial risks</li><li>Supporting compliance processes</li><li>Analysing business risks</li></ul><h3>CMA USA: Qualification or Career Skillset?</h3><p>One of the important advantages of understanding CMA properly is that it is not simply about adding another qualification to your resume.</p><p>The curriculum is built around practical finance and management-accounting competencies such as planning, budgeting, forecasting, analytics, cost management, corporate finance and business decision-making.</p><p>For a commerce graduate who wants to move toward corporate finance, FP&amp;A, management accounting or related finance functions, these areas can form a useful foundation.</p><h3>Conclusion</h3><p>CMA USA can open pathways to a variety of finance and management accounting roles in India, including Financial Analyst, FP&amp;A, Management Accountant, Cost Analyst and corporate finance positions.</p><p>However, a professional certification is only one part of career development. Building practical skills in financial analysis, Excel, data analytics, communication, business understanding and decision-making can also be important for long-term career growth.</p><p>For students and professionals considering CMA USA, the right approach is to understand the qualification, identify the career path that matches their goals and prepare consistently.</p><h3>Why Choose Capitus for CMA USA?</h3><p>Choosing the right learning partner can make your CMA USA preparation more structured and focused. At <a href=\"/\">Capitus</a>, the leading <a href=\"/courses/cma-usa\">CMA USA institute in Calicut</a>, students can build their CMA journey with a learning approach designed around conceptual clarity, exam preparation and career development.</p><p>Here’s why students can consider Capitus for their CMA USA preparation:</p><ul><li>Structured CMA USA Preparation – A systematic approach to help students prepare for both CMA exam parts.</li><li>Concept-Focused Learning – Focus on understanding concepts rather than relying only on memorisation.</li><li>Experienced Faculty Support – Guidance throughout the learning and preparation process.</li><li>Practical Finance Learning – Connect CMA concepts with real-world finance and business situations.</li><li>Doubt-Clearing Support – Get guidance when you need additional clarification during preparation.</li><li>Career-Oriented Approach – Build knowledge and skills that are relevant to modern finance and management accounting roles.</li><li>Student-Focused Learning Environment – A learning experience designed to help commerce students and graduates progress with confidence.</li></ul><p>Whether you are a commerce graduate starting your professional journey or a working professional looking to strengthen your finance credentials, the right CMA USA institute can help you develop a strategy and provide learning support to make your CMA journey more organised.</p>",
+    "image": "blog/cma-usa-jobs-in-india.webp",
+    "image_alt": "",
+    "image_width": 1200,
+    "image_height": 600,
+    "published_at": "2026-09-24",
+    "seo_title": "CMA USA Jobs in India: Roles, Skills & Careers",
+    "seo_description": "Explore CMA USA jobs in India: financial analyst, FP&A, cost and internal audit roles, the skills employers look for, and how your career can grow."
+  }
+},
+{
+  "model": "content.blogpost",
+  "pk": 2,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T06:24:20.207Z",
+    "updated_at": "2026-09-02T07:17:52Z",
+    "title": "From Accounting to Financial Analysis: Career Paths for CA, CMA & ACCA Aspirants",
+    "slug": "from-accounting-to-financial-analysis-career-paths-for-ca-cma-acca-aspirants",
+    "topic": "Career paths",
+    "excerpt": "When students choose a CA, CMA, or ACCA, accounting or accountant is usually one of the main career options they have in mind. But these qualifications can also lead to a number of other jobs in finance.",
+    "body": "<p>When students choose a CA, CMA, or ACCA, accounting or accountant is usually one of the main career options they have in mind. But these qualifications can also lead to a number of other jobs in finance. With the right skills, you can step into roles that the modern business world is increasingly demanding, such as financial analyst, FP&amp;A executive, business analyst, or finance manager.</p><p>Accounting and financial analysis are closely related. Your accounting knowledge helps you understand financial statements, costs, profits, and cash flows. Financial analysis takes this knowledge a step further by using financial data to understand business performance and support better decisions.</p><p>This article walks through what a financial analyst actually does, how that role differs from traditional accounting jobs, and what a student pursuing CA, CMA, or ACCA needs to add to their toolkit to make that move.</p><h2>What Does a Financial Analyst Actually Do?</h2><p>A financial analyst studies financial data to understand how a business is performing. They review sales, costs, profits, and other financial information to find trends and provide insights that help businesses make better decisions.</p><p>In simple words: An accountant keeps track of financial transactions and prepares accurate financial statements, while a financial analyst studies those figures to identify trends, assess performance, and understand the company’s financial position.</p><p>That’s the core difference. Financial analysis isn’t a separate skill from accounting so much as it’s the next step after accounting. A financial analyst typically works on:</p><ul><li>Analysing financial statements to understand performance, not just report it</li><li>Studying revenue, costs, profit margins, and cash flow trends</li><li>Comparing actual results against budgets and explaining the gaps</li><li>Preparing forecasts for upcoming months or years</li><li>Building financial models to test different business scenarios</li><li>Spotting patterns and trends across departments or product lines</li><li>Evaluating whether a business decision (a new product, a price change, an expansion) makes financial sense</li><li>Presenting findings to managers in a way that helps them decide what to do next</li></ul><h3>Accounting vs Financial Analysis: What’s the Difference?</h3><p>Accounting and financial analysis are closely connected, but they have different roles. Accountants mainly deal with financial records, transactions, reports, and making sure the numbers are correct. Financial analysts take those numbers and look deeper into them to understand how the business is performing.</p><p>For example, an analyst may compare sales and expenses, study profit trends, check where the company is losing money, or find areas where the business can improve. Their main goal is to turn financial information into useful insights that can help a company plan and make better decisions.</p><p>Since both roles work with the same financial data, it helps to see the differences laid out clearly.</p><table><thead><tr><th>Aspect</th><th>Accounting</th><th>Financial Analysis</th></tr></thead><tbody><tr><td>Main purpose</td><td>Record, classify, and report financial transactions</td><td>Interpret financial data to support decisions</td></tr><tr><td>Type of work</td><td>Bookkeeping, reconciliations, statutory reporting</td><td>Forecasting, modelling, performance evaluation</td></tr><tr><td>Time orientation</td><td>Mostly historical (what happened)</td><td>Mostly forward-looking (what might happen next)</td></tr><tr><td>Financial statements</td><td>Prepares them</td><td>Uses them as raw material for analysis</td></tr><tr><td>Forecasting</td><td>Not typically a core task</td><td>Central to the role</td></tr><tr><td>Decision-making</td><td>Supports compliance and accurate records</td><td>Directly informs business decisions</td></tr><tr><td>Compliance focus</td><td>High — accounting standards, audits, taxation</td><td>Lower — more focused on business outcomes</td></tr><tr><td>Business strategy involvement</td><td>Limited, indirect</td><td>Often works closely with strategy and planning teams</td></tr><tr><td>Common tools</td><td>Accounting software, ERP systems</td><td>Excel, financial models, BI tools like Power BI</td></tr></tbody></table><h3>Can an Accounting Student Become a Financial Analyst?</h3><p>Yes — and accounting is genuinely one of the stronger backgrounds for this transition, because financial analysts need to be fluent in reading<br>\nfinancial statements, something accounting students already spend years practising.</p><p>Studying for CA, CMA, or ACCA typically builds strong foundations in:</p><ul><li>Reading and interpreting profit and loss statements and balance sheets</li><li>Understanding cash flow and working capital</li><li>Applying accounting principles and standards</li><li>Cost concepts and how they behave</li><li>Recognising how business transactions flow through financial statements.</li></ul><h3>Career Path: Accountant → Financial Analyst → Finance Manager.</h3><p>A realistic (not guaranteed) progression often looks something like this:</p><p><strong>Junior Accountant / Accounts Executive</strong> — Learning the basics of recording transactions, reconciliations, and reporting. Heavy exposure to financial statements.<br><strong>Financial Analyst / FP&amp;A Analyst / Business Analyst</strong> — Moving from recording data to interpreting it. Building budgets, variance reports, and simple models. Working more closely with department heads.<br><strong>Senior Financial Analyst</strong> — Taking ownership of forecasting cycles, more complex models, and presenting directly to senior management.<br><strong>Finance Manager / FP&amp;A Manager</strong> — Managing a small team, overseeing the budgeting and forecasting process for a business unit, and playing a bigger role in strategic decisions.</p><p><strong>Financial Controller / Finance Director / CFO</strong> — A longer-term possibility for those who combine strong technical accounting knowledge with business and leadership skills.</p><p>This is a common route, not a fixed formula. How quickly (or whether) someone moves through these stages depends on their qualification, the industry they work in, the size of the organisation, their technical skills, and simply how their career opportunities unfold. Some people move faster by switching companies; others build deep expertise by staying within one industry for years.</p><h4>Skills You Need to Become a Financial Analyst</h4><p><strong>Financial Statement Analysis.</strong></p><p>This goes beyond knowing what a balance sheet is. It means being able to look at three years of statements and identify what’s actually driving the changes — is margin improvement coming from higher prices, lower costs, or a shift in product mix? This is a skill you build through repetition, not memorisation.<br><strong>Advanced Excel</strong></p><p>Excel is still the backbone of financial analysis in most companies. That means going beyond SUM and VLOOKUP into pivot tables, INDEX-MATCH, scenario analysis, and building dashboards that summarise large datasets into something readable at a glance.</p><p><strong>Financial Modelling</strong></p><p>A financial model is essentially a structured Excel file that links a company’s assumptions (sales growth, costs, pricing) to its projected financial statements. Companies use models to plan budgets, evaluate new projects, or test what happens if sales drop by 10%. Learning to build even a basic three-statement model is one of the highest-value skills a student can pick up.</p><p><strong>Budgeting and Forecasting</strong></p><p>Accounting mostly looks backward — what happened last quarter. Forecasting looks forward — what’s likely to happen next quarter, and why. Analysts need to be comfortable making reasonable assumptions and adjusting them as new information comes in.</p><p><strong>Data Analysis</strong></p><p>Financial analysts often work with far more data than a single set of accounts — sales data by region, cost data by department, operational metrics. Being comfortable filtering, sorting, and summarising large datasets matters more than most students expect.</p><p><strong>Communication</strong></p><p>Communication is the core of any job environment. An analyst frequently needs to explain a financial insight to a sales manager, an operations head, or a CEO — none of whom think in accounting terms. Being able to translate “gross margin declined 3 percentage points” into plain business language is a real, learnable skill.</p><p><strong>Business and Commercial Understanding</strong></p><p>Numbers don’t mean much in isolation. Understanding the industry, the competitive landscape, customer behaviour, and the company’s cost structure helps an analyst interpret figures correctly instead of just reporting them.</p><p><strong>Problem-Solving</strong></p><p>When a number looks unusual, an analyst doesn’t just flag it — they investigate it. That means asking the right questions, tracing the issue back to its source, and offering a reasonable explanation or recommendation.</p><h3>How CA, CMA and ACCA Can Support a Career in Financial Analysis</h3><p>CA, CMA, and ACCA can all be useful for building a career in financial analysis. Each qualification gives you a strong foundation in finance and accounting, but they focus on different areas. Your choice can depend on the type of finance work you enjoy and the career path you want to follow.</p><p><strong>CA</strong> studies typically build deep knowledge in accounting, auditing, taxation, and financial reporting, along with financial management. This depth in financial reporting and compliance can be a strong asset for analyst roles that need precise, standards-based interpretation of financial data.</p><p><strong>CMA</strong> has a particularly strong connection to management accounting, cost management, budgeting, and performance management — areas that sit very close to what FP&amp;A and corporate finance roles actually do day to day. Students drawn to planning, budgeting, and business decision<br>\nsupport often find the CMA syllabus maps closely to the skills those jobs demand.</p><p><strong>ACCA</strong> covers a broad range, from financial accounting and management accounting to financial reporting, performance management, and strategic subjects. This breadth can give students a wide foundation that’s useful across several finance career paths, not just financial analysis specifically.</p><h4>Industries That Hire Financial Analysts</h4><p>Financial analysts aren’t confined to banks. You’ll find them across:</p><ul><li>Banks and financial services</li><li>Investment companies</li><li>Corporate finance departments of large companies</li><li>Manufacturing businesses</li><li>IT and technology companies</li><li>Consulting firms</li><li>Insurance companies</li><li>Retail businesses</li><li>Healthcare organisations</li><li>Multinational corporations</li><li>Startups and growing businesses</li></ul><p>Job titles vary a lot between companies and don’t always mean exactly the same thing. Related roles you might come across include Financial Analyst, FP&amp;A Analyst, Business Analyst, Financial Planning Analyst, Investment Analyst, Management Accountant, Corporate Finance Analyst, and Credit Analyst. It’s worth reading the actual job description rather than assuming from the title alone, since responsibilities can differ quite a bit even between similarly named roles.</p><h4>What Can a Financial Analyst Do in a Real Business?</h4><p>A financial analyst helps a business understand what is really happening behind the numbers. For example, a company’s sales may increase by 20%, but its profit may increase by only 5%. This may look positive at first, but the analyst will try to find out why the profit did not grow as much as sales.</p><p>They may check things like:</p><ul><li><strong>Higher expenses</strong>: Did the company spend more on employees, rent, technology, or other costs?</li><li><strong>Lower profit margins</strong>: Is the company making less profit from some products or services?</li><li><strong>More marketing spending</strong>: Did advertising and marketing costs increase?</li><li><strong>Discounts and lower prices</strong>: Did the company reduce prices to increase sales?</li><li><strong>Product sales</strong>: Is the company selling more products that bring in less profit?</li><li><strong>Supplier and inventory costs</strong>: Have the costs of materials, products, or inventory increased?</li></ul><p>After reviewing the numbers, the analyst can explain what is affecting the company’s profit and why it is happening. They may also suggest ways to improve the situation, such as reducing unnecessary costs, reviewing prices, or finding better supplier deals.</p><p>In simple terms, a financial analyst looks at the numbers, finds the reason behind them, and helps the company decide what to do next.</p><h4>Common Mistakes Students Make When Preparing for Finance Careers</h4><p>A few patterns show up again and again among students trying to move from accounting into financial analysis:</p><ul><li>Focusing entirely on passing exams and treating everything else as optional</li><li>Ignoring Excel because “I’ll learn it on the job”</li><li>Avoiding internships or practical exposure until after qualifying</li><li>Assuming the qualification alone is enough to get an analyst role</li><li>Never actually practising how to interpret a set of financial statements beyond what’s required for exams</li><li>Underestimating communication skills, assuming the numbers “speak for themselves”</li><li>Applying for analyst jobs without understanding what the role actually involves day to day</li><li>Collecting certificates without building any real, demonstrable practical skill.</li></ul><p>None of these mistakes are fatal, but they do slow people down. The students who move fastest into analyst roles are usually the ones who start building practical skills well before they finish their exams.</p><h4>Is Financial Analysis a Good Career for Accounting Students?</h4><p>Financial analysis tends to suit students who like solving problems, who enjoy digging into why numbers moved the way they did, and who don’t mind spending time in spreadsheets and financial models. If you enjoy connecting financial data to real business decisions, this path is likely to feel rewarding.</p><p>It may not be the right fit if you strongly prefer routine, well-defined tasks over open-ended investigation, or if you dislike working with data and explaining findings to others. There’s nothing wrong with preferring traditional accounting or audit work — it’s simply a different kind of day-to-day work, and knowing your own preference matters more than chasing a trendier job title.</p><p>If you are interested in exploring financial analysis along with your CA, CMA, or ACCA studies, choosing the right coaching and learning environment is also important. Good guidance can help you build a strong foundation while giving you the practical knowledge and skills needed for your future career.</p><h3>Why Choose Capitus for Your Finance Career Journey?</h3><p>Choosing CA, CMA or ACCA is not just about passing examinations—it is about building a strong foundation for a successful finance career. Modern finance careers require more than accounting knowledge. Capitus Global Business School focuses Skills such as Excel, financial modelling, forecasting, data analysis, Power BI, communication and business understanding can help students move beyond traditional accounting roles into financial analysis, FP&amp;A, corporate finance and management positions.</p><p>For students looking for the Best CA institute in Calicut, Best CMA institute in Calicut, or Best ACCA institute in Calicut, Capitus provides a learning environment designed to connect accounting education with real-world career opportunities. Capitus focuses on practical learning along with exam preparation. The aim is to help students understand how they can use their accounting knowledge in real business situations and prepare them for different career opportunities in finance.</p><h3>Conclusion</h3><p>An accounting qualification gives you a genuinely strong starting point — the ability to read financial statements, understand cost behaviour, and follow how money moves through a business. That’s not nothing; it’s the foundation most financial analysts are built on.<br>\nBut the qualification by itself is the starting line, not the finish line. Moving from accounting into financial analysis means deliberately picking up modelling, forecasting, data skills, and the ability to explain what the numbers actually mean to the people making decisions. The good news is that none of this needs to wait until after your exams are done. Start building these skills alongside your CA, CMA, or ACCA studies, and the shift from accounting to financial analysis becomes far less of a leap and far more of a natural next step.</p><p>CA, CMA, and ACCA can lead to many finance careers beyond traditional accounting. With skills like Excel, financial modelling, data analysis, Power BI, and good communication, students can explore roles in financial analysis, FP&amp;A, corporate finance, and more. The key is to start building these practical skills while studying, rather than waiting until after completing the qualification. Choosing the right learning environment can also make a difference.</p><p>Professional accounting education with practical, career-focused learning. For students looking for the Best CA institute in Calicut, Best CMA institute in Calicut, or Best ACCA institute in Calicut, Capitus helps students build the knowledge and skills needed to explore wider career opportunities in finance.</p>",
+    "image": "blog/accounting-to-financial-analysis.webp",
+    "image_alt": "",
+    "image_width": 1200,
+    "image_height": 800,
+    "published_at": "2026-09-02",
+    "seo_title": "Accounting to Financial Analysis: CA, CMA & ACCA",
+    "seo_description": "How CA, CMA and ACCA students can move from accounting to financial analysis: what analysts do, skills to build, industries that hire and mistakes to avoid."
+  }
+},
+{
+  "model": "content.blogpost",
+  "pk": 3,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T06:24:20.221Z",
+    "updated_at": "2026-08-19T05:44:32Z",
+    "title": "CMA USA: The Best Decision That Defines Your Career Path",
+    "slug": "cma-usa-the-best-decision-that-defines-your-career-path",
+    "topic": "CMA USA",
+    "excerpt": "The prestigious CMA USA certification, awarded by the Institute of Management Accountants (IMA), is increasingly recognized among finance and accounting professionals seeking to advance their careers in the corporate world.",
+    "body": "<p>The prestigious CMA USA certification, awarded by the Institute of Management Accountants (IMA), is increasingly recognized among finance and accounting professionals seeking to advance their careers in the corporate world. Unlike certifications that primarily focus on auditing, taxation, or compliance, the CMA USA emphasizes strategic financial management, business planning, decision-making, performance management, and leadership.</p><p>Professionals and aspiring finance leaders worldwide increasingly value the expertise of CMA USA professionals for career guidance, industry insights, and strategic financial knowledge. As organizations across global markets continue to seek highly skilled accounting and finance professionals, pursuing the CMA USA certification can serve as a strategic career advantage—equipping you with the expertise to navigate complex business environments, contribute to informed decision-making, and pursue rewarding opportunities in the global corporate landscape.</p><p>However, before beginning your journey towards the CMA USA certification, it is important to evaluate several key factors to determine whether the qualification aligns with your career aspirations, professional goals, and long-term ambitions. Consider the following aspects to make an informed decision about whether the CMA USA is the right choice for you:</p><h3>1. Global Recognition And Career Opportunities</h3><p>Unlike certifications that primarily focus on country-specific taxation, statutory compliance, or auditing, the CMA USA focuses on globally relevant management accounting and strategic finance practices. Its curriculum covers financial planning, performance management, cost management, decision-making, and strategic financial management, making it relevant for professionals pursuing careers across international business environments.</p><ul><li><p><strong>Where Can You Work?</strong>: MNCs, Global Capability Centres (GCCs), Finance Shared Services, Global Business Services (GBS), corporate finance departments, consulting firms, and financial advisory organizations.</p></li><li><p><strong>Career Opportunities:</strong> FP&amp;A Analyst/Manager, Management Accountant, Cost Analyst/Manager, Strategic Finance Analyst, Business Finance Manager, Corporate Finance Manager, Financial Controller, Finance Director, and other strategic financial management roles.</p></li></ul><h3>2. A Focused Exam Structure: Two Parts, One Professional Qualification</h3><p>Compared with professional qualifications that may require candidates to complete numerous examinations, the CMA USA follows a streamlined two-part examination structure. Candidates are required to successfully complete Part 1 and Part 2, with each part covering key areas of management accounting, financial management, and strategic decision-making. The two parts cover the following areas:</p><p><strong>Part 1: Financial Planning, Performance, and Analytics</strong></p><ul><li>External Financial Reporting Decisions</li><li>Planning, Budgeting, and Forecasting</li><li>Performance Management</li><li>Cost Management</li><li>Internal Controls</li><li>Technology and Analytics</li></ul><p><strong>Part 2: Strategic Financial Management</strong></p><ul><li>Financial Statement Analysis</li><li>Corporate Finance</li><li>Business Decision Analysis</li><li>Enterprise Risk Management</li><li>Capital Investment Decisions</li><li>Professional Ethics</li></ul><h3>3. Examination Structure and Strategic Preparation</h3><p>Before appearing for the CMA USA examination, understanding its structure and assessment format can help candidates develop a more focused and effective preparation strategy. Here’s an overview of the examination format and key components:</p><p><strong>Structure Of The Exam: Both Part 1 and Part 2 are 4-hour exams consisting of:</strong></p><ul><li>100 Multiple-Choice Questions (MCQs) – 3 hours, constituting 75% of the exam score</li><li>Case-Based Questions (CBQs) – 1 hour, constituting 25% of the exam score. Each case presents a real-world business scenario followed by questions that may include calculations, fill-in-the-blank, drag-and-drop, and selection-based questions.</li></ul><p><strong>Note</strong>: Candidates must answer at least 50% of the MCQs correctly to proceed to the case-based question section</p><h4>How to Prepare for the CMA Exam?</h4><p>Practice applying concepts rather than simply memorising them, as the questions assess your ability to apply knowledge in real-world business scenarios.</p><p>When preparing for the MCQ section, practise with a timer. With 3 hours to answer 100 questions, you have an average of 1.8 minutes per question. The remaining 1 hour is allocated to the case-based question section, so effective time management is essential throughout the exam.</p><h3>4. Preparation Timeline and Examination Windows</h3><p>It’s crucial to know how much time you’ll need to prepare for the CMA exam and the available exam windows. Here’s the information that you need to plan your preparation:</p><ul><li><p><strong>Exam Windows</strong>: The CMA USA exam is offered in three testing windows each year: January/February, May/June, and September/October, giving candidates flexibility to plan their preparation and examination schedule.</p></li><li><p><strong>Exam Sequence Flexibility:</strong> Candidates can take Part 1 and Part 2 in any order, allowing them to structure their preparation around their strengths, academic background, and level of readiness.</p></li></ul><h3>5. Dual Eligibility Requirements: Exam vs. Certification</h3><p>To earn the CMA USA certification, candidates must meet specific education, professional experience, examination, and membership requirements established by the IMA. The key requirements include:</p><ul><li><p><strong>Education</strong>: Candidates must hold a bachelor’s degree from an accredited college or university or possess an approved related professional certification. Students may also take the CMA exams before completing their degree, provided they subsequently fulfil the education requirement.</p></li><li><p><strong>Professional Experience</strong>: Candidates must complete two continuous years of professional experience in management accounting and/or financial management. This experience may be completed before taking the exams or within seven years of passing the examination. Qualifying areas include financial planning and analysis, budgeting, forecasting, cost accounting, financial reporting, risk management, corporate finance, data analytics, and strategic planning.</p></li></ul><p><strong>Eligibility to Take the Exam:</strong> You do not need to have completed your degree or work experience before appearing for the CMA exams. Students can take the exams while still pursuing their undergraduate degree, while the required education and professional experience can be fulfilled afterward. However, you must satisfy all certification requirements, including active IMA membership, the education requirement, two years of qualifying experience, and successful completion of both exam parts, to receive the CMA designation.</p><h3>6. Financial Investment and Career ROI</h3><p>Pursuing the CMA USA requires a financial investment in addition to the time and effort involved in preparing for the examinations. For prospective candidates, it is therefore important to evaluate the overall cost of the certification against its potential career value, earning potential, and long-term professional growth. The key costs include IMA membership, the CMA entrance fee, examination fees, and preparation resources.</p><h3>7. Choosing the Right Training Partner</h3><p>Preparing for the CMA exam can feel much easier when you have the right guidance and support along the way. While you can certainly prepare through self-study, a good training partner can help you understand complex concepts, stay on track, practise effectively, and prepare with greater confidence. Here are a few things to consider when choosing a CMA training partner:</p><h3>Why Choose Capitus?</h3><p>CMA is a demanding professional qualification that goes beyond theoretical knowledge, requiring candidates to develop strong skills in practical application, case analysis, financial decision-making, and strategic thinking. While self-study is possible, the right learning environment can provide the structure, guidance, and practical exposure needed to prepare effectively. At Capitus, we offer a comprehensive CMA learning ecosystem designed to support students throughout their preparation and beyond.</p><ul><li><p><strong>Industry-Experienced Faculty</strong>: Learn from qualified CMA professionals and experienced finance experts who bring practical industry perspectives into the classroom, helping students understand concepts such as strategic financial management, financial planning and analysis, performance management, and data-driven decision-making.</p></li><li><p><strong>Exam-Focused Learning and Strategic Preparation</strong>: Our approach combines concept-based learning with extensive practice, question banks, mock examinations, and targeted revision. Students develop the confidence and time-management skills required to approach the CMA examination effectively.</p></li><li><p><strong>Practical Application and Financial Learning Labs:</strong> Go beyond textbook concepts through practical exercises and real-world financial scenarios. Our learning environment helps students connect management accounting concepts with the tools, technologies, and decision-making processes used in modern finance functions.</p></li><li><p><strong>Personalised Learning and Dedicated Mentorship:</strong> Every student has different strengths, learning styles, and areas for improvement. Our mentors provide personalised guidance, structured study plans, and targeted support to help students address knowledge gaps and stay on track.</p></li><li><p><strong>Comprehensive Career Support</strong>: Our support extends beyond CMA examination preparation. Through career guidance, professional mentorship, interview preparation, and industry-oriented development, Capitus helps students build the skills and confidence required to pursue opportunities in the corporate finance and accounting landscape.</p></li></ul><h3>Conclusion:</h3><p>CMA USA is more than just a professional certification—it can be a valuable step toward building a rewarding career in corporate finance, management accounting, and FP&amp;A. With its global relevance, practical approach, and focus on strategic decision-making, the CMA can help you develop skills that are valued across today’s evolving finance landscape. Like any professional qualification, success in the CMA requires the right preparation, consistency, and guidance. Understanding the certification process, following a structured study plan, and getting the right support can make your journey smoother and more confident. With Capitus Global School by your side, you can prepare with the right direction, build your confidence, and take the next step toward your career goals in finance.</p>",
+    "image": "blog/cma-usa-career-path.webp",
+    "image_alt": "",
+    "image_width": 1200,
+    "image_height": 800,
+    "published_at": "2026-08-19",
+    "seo_title": "CMA USA: A Decision That Defines Your Career",
+    "seo_description": "Why CMA USA can shape your finance career: global recognition, the two-part exam, preparation timeline, eligibility, costs and choosing a training partner."
+  }
+},
+{
+  "model": "content.blogpost",
+  "pk": 4,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T06:24:20.236Z",
+    "updated_at": "2026-08-05T07:39:43Z",
+    "title": "How to Build a Successful Global Accounting Career with the Best Professional Certificates",
+    "slug": "how-to-build-a-successful-global-accounting-career-with-the-best-professional-certificates",
+    "topic": "Global careers",
+    "excerpt": "Accounting careers aren’t tied to a single country anymore.",
+    "body": "<p>Accounting careers aren’t tied to a single country anymore. The global accounting environment and business owners are hiring finance professionals who bring both solid technical grounding and credentials that hold weight internationally. Maybe you’re aiming for a role at a multinational, hoping to break into a top audit firm, or planning to build your career abroad — either way, the certification you choose can make or break how far you get. That’s where qualifications like ACCA, CA, and CMA become relevant, in addition to a bachelor’s degree and other accounting courses. Each one sharpens a different set of skills and opens different doors, which is exactly why employers take them seriously. This guide walks through what each certification actually offers, how they stack up against one another, and which one might fit where you want to go.</p><h2>Why Professional Certifications Make the Real Difference in Finance Careers</h2><p>A bachelor’s degree in commerce is a starting point, not a destination. It tells a recruiter that you have studied accounting concepts. A professional certification tells them you have been tested — repeatedly, rigorously, and under exam conditions that mirror real workplace pressure — and that an independent professional body is willing to put its name behind your competence.</p><p>This is also why professional certifications carry weight across borders in a way that university degrees often do not. A commerce degree from one country may not transfer neatly to another. A CA, CMA, or ACCA qualification, by contrast, is recognised by name in boardrooms, audit firms, and finance departments around the world, because the syllabus, the exam standards, and the ethics requirements are set centrally and applied everywhere the same way.</p><p>Before picking a course, it helps to understand what each one is actually built for. CA is built for audit, taxation, and statutory compliance within India. CMA — in both its Indian and American forms — is built for internal financial management, budgeting, and strategic decision-making inside a company. ACCA is built to be a globally portable qualification from day one, recognised the same way in London as it is in Kochi or Dubai. None of these is objectively “better” than the others. They are built for different rooms in the same building.</p><h3>How to Choose the Right Course for You</h3><p>Common accounting certifications like B.Com and other degrees are still relevant, but if you want to start a global accounting career, you need to be part of professional accounting certifications like CA, CMA, ACCA, and more. A degree gets your foot in the door — these certifications are what actually decide how far you go.</p><h4>Chartered Accountancy (CA)</h4><p>CA is run by the Institute of Chartered Accountants of India (ICAI), and it’s still the most respected accounting qualification in the country. It produces auditors, tax consultants, and financial controllers who know Indian company law, taxation, and audit rules inside out. There are three stages — Foundation, Intermediate, and Final — plus a compulsory articleship where you train under a practising CA, spending years working on real audits and tax filings before you even qualify.</p><p>It’s a hard road. Pass rates are low at every level, and the articleship tests your patience over several years. But if you want to run your own practice in India, land a spot at a Big 4 firm, or become a CFO one day, nothing else quite gets you there. CA plus ACCA is also becoming a popular combo — a qualified CA can turn their years of training into one of the strongest credential pairings around.</p><h4>CMA India</h4><p>CMA India comes from the Institute of Cost Accountants of India (ICMAI), and it focuses on cost control, budgeting, management accounting, and strategy — the internal side of finance rather than the audit-and-compliance side CA covers. Like CA, it runs through three stages, and you can start right after Class 12 or enter directly after graduation, with rigorous exams paired with practical training.</p><p>This one suits people drawn to the strategic, decision-making side of finance more than pure audit work. Cost accountants are in demand at manufacturing companies, PSUs, and large corporates that need help controlling costs and setting pricing, and the course is also cheaper than most alternatives — a solid starting point for students building a finance career from scratch.</p><h4>CMA USA</h4><p>CMA USA comes from the Institute of Management Accountants (IMA), and it’s one of the most recognised credentials in management accounting worldwide. Unlike CMA India, it isn’t tied to one country — the same exam is taken by candidates in the US, the Middle East, India, and elsewhere. It’s also short compared to CA or CMA India — just two parts, covering financial planning and performance, then strategic financial management, each mixing multiple-choice questions with case-based sections.</p><p>Pass rates run around 45-50% per part globally, so it’s tough but doable — most focused candidates finish in six months to a year. That short timeline, plus strong global recognition, is why so many Indian commerce graduates choose CMA USA over CA’s longer path, often moving into roles like financial analyst, FP&amp;A manager, controller, and eventually CFO.</p><h4>ACCA</h4><p>The Association of Chartered Certified Accountants (ACCA), based in the UK, is probably the closest thing accounting has to a truly global qualification. With members in over 180 countries. The full qualification has thirteen papers across three levels, plus an Ethics module and a practical experience requirement.</p><p>What makes it attractive to Indian students is the exemption structure — a qualified CA can skip up to nine papers and clear just the four Strategic Professional papers, picking up a global qualification in as little as twelve to eighteen months. Since the syllabus covers international financial reporting and cross-border tax rules rather than any one country’s laws, ACCA-qualified professionals fit well at multinational corporations, Big 4 firms, and shared-service centres worldwide.</p><h3>Why Choose Capitus for Your Professional Accounting Course?</h3><p>Choosing the right institute is just as important as selecting the right professional qualification. At Capitus Global Business School, students receive industry-focused training designed to help them succeed in globally recognised accounting certifications such as ACCA, CMA USA, CMA India, and other finance programmes.</p><ul><li>Industry-Experienced Faculty</li><li>Career-Focused Learning</li><li>Personalised Student Support</li><li>Practical and Exam-Oriented Training</li><li>Global Career Opportunities</li><li>Placement &amp; Career Guidance</li></ul><h3>Conclusion</h3><p>Building a successful global accounting career starts with choosing the right professional qualification. Whether your goal is to become an auditor, management accountant, financial analyst, or finance leader, certifications like CA, CMA India, CMA USA, and ACCA provide specialised knowledge and globally recognised credentials that can accelerate your career. Equally important is choosing the right learning partner. With experienced faculty, industry-oriented training, personalised mentorship, and career-focused support, Capitus Global Business School helps students gain the skills, confidence, and professional qualifications needed to succeed in today’s competitive global finance industry. If you’re ready to take the next step towards an international accounting career, Capitus can help you turn your ambitions into reality</p>",
+    "image": "blog/global-accounting-career.webp",
+    "image_alt": "",
+    "image_width": 1200,
+    "image_height": 800,
+    "published_at": "2026-08-05",
+    "seo_title": "Global Accounting Careers: CA, CMA & ACCA Guide",
+    "seo_description": "Planning a global accounting career? See what CA, CMA India, CMA USA and ACCA each offer, how they compare, and how to choose the right one for you."
+  }
+},
+{
+  "model": "content.blogpost",
+  "pk": 5,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T06:24:20.254Z",
+    "updated_at": "2026-06-10T12:15:24Z",
+    "title": "Best Professional Accounting Courses After Plus Two Commerce in Kerala",
+    "slug": "best-professional-accounting-courses-after-plus-two-commerce-in-kerala",
+    "topic": "Course guide",
+    "excerpt": "The real question that all students, parents and career counsellors who have completed Plus Two (Higher Secondary) in the Commerce stream in Kerala ask is: What’s next?",
+    "body": "<p>The real question that all students, parents and career counsellors who have completed Plus Two (Higher Secondary) in the Commerce stream in Kerala ask is: What’s next? Commerce education is the field with the highest potential for a professional career. Today, the commerce sector opens up many job opportunities globally. Employers are looking for talented commerce professionals both within and outside India. This is where professional accounting courses come into play. The traditional B.Com degree is widely available, but by 2026, it will no longer be enough for a top-tier accounting or finance career.</p><p>Professional accounting qualifications recognized by ACCA, CA, CMA, CMA (USA), and CMA (IND) act as industry passports. They indicate technical expertise, ethical foundation, and readiness for high-stakes financial roles in multinational corporations, Big Four accounting firms, public sector banks, and startups. Today’s global accounting environment awaits graduates who have mastered professional accounting disciplines such as ACCA and CMA.</p><h2>Global Demand for Accounting Professionals in 2026</h2><p>The accounting profession is undergoing its biggest transformation in decades. Accounting has moved beyond traditional accounting courses and workplaces. Today’s accounting landscape has transformed into a core profession that can operate strategically in the financial sector, from automating and managing bookkeeping to interpreting data, advising on risk, navigating cross-border taxation, and aligning financial planning with business objectives. So the global job market is in demand for professionals who can perform all of these functions smoothly, beyond the value of certificates.</p><p>The World Economic Forum’s Future of Jobs Report 2025 identifies finance, accounting, and auditing as among the professions most resilient to AI displacement – ​​because they require human judgment, ethical responsibility, and contextual reasoning.</p><h2>Best Professional Accounting Courses After Plus Two Commerce</h2><p>The accounting and finance sector is rapidly changing due to global regulatory reforms, digital transformation, stringent ESG reporting requirements, wider IFRS adoption, and the growth of international business operations. As organizations seek professionals with globally recognized qualifications and specialized financial expertise, professional accounting courses such as ACCA, CA, CMA (India), and CMA (USA) have become more valuable than ever before. These courses not only enhance career prospects beyond traditional accounting courses, but also equip students with the necessary skills to succeed in high-demand roles in India, the GCC, and other global markets, helping them launch high-paying accounting careers.</p><ul><li><strong>Association of Chartered Certified Accountants (ACCA)</strong></li></ul><p>ACCA is the world’s most internationally recognized accounting qualification, valid in 180+ countries including the UK, UAE, Singapore, Canada and all EU countries. After Plus Two Commerce, students enter the Applied Knowledge level and progress through 13 exams divided into three levels. Join the best ACCA institute after Plus Two education and grow your career.</p><ul><li><strong>Chartered Accountancy (CA)</strong></li></ul><p>The CA qualification from the Institute of Chartered Accountants of India (ICAI) is the most sought-after accounting qualification in India, offering exceptional domestic job opportunities in audit, taxation and corporate advisory. After Plus Two, the main accounting course that students increasingly opt for is CA Foundation, which helps them secure jobs in top business firms and start their accounting career with a lucrative salary.</p><ul><li><strong>Cost &amp; Management Accountant (CMA (IND))</strong></li></ul><p>The CMA qualification from the Institute of Cost Accountants of India (ICMAI) is a government-recognized qualification highly valued in construction, infrastructure, logistics, and public sector enterprises. It is a strong choice for students who are aiming for industrial finance rather than general operations. It helps candidates to start a great career in the accounting field. Start a great accounting career as part of a top CMA (IND) firm.</p><ul><li><strong>Certified Management Accountant (CMA (USA))</strong></li></ul><p>The Institute of Management Accountants (IMA) CMA (USA) is the world’s most respected management accounting credential, and this course covers financial planning, performance, analytics, and strategic financial management, and includes a two-part exam. CMA (USA) professionals are in high demand in the global business environment. They can make a real impact on an organization’s accounting and success. – By the end of this course, you will gain the exact skills needed by modern CFOs.</p><h2>Why These Courses Are Perfect for Kerala Commerce Students</h2><p>Kerala has long been recognized for its strong educational standards, highly skilled workforce, and global career outlook. In particular, the opportunity for commerce students to shine both within and outside India is a cornerstone of Kerala’s education. Professional qualifications like ACCA, CA, CMA (India), and CMA (USA) offer a natural path to a great career in India and abroad. With a strong demand for finance professionals across the GCC, a strong expatriate network, excellent English proficiency, and a strong foundation in commerce education, Kerala students are uniquely positioned to excel in globally recognized accounting and finance certifications. These courses provide the skills, qualifications, and international opportunities needed to thrive in today’s competitive economy. This helps meet the growing demand for commerce globally. Start your great career today as part of the best professional accounting firms.</p><h2>Capitus: Reasons why students choose Capitus for accounting success</h2><p>Choosing the right accounting institution is as important as choosing the right professional qualification. Kerala’s premier institute for professional accounting and finance qualifications. Capitus Global Business Hub offers end-to-end coaching and mentorship for ACCA, CA, CMA (IND), and CMA (USA), and other short-term accounting courses — all under one roof, in the heart of Calicut, Kerala. At Capitus Global Business Hub, Kerala’s first commerce institute with an advanced accounting lab facility, students benefit from expert faculty, structured learning methodologies, industry-focused training and dedicated career support. Designed to help finance professionals who aspire to succeed in the local and international markets, the courses provide a holistic learning environment that goes beyond exam preparation. Capitus offers training for multiple globally recognized accounting and finance qualifications under one roof, enabling students to explore a wide range of career paths and progression opportunities.</p><ul><li>Expert Faculty with Industry Experience</li><li>Structured Learning Approach</li><li>Comprehensive Qualification Portfolio</li><li>Career &amp; Placement Support</li><li>Flexible Study Options</li><li>Affordable fee structure</li></ul><h3>Conclusion:</h3><p>For a Plus Two Commerce student in Kerala, 2026 is an exciting time to enter the accounting profession. The global job market is eagerly awaiting skilled accounting professionals. The coming era demands accounting professionals who can go beyond the value of certificates and can take the entire accounting sector of an organization forward and play a key role in its success. Qualifications in professional courses like ACCA, CA, CMA (IND), CMA (USA), etc. can help you achieve that.</p><p>Whether your ambition is a prestigious audit career in a Big Four firm, a Finance Director role in a Gulf company, or a CFO position in a high-growth Indian startup, the right professional qualification from the right institution is the most reliable investment you can make.</p><p>The Capitus Global Business Hub in Calicut exists precisely for students at this stage – equipped with courses, faculty, materials and industry networks to transform their Plus Two Commerce results into a globally competitive finance career.</p>",
+    "image": "blog/courses-after-plus-two-commerce.webp",
+    "image_alt": "",
+    "image_width": 1200,
+    "image_height": 800,
+    "published_at": "2026-06-10",
+    "seo_title": "Accounting Courses After Plus Two Commerce, Kerala",
+    "seo_description": "Finished Plus Two Commerce in Kerala? Compare professional accounting courses such as CA, ACCA, CMA USA and CMA India, and see why they suit you."
+  }
+},
+{
+  "model": "content.blogpost",
+  "pk": 6,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T06:24:20.266Z",
+    "updated_at": "2025-04-11T09:23:37Z",
+    "title": "Top 7 Skills Every Finance Professional Must Have",
+    "slug": "top-7-skills-every-finance-professional-must-have",
+    "topic": "Skills",
+    "excerpt": "A successful career in finance requires more than just a degree or certification. Whether you’re pursuing CMA (USA), CMA (India), ACCA, or CAT, mastering a set of core skills can set you apart and make you truly career-ready.",
+    "body": "<p>A successful career in finance requires more than just a degree or certification. Whether you’re pursuing <strong>CMA (USA)</strong>, <strong>CMA (India)</strong>, <strong>ACCA</strong>, or <strong>CAT</strong>, mastering a set of core skills can set you apart and make you truly career-ready. In today’s competitive job market, technical knowledge alone isn’t enough — employers are looking for well-rounded professionals who can think critically, adapt quickly, and communicate clearly.</p><p>In this blog, we’ll explore the <strong>top 7 must-have skills</strong> every finance student or professional should develop — and how learning at <strong>Capitus</strong> helps you build them the right way.</p><h2>1. Financial Analysis</h2><p>Understanding how to read, interpret, and evaluate financial data is at the heart of finance. Whether it’s a balance sheet, income statement, or cash flow report, being able to analyse this data effectively allows finance professionals to make informed business decisions.</p><p>At Capitus, students learn to work with real-world case studies and lab-based simulations, especially in our <strong>Accounting Lab</strong> — the first of its kind in Kerala.</p><h2>2. Strong Accounting Knowledge</h2><p>No matter which specialization you choose, a solid understanding of accounting principles and standards is a must. You’ll need to understand journal entries, trial balances, ledgers, final accounts, and various compliance-related frameworks (like GAAP or IFRS).</p><p>This is where certifications like <strong>ACCA</strong> or <strong>CMA (India)</strong> come in. They focus deeply on accounting knowledge, and our expert faculty at Capitus ensures you get both conceptual clarity and exam-oriented preparation.</p><p><em>Related: <a href=\"/blog/cma-vs-acca-comparison-guide\">ACCA vs CMA: Which Course is Right for You?</a></em></p><h2>3. Communication Skills</h2><p>Finance isn’t just about numbers — it’s about <strong>narrating the story behind those numbers</strong>. A good finance professional can prepare reports, explain insights to management, and even simplify complex data during client meetings.</p><p>Whether it’s writing a financial report or giving a presentation, communication is a skill we consistently develop at Capitus through assignments, mock interviews, and regular group activities.</p><h2>4. Tech Savviness</h2><p>From Excel to ERP software like Tally, SAP, and QuickBooks — every modern finance job demands at least a working knowledge of tools that automate and analyse data. Understanding emerging technologies like <strong>AI in finance</strong>, <strong>data analytics</strong>, and <strong>cloud accounting</strong> will give you a major advantage.</p><p>Capitus includes hands-on lab training and live tool-based learning in every course structure — so you’re industry-ready from day one.</p><h2>5. Business Acumen</h2><p>Finance professionals are expected to understand how businesses work. This includes knowing how different departments function, how strategies are built, and how financial performance supports business growth.</p><p>Whether you choose <strong>CMA USA</strong>, which focuses heavily on strategic finance, or <strong>CAT</strong>, which builds strong fundamentals, Capitus ensures you develop real business sense through projects, workshops, and mentorship.</p><p><em>Related: <a href=\"/courses/professional\">Courses We Offer at Capitus</a></em></p><h2>6. Ethics and Integrity</h2><p>The finance industry relies on <strong>trust</strong>. With scandals and regulatory audits becoming more common, companies today demand finance professionals who work with complete transparency and ethical responsibility.</p><p>Global qualifications like CMA and ACCA include ethics as part of their syllabus. At Capitus, we take it a step further by instilling professional responsibility through mentorship and real-world scenarios.</p><h2>7. Adaptability &amp; Continuous Learning</h2><p>The finance world changes rapidly — from evolving tax laws to new digital tools. Professionals who continuously upgrade their knowledge will stay relevant and move forward in their careers.</p><p>At Capitus, our learning model is designed for ongoing development. From webinars to updated study material and weekly knowledge sessions, we make sure our students are always ahead.</p><h2>Why These Skills Matter More Than Ever</h2><p>Employers don’t just want someone who can pass exams — they want professionals who can <strong>solve problems, think critically</strong>, and contribute to business growth. Whether you’re a fresher starting with <strong>CAT</strong> or a graduate eyeing the <strong>CMA USA</strong> credential, building these skills will set the foundation for a <strong>long, rewarding finance career</strong>.</p><h2>Learn These Skills at Capitus</h2><p>At <strong>Capitus – The Knowledge Hub</strong>, we don’t just prepare you to pass — we prepare you to lead. Through our <strong>Accounting Lab</strong>, expert faculty, career support, and student-first mentorship model, you’ll master these essential skills while pursuing globally respected programs.</p><p>Take the first step toward becoming a <strong>finance professional with impact</strong>.</p>",
+    "image": "blog/finance-professional-skills.webp",
+    "image_alt": "",
+    "image_width": 1024,
+    "image_height": 574,
+    "published_at": "2025-04-10",
+    "seo_title": "Top 7 Skills Every Finance Professional Needs",
+    "seo_description": "The seven skills every finance professional needs, from financial analysis and accounting knowledge to communication, technology, ethics and adaptability."
+  }
+},
+{
+  "model": "content.blogpost",
+  "pk": 7,
+  "fields": {
+    "is_active": true,
+    "created_at": "2026-12-10T06:24:20.281Z",
+    "updated_at": "2025-04-20T09:27:16Z",
+    "title": "CMA vs ACCA: Which Course is Right for You?",
+    "slug": "cma-vs-acca-comparison-guide",
+    "topic": "ACCA",
+    "excerpt": "If you are a commerce student or someone passionate about building a successful career in accounting and finance, you might have come across two globally recognized professional courses: CMA…",
+    "body": "<p>If you are a commerce student or someone passionate about building a successful career in accounting and finance, you might have come across two globally recognized professional courses: CMA (Certified Management Accountant) and ACCA (Association of Chartered Certified Accountants). Both are powerful in their own right, offering international recognition, industry relevance, and a pathway to high-paying jobs. But which one should you choose?</p><p>This blog will help you make an informed decision by exploring the key differences, benefits, and practical aspects of CMA and ACCA. Whether you’re a student planning your future or a working professional looking to upskill, this guide will provide the clarity you need.</p><h2>What is CMA?</h2><p>CMA is a globally recognized certification offered by the <strong>Institute of Management Accountants (IMA), USA</strong>. It focuses mainly on <strong>management accounting, financial strategy, and business performance</strong>. CMA (USA) is particularly valued in multinational corporations and large business entities, especially in roles involving budgeting, forecasting, cost management, and decision-making.</p><p>There is also <strong>CMA (India)</strong> offered by <strong>The Institute of Cost Accountants of India</strong>, which is a different body and more focused on Indian statutory requirements, tax laws, and cost accounting principles.</p><h2>What is ACCA?</h2><p>ACCA is a UK-based professional qualification offered by the <strong>Association of Chartered Certified Accountants</strong>. It covers a wide array of subjects like <strong>financial accounting, auditing, taxation, and law</strong>. ACCA is recognized in over 180 countries and is widely accepted in the UK, Middle East, and parts of Asia.</p><p>With ACCA, you can build a career in public practice, corporate finance, banking, or even entrepreneurship. It is ideal for those looking to become a well-rounded finance professional.</p><h2>CMA vs ACCA: Key Differences</h2><table><thead><tr><th>Aspect</th><th>CMA (USA)</th><th>ACCA</th></tr></thead><tbody><tr><td>Duration</td><td>6 months to 1.5 years</td><td>2.5 to 3 years</td></tr><tr><td>Number of Exams</td><td>2 parts</td><td>13 papers (exemptions available)</td></tr><tr><td>Focus Area</td><td>Management Accounting, Strategy</td><td>Financial Accounting, Audit, Tax</td></tr><tr><td>Global Recognition</td><td>High in USA, Middle East, and Asia</td><td>Widely accepted in UK, Europe, Asia</td></tr><tr><td>Exam Frequency</td><td>Multiple times a year</td><td>Quarterly</td></tr><tr><td>Work Experience Requirement</td><td>2 years (can be before or after exam)</td><td>3 years practical experience</td></tr><tr><td>Cost</td><td>Around INR 1.5–2.5 Lakhs (USD 1000–1500)</td><td>INR 2.5–3.5 La</td></tr></tbody></table><h2>Which is Easier?</h2><p>This depends on your background and strengths.</p><ul><li><strong>CMA (USA)</strong> has only two exams and is more focused, which might make it easier to complete faster.</li><li><strong>ACCA</strong> has more subjects and a broader syllabus, but many students find it manageable due to its structured approach and exemptions (if you have a B.Com or similar degree).</li></ul><h2>Career Opportunities</h2><p><strong>CMA (USA)</strong> roles:</p><ul><li>Cost Accountant</li><li>Financial Analyst</li><li>Budget Analyst</li><li>Finance Manager</li><li>Corporate Controller</li></ul><p><strong>ACCA</strong> roles:</p><ul><li>Auditor</li><li>Tax Consultant</li><li>Financial Accountant</li><li>Internal Auditor</li><li>Finance Business Partner</li></ul><h2>Who Should Choose CMA?</h2><ul><li>B.Com or BBA students looking to complete a course in less time.</li><li>Working professionals seeking a globally recognized credential.</li><li>Those interested in working in the corporate finance department of MNCs.</li></ul><h2>Who Should Choose ACCA?</h2><ul><li>Students wanting an in-depth, holistic view of finance and accounting.</li><li>Those looking to work in auditing firms, consultancies, or abroad.</li><li>Anyone aspiring for a career in taxation, law, or global compliance.</li></ul><h3>Steps to Get Started</h3><p><strong>For CMA (USA):</strong></p><ol><li>Register with IMA (Institute of Management Accountants).</li><li>Enroll in a recognized coaching institute like Capitus.</li><li>Complete Part 1 and Part 2 exams.</li><li>Fulfill 2 years of work experience (pre or post exams).</li></ol><p><strong>For ACCA:</strong></p><ol><li>Register with the ACCA global body.</li><li>Get exemption details if you already have a commerce degree.</li><li>Start preparing for your papers (you can give up to 4 per session).</li><li>Complete 13 papers and 3 years of practical experience.</li></ol><h3>Final Verdict</h3><p>Both CMA and ACCA are excellent professional courses with strong global appeal. Your decision should be based on your career goals, interests, time availability, and budget.</p><ul><li>Want to fast-track your career in management accounting with fewer papers? <strong>CMA (USA)</strong> is your answer.</li><li>Looking for a comprehensive qualification with broader global recognition? <strong>ACCA</strong> is a solid choice.</li></ul><p>At Capitus, we offer dedicated mentorship, exam training, and placement support for both CMA and ACCA. Reach out to us today to speak with a counselor and find the best fit for your future.</p>",
+    "image": "blog/cma-vs-acca.webp",
+    "image_alt": "",
+    "image_width": 1024,
+    "image_height": 538,
+    "published_at": "2025-04-07",
+    "seo_title": "CMA vs ACCA: Which Course Is Right for You?",
+    "seo_description": "CMA or ACCA? Compare the two qualifications on focus, difficulty and career opportunities, see who each one suits, and learn the steps to get started."
+  }
+},
+{
+  "model": "admin_interface.theme",
+  "pk": 1,
+  "fields": {
+    "name": "Capitus",
+    "active": true,
+    "title": "Capitus website admin",
+    "title_color": "#FFFFFF",
+    "title_visible": false,
+    "logo": "admin-interface/logo/capitus-logo.png",
+    "logo_color": "#FFFFFF",
+    "logo_max_width": 200,
+    "logo_max_height": 40,
+    "logo_visible": true,
+    "favicon": "admin-interface/favicon/capitus-mark.png",
+    "env_name": "",
+    "env_color": "#E74C3C",
+    "env_visible_in_header": false,
+    "env_visible_in_favicon": false,
+    "language_chooser_active": true,
+    "language_chooser_control": "default-select",
+    "language_chooser_display": "code",
+    "css_header_background_color": "#04004C",
+    "css_header_text_color": "#C9CCE8",
+    "css_header_link_color": "#FFFFFF",
+    "css_header_link_hover_color": "#E9FF7A",
+    "css_module_background_color": "#04004C",
+    "css_module_background_selected_color": "#EEF3FF",
+    "css_module_text_color": "#FFFFFF",
+    "css_module_link_color": "#FFFFFF",
+    "css_module_link_selected_color": "#FFFFFF",
+    "css_module_link_hover_color": "#E9FF7A",
+    "css_module_rounded_corners": true,
+    "css_generic_link_color": "#1F63D2",
+    "css_generic_link_hover_color": "#04004C",
+    "css_generic_link_active_color": "#020020",
+    "css_save_button_background_color": "#1F63D2",
+    "css_save_button_background_hover_color": "#04004C",
+    "css_save_button_text_color": "#FFFFFF",
+    "css_delete_button_background_color": "#BA2121",
+    "css_delete_button_background_hover_color": "#A41515",
+    "css_delete_button_text_color": "#FFFFFF",
+    "related_modal_active": true,
+    "related_modal_background_color": "#020020",
+    "related_modal_background_opacity": "0.5",
+    "related_modal_rounded_corners": true,
+    "related_modal_close_button_visible": true,
+    "list_filter_highlight": true,
+    "list_filter_dropdown": true,
+    "list_filter_sticky": true,
+    "list_filter_removal_links": true,
+    "foldable_apps": true,
+    "show_fieldsets_as_tabs": false,
+    "show_inlines_as_tabs": false,
+    "collapsible_stacked_inlines": false,
+    "collapsible_stacked_inlines_collapsed": true,
+    "collapsible_tabular_inlines": false,
+    "collapsible_tabular_inlines_collapsed": true,
+    "recent_actions_visible": true,
+    "form_actions_sticky": true,
+    "form_submit_sticky": true,
+    "form_pagination_sticky": true
+  }
+}
+]
