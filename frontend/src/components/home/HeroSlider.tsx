@@ -190,28 +190,42 @@ export function HeroText({ slides }: { slides: HeroSlide[] }) {
   );
 }
 
-const ARROW =
-  "grid h-9 w-9 place-items-center rounded-inner bg-white/15 text-white ring-1 ring-white/30 backdrop-blur-md transition hover:bg-accent hover:text-brand-dark hover:ring-accent";
+/** One side arrow: a large thin chevron, no box; a soft shadow keeps it visible on any photo, lime on hover. */
+const SIDE_ARROW =
+  "absolute z-10 grid h-14 w-10 -translate-y-1/2 place-items-center text-white [filter:drop-shadow(0_2px_6px_rgb(0_0_0/0.55))] transition hover:text-accent focus-visible:text-accent sm:h-16 sm:w-12";
 
-/** Previous / next buttons for the photo hero (placed by the parent). Hidden when there is only one slide. */
-export function HeroArrows({ className = "" }: { className?: string }) {
+/**
+ * Previous / next arrows on the left and right edges of the photo hero, halfway down the photo
+ * (phones and tablets: the photo fills the top two thirds of the card). Hidden when there is only one slide.
+ */
+export function HeroArrows() {
   const { active, count, go, setHold } = useSlider();
   if (count < 2) return null;
+  const hold = {
+    onPointerEnter: (e: React.PointerEvent) => e.pointerType === "mouse" && setHold("hover", true),
+    onPointerLeave: () => setHold("hover", false),
+  };
   return (
-    <div
-      role="group"
-      aria-label={`Slides (slide ${active + 1} of ${count})`}
-      className={`flex items-center gap-2 ${className}`}
-      onPointerEnter={(e) => e.pointerType === "mouse" && setHold("hover", true)}
-      onPointerLeave={() => setHold("hover", false)}
-    >
-      <button type="button" onClick={() => go(active - 1)} aria-label="Previous slide" className={ARROW}>
-        <ChevronLeftIcon className="h-4 w-4" />
+    <>
+      <button
+        type="button"
+        onClick={() => go(active - 1)}
+        aria-label={`Previous slide (slide ${active + 1} of ${count})`}
+        className={`${SIDE_ARROW} left-1 top-[33%] sm:left-3 lg:left-4 lg:top-1/2`}
+        {...hold}
+      >
+        <ChevronLeftIcon className="h-9 w-9 sm:h-11 sm:w-11" strokeWidth={1.5} />
       </button>
-      <button type="button" onClick={() => go(active + 1)} aria-label="Next slide" className={ARROW}>
-        <ChevronRightIcon className="h-4 w-4" />
+      <button
+        type="button"
+        onClick={() => go(active + 1)}
+        aria-label={`Next slide (slide ${active + 1} of ${count})`}
+        className={`${SIDE_ARROW} right-1 top-[33%] sm:right-3 lg:right-4 lg:top-1/2`}
+        {...hold}
+      >
+        <ChevronRightIcon className="h-9 w-9 sm:h-11 sm:w-11" strokeWidth={1.5} />
       </button>
-    </div>
+    </>
   );
 }
 

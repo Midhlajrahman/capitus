@@ -66,12 +66,10 @@ export async function HeroPhoto() {
 
           {/* phones and tablets: results as a slim row */}
           <Results className="mt-8 w-fit gap-8 border-t border-white/25 pt-5 lg:hidden" labelClass="text-white/75" />
-          {/* phones and tablets: previous / next centred in their own row (only with two or more banners) */}
-          <HeroArrows className="mt-8 justify-center lg:hidden" />
         </div>
 
-        {/* desktop: previous / next centred along the bottom edge */}
-        <HeroArrows className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 lg:flex" />
+        {/* previous / next on the left and right edges (only with two or more banners) */}
+        <HeroArrows />
 
         {/* desktop: white notch cut out of the photo's corner (right padding leaves room for the WhatsApp button) */}
         <div
