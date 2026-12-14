@@ -11,6 +11,7 @@ import { blogPostingJsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 import { mentionedCourses, relatedPosts } from "@/lib/related";
 import { shareImages } from "@/lib/seo";
 import { site, whatsappHref } from "@/lib/site";
+import { PHOTO_QUALITY } from "@/lib/images";
 
 /** Placeholder used only when the backend has no posts at build time (Cache Components needs one param). */
 const PLACEHOLDER = "__no-posts__";
@@ -97,7 +98,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
       <div className="glass-stage mx-auto grid w-full gap-10 px-4 pb-12 pt-8 sm:px-14 sm:pb-16 sm:pt-10 lg:grid-cols-12 lg:gap-12 lg:px-16 lg:pb-20">
         <article className="min-w-0 lg:col-span-8">
           {post.image && (
-            <Image
+            <Image quality={PHOTO_QUALITY}
               src={post.image.src}
               alt={post.image.alt}
               width={post.image.width ?? 1200}

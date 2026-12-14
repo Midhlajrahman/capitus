@@ -5,6 +5,7 @@ import { site } from "@/lib/site";
 import { ArrowRightIcon, DownloadIcon, ShieldCheckIcon } from "../icons";
 import { Chamfer } from "../ui";
 import { CountUp } from "./CountUp";
+import { PHOTO_QUALITY } from "@/lib/images";
 
 const avatars = ["abija-jishu", "habeer-hussain", "aneesha-siddiq"];
 
@@ -71,7 +72,7 @@ export async function HeroEditorial() {
                     className={`relative overflow-hidden ring-1 ring-white/20 ${i === 1 ? "h-12 w-12 sm:h-20 sm:w-20" : "h-9 w-9 sm:h-14 sm:w-14"}`}
                     style={{ clipPath: "polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%)" }}
                   >
-                    <Image src={`/images/students/${a}.webp`} alt="" fill sizes="80px" className="object-cover" />
+                    <Image quality={PHOTO_QUALITY} src={`/images/students/${a}.webp`} alt="" fill sizes="80px" className="object-cover" />
                   </span>
                 ))}
               </div>
@@ -92,7 +93,7 @@ export async function HeroEditorial() {
 
             {/* portrait (cut-out), standing on the CTA bar; it grows up behind the student figures */}
             <div className="relative h-[21rem] shrink-0 sm:h-[26rem] lg:h-auto lg:min-h-0 lg:flex-1">
-              <Image
+              <Image quality={PHOTO_QUALITY}
                 src="/images/hero-student.webp"
                 alt="Smiling Capitus student in a black blazer with arms crossed"
                 width={838}

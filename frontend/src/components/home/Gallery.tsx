@@ -6,6 +6,7 @@ import { GALLERY_MOSAIC_MAX as MOSAIC_MAX, type Photo } from "@/lib/content";
 import { SectionHead } from "../SectionHead";
 import { ChevronLeftIcon, ChevronRightIcon, PlusIcon } from "../icons";
 import { ImageSlot } from "../ImageSlot";
+import { PHOTO_QUALITY } from "@/lib/images";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -201,7 +202,7 @@ export function Gallery({
               onClick={(e) => e.target === e.currentTarget && close()}
             >
               {current.src ? (
-                <Image
+                <Image quality={PHOTO_QUALITY}
                   key={current.src}
                   src={current.src}
                   alt={current.alt}

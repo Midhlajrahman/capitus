@@ -5,6 +5,7 @@ import { getFaqs } from "@/lib/cms";
 import { faqJsonLd, serializeJsonLd } from "@/lib/jsonld";
 import { site, whatsappHref } from "@/lib/site";
 import { MailIcon, PhoneIcon, PlusIcon, WhatsAppIcon } from "../icons";
+import { PHOTO_QUALITY } from "@/lib/images";
 
 /**
  * FAQ: sticky intro + "still have questions" card on the left, numbered accordion on the right.
@@ -44,7 +45,7 @@ export async function Faq({ jsonLd = false }: { jsonLd?: boolean } = {}) {
             <div aria-hidden className="pointer-events-none absolute bottom-[3.75rem] right-3 h-44 w-36 sm:bottom-16 sm:right-6 sm:h-72 sm:w-56">
               <span className="absolute bottom-6 left-1/2 h-32 w-32 -translate-x-1/2 rounded-full bg-accent sm:bottom-10 sm:h-52 sm:w-52" />
               <span className="absolute bottom-6 left-1/2 h-32 w-32 -translate-x-1/2 translate-y-2 rounded-full ring-1 ring-ink/10 sm:bottom-10 sm:h-52 sm:w-52 sm:translate-y-3" />
-              <Image
+              <Image quality={PHOTO_QUALITY}
                 src="/images/hero-student.webp"
                 alt=""
                 width={838}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SectionHead } from "../SectionHead";
 import { formatDate, getBlogPosts, type BlogPost } from "@/lib/cms";
 import { ArrowRightIcon } from "../icons";
+import { PHOTO_QUALITY } from "@/lib/images";
 
 /** Featured image, shown whole (it often contains text), or a plain panel with the topic if there is none. */
 function Cover({ p, sizes, preload = false, zoom }: { p: BlogPost; sizes: string; preload?: boolean; zoom: string }) {
@@ -14,7 +15,7 @@ function Cover({ p, sizes, preload = false, zoom }: { p: BlogPost; sizes: string
     );
   }
   return (
-    <Image
+    <Image quality={PHOTO_QUALITY}
       src={p.image.src}
       alt=""
       fill

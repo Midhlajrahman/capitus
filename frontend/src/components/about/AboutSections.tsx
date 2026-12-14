@@ -15,6 +15,7 @@ import {
   TargetIcon,
   UsersIcon,
 } from "../icons";
+import { PHOTO_QUALITY } from "@/lib/images";
 
 /**
  * Sections of the About page. Deliberately different from the home page (no bento tiles or cards): an editorial
@@ -286,7 +287,7 @@ export function Recognition() {
               key={r.src}
               className="flex flex-col items-start gap-5 glass rounded-card border border-line bg-white/55 p-5 transition-shadow duration-300 hover:shadow-[0_20px_40px_-28px_rgba(15,23,80,0.45)] sm:flex-row sm:items-center"
             >
-              <Image
+              <Image quality={PHOTO_QUALITY}
                 src={r.src}
                 alt={r.alt}
                 width={r.width}

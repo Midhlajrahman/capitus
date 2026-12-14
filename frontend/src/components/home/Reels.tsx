@@ -7,6 +7,7 @@ import type { Reel } from "@/lib/cms";
 import { site } from "@/lib/site";
 import { SectionHead } from "../SectionHead";
 import { ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon, InstagramIcon, PlayIcon, PlusIcon } from "../icons";
+import { PHOTO_QUALITY } from "@/lib/images";
 
 const CARD =
   "group relative block aspect-[9/16] w-full overflow-hidden rounded-card bg-brand-dark text-left outline-none ring-secondary ring-offset-2 focus-visible:ring-2";
@@ -16,7 +17,7 @@ function ReelCard({ r }: { r: Reel }) {
   return (
     <>
       {r.cover && (
-        <Image
+        <Image quality={PHOTO_QUALITY}
           src={r.cover.src}
           alt=""
           fill

@@ -8,6 +8,7 @@ import { Eyebrow } from "../Eyebrow";
 import { sectionTitle } from "../SectionHead";
 import { StarIcon } from "../icons";
 import { DarkGlow } from "../ui";
+import { PHOTO_QUALITY } from "@/lib/images";
 
 const initial = (name: string) => name.replace(/[^A-Za-z]/g, "").charAt(0).toUpperCase() || "S";
 
@@ -23,7 +24,7 @@ function Stars({ value, className = "h-4 w-4" }: { value: number; className?: st
 
 function Avatar({ t, size = "h-12 w-12" }: { t: Testimonial; size?: string }) {
   return t.photo ? (
-    <Image src={t.photo} alt="" width={81} height={81} className={`${size} shrink-0 rounded-full object-cover`} />
+    <Image quality={PHOTO_QUALITY} src={t.photo} alt="" width={81} height={81} className={`${size} shrink-0 rounded-full object-cover`} />
   ) : (
     <span aria-hidden className={`${size} grid shrink-0 place-items-center rounded-full bg-linear-to-br from-secondary to-brand font-semibold text-white`}>
       {initial(t.name)}

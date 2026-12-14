@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Photo } from "@/lib/content";
 import { CameraIcon } from "./icons";
+import { PHOTO_QUALITY } from "@/lib/images";
 
 /**
  * Renders a real photo when `photo.src` is set, otherwise a clearly-labelled branded placeholder.
@@ -19,7 +20,7 @@ export function ImageSlot({
   preload?: boolean;
 }) {
   if (photo.src) {
-    return <Image src={photo.src} alt={photo.alt} fill sizes={sizes} preload={preload} fetchPriority={preload ? "high" : undefined} className={`object-cover ${className}`} />;
+    return <Image quality={PHOTO_QUALITY} src={photo.src} alt={photo.alt} fill sizes={sizes} preload={preload} fetchPriority={preload ? "high" : undefined} className={`object-cover ${className}`} />;
   }
   return (
     <div

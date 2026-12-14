@@ -1,6 +1,7 @@
 "use client";
 
 import { getImageProps } from "next/image";
+import { PHOTO_QUALITY } from "@/lib/images";
 import { useRef } from "react";
 import { preload } from "react-dom";
 import type { HeroSlide } from "@/lib/cms";
@@ -57,6 +58,7 @@ export function HeroPhotos({ slides }: { slides: HeroSlide[] }) {
     const common = {
       alt: "",
       fill: true,
+      quality: PHOTO_QUALITY,
       ...(first ? { loading: "eager" as const, fetchPriority: "high" as const } : { loading: "lazy" as const, fetchPriority: "low" as const }),
     };
     // phones and tablets show the photo in the top two thirds of the card, cropped, hence wider than the screen

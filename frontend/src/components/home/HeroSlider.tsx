@@ -5,6 +5,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import type { HeroSlide } from "@/lib/cms";
 import { onAppLoaded } from "../PageLoader";
 import { ShieldCheckIcon } from "../icons";
+import { PHOTO_QUALITY } from "@/lib/images";
 
 /**
  * Hero slider (slides come from Django admin). Split into pieces that share state through context so the
@@ -106,7 +107,7 @@ export function HeroBackgrounds({ slides }: { slides: HeroSlide[] }) {
           className={`absolute inset-0 transition-opacity duration-1000 ease-out ${i === active ? "opacity-100" : "opacity-0"}`}
         >
           {s.image ? (
-            <Image
+            <Image quality={PHOTO_QUALITY}
               src={s.image}
               alt=""
               fill

@@ -93,6 +93,8 @@ const nextConfig: NextConfig = {
     content: { stale: 300, revalidate: 3600, expire: 60 * 60 * 24 * 30 },
   },
   images: {
+    // 75: Next's default (logos); 85: photos (PHOTO_QUALITY in src/lib/images.ts)
+    qualities: [75, 85],
     remotePatterns: apiBase
       ? [
           {

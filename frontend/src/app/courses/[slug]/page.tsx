@@ -33,6 +33,7 @@ import { recognitions } from "@/lib/content";
 import { breadcrumbJsonLd, courseJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { shareImages } from "@/lib/seo";
 import { site, whatsappHref } from "@/lib/site";
+import { PHOTO_QUALITY } from "@/lib/images";
 
 /** Placeholder used only when the backend has no courses at build time (Cache Components needs one param). */
 const PLACEHOLDER = "__no-courses__";
@@ -435,7 +436,7 @@ function Recognition() {
           {recognitions.map((r) => (
             <li key={r.src}>
               <figure>
-                <Image
+                <Image quality={PHOTO_QUALITY}
                   src={r.src}
                   alt={r.alt}
                   width={r.width}

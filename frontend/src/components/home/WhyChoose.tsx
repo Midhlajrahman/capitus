@@ -7,6 +7,7 @@ import { sectionTitle } from "../SectionHead";
 import { ArrowRightIcon, BriefcaseIcon, GlobeIcon, TargetIcon, UsersIcon } from "../icons";
 import { Chamfer, DarkGlow } from "../ui";
 import { CountUp } from "./CountUp";
+import { PHOTO_QUALITY } from "@/lib/images";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -78,7 +79,7 @@ export async function WhyChoose() {
             </div>
             {/* the photo fills only the space left under the text, so the two can never overlap */}
             <div className="relative min-h-[19rem] flex-1 sm:min-h-[21rem]">
-              <Image
+              <Image quality={PHOTO_QUALITY}
                 src="/images/hero-student.webp"
                 alt="Smiling young professional in a black blazer with arms crossed"
                 width={838}
