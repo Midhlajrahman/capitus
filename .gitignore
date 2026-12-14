@@ -2,3 +2,10 @@
 SEO_AUDIT_REPORT.pdf
 SEO_REAUDIT_REPORT.pdf
 SECURITY_AUDIT_REPORT.md
+
+# Python virtualenv on the server (inside the repository)
+venv/
+
+# every env file (settings and secrets), anywhere in the project: never in git
+.env*
+**/.env*

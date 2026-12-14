@@ -3,15 +3,11 @@
  *  - Each section has a cache tag. When content is saved in Django admin, the backend POSTs that tag to
  *    /api/revalidate and the next visitor gets the fresh content (see app/api/revalidate/route.ts).
  *  - cacheLife("content") (next.config.ts) is a safety net: content is re-checked hourly even without a webhook.
- *  - Live site: if the backend is down, every page keeps its last good version (see api.ts). The fallbacks below
- *    are for development, or when nothing has been entered in the admin yet.
- *  - Hero: if the backend is unreachable, the built-in default slide below is used.
- *  - Gallery: if the backend is unreachable or has no photos yet, the built-in sample photos are shown.
- *  - Instagram reels: the backend is the only source; with none active the section is hidden.
- *  - Testimonials: likewise, the built-in capitus.in reviews (content.ts) are shown until the backend has some.
+ *  - Live site: if the backend is down, every page keeps its last good version (see api.ts).
+ *  - Sections show only what is entered in the admin: hero banners, gallery ("Life at Capitus"), reviews
+ *    ("Voices of success"), Instagram reels and FAQs are each hidden while the admin has none active. No built-in
+ *    sample content is shown in their place.
  *  - Page SEO: the built-in titles and descriptions (seo.ts) are used only if the backend is unreachable.
- *  - FAQs: the built-in questions (content.ts) are shown only if the backend is unreachable; with none active
- *    in the admin, the FAQ section is hidden.
  *  - Blog: the backend is the only source (articles have their own pages); if it is unreachable the lists are
  *    empty and re-checked within minutes.
  *  - Courses: the backend is the only source. If it is unreachable the lists are empty and are re-checked
@@ -19,7 +15,7 @@
  */
 import { cacheLife, cacheTag } from "next/cache";
 import { apiGet, type ApiImage } from "./api";
-import { faqs as builtInFaqs, heroResults, photos, slot, strengths, testimonials as builtInTestimonials, type Photo, type Testimonial } from "./content";
+import { heroResults, slot, strengths, type Photo, type Testimonial } from "./content";
 import { mediaPath } from "./media";
 import { site } from "./site";
 
@@ -50,20 +46,6 @@ type HeroResponse = {
   mobile_image: ApiImage;
 }[];
 
-/** Used only if the backend is unreachable or has no active slides, so the page always has a hero. */
-const heroFallback: HeroSlide[] = [
-  {
-    id: 0,
-    badge: site.certification,
-    title: "Redefining success in global finance",
-    highlight: "",
-    description:
-      "CA, ACCA & CMA Coaching Institute in Calicut, Kerala, with practical learning in an advanced accounting lab.",
-    image: "/images/hero-study-group.webp",
-    mobileImage: null,
-  },
-];
-
 /** Active hero slides from Django admin, in display order. */
 export async function getHeroSlides(): Promise<HeroSlide[]> {
   "use cache";
@@ -71,7 +53,10 @@ export async function getHeroSlides(): Promise<HeroSlide[]> {
   cacheLife("content");
 
   const data = await apiGet<HeroResponse>("hero/");
-  if (!Array.isArray(data)) return heroFallback;
+  if (!Array.isArray(data)) {
+    cacheLife("minutes"); // backend unreachable: check again soon
+    return [];
+  }
   const slides = data
     .filter((s) => s.title?.trim())
     .map((s) => ({
@@ -83,7 +68,7 @@ export async function getHeroSlides(): Promise<HeroSlide[]> {
       image: s.background_image?.url ? mediaPath(s.background_image.url) : null,
       mobileImage: s.mobile_image?.url ? mediaPath(s.mobile_image.url) : null,
     }));
-  return slides.length > 0 ? slides : heroFallback;
+  return slides;
 }
 
 /** Active brochure URL from Django admin, with the current Capitus PDF as a fallback. */
@@ -153,7 +138,7 @@ export async function getGallery(): Promise<Photo[]> {
   const data = await apiGet<GalleryResponse>("gallery/");
   if (!Array.isArray(data)) {
     cacheLife("minutes"); // backend unreachable: check again soon
-    return photos.gallery;
+    return [];
   }
   const list: Photo[] = data
     .filter((g) => g.image?.url)
@@ -165,7 +150,7 @@ export async function getGallery(): Promise<Photo[]> {
       width: g.image!.width ?? undefined,
       height: g.image!.height ?? undefined,
     }));
-  return list.length > 0 ? list : photos.gallery;
+  return list;
 }
 
 // ---------------------------------------------------------------- testimonials
@@ -188,7 +173,7 @@ export async function getTestimonials(): Promise<Testimonial[]> {
   const data = await apiGet<TestimonialResponse>("testimonials/");
   if (!Array.isArray(data)) {
     cacheLife("minutes"); // backend unreachable: check again soon
-    return builtInTestimonials;
+    return [];
   }
   const list: Testimonial[] = data
     .filter((t) => t.name?.trim() && t.quote?.trim())
@@ -200,7 +185,7 @@ export async function getTestimonials(): Promise<Testimonial[]> {
       ...(t.rating ? { rating: t.rating } : {}),
       ...(t.photo ? { photo: mediaPath(t.photo) } : {}),
     }));
-  return list.length > 0 ? list : builtInTestimonials;
+  return list;
 }
 
 // ---------------------------------------------------------------- Instagram reels
@@ -253,7 +238,7 @@ export async function getFaqs(): Promise<Faq[]> {
   const data = await apiGet<{ id: number; question: string; answer: string }[]>("faqs/");
   if (!Array.isArray(data)) {
     cacheLife("minutes"); // backend unreachable: check again soon
-    return builtInFaqs;
+    return [];
   }
   return data
     .filter((f) => f.question?.trim() && f.answer?.trim())

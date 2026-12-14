@@ -16,8 +16,9 @@ import { HeroBackgrounds, HeroControls, HeroSliderProvider, HeroText } from "./H
  */
 export async function Hero() {
   const [slides, brochureUrl] = await Promise.all([getHeroSlides(), getBrochureUrl()]);
+  if (slides.length === 0) return null; // no active banner in the admin
   return (
-    <div className="mx-auto w-full sm:p-4">
+    <div className="mx-auto w-full sm:p-4" data-hero>
       <HeroSliderProvider count={slides.length}>
       <div className="anim-gate relative isolate flex min-h-[max(32rem,78svh)] flex-col sm:min-h-[40rem] overflow-hidden bg-brand-dark sm:rounded-[2rem] text-white lg:h-[calc(100svh-2rem)] lg:max-h-[56rem] lg:min-h-[44rem]">
         {/* background */}

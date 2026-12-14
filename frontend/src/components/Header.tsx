@@ -150,8 +150,14 @@ function HeaderBar({ pathname, courseMenu }: { pathname: string | null; courseMe
   }, []);
 
   // Inner pages have a light page header, so the bar is white (dark text) from the start; on the home page
-  // it is transparent over the hero photo until the visitor scrolls.
-  const solid = scrolled || pathname !== "/";
+  // it is transparent over the hero photo until the visitor scrolls (and white from the start if there is no hero).
+  const [noHero, setNoHero] = useState(false);
+  useEffect(() => {
+    // after render, so the server HTML and the first client render match
+    const id = requestAnimationFrame(() => setNoHero(!document.querySelector("[data-hero]")));
+    return () => cancelAnimationFrame(id);
+  }, [pathname]);
+  const solid = scrolled || pathname !== "/" || noHero;
 
   const ease = "duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
   const navItem = `rounded-inner px-5 py-2 text-[15px] font-medium transition ${ease} ${

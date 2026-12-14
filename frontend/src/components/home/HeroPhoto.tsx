@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getBrochureUrl, getHeroSlides, getResults } from "@/lib/cms";
+import { site } from "@/lib/site";
 import { ArrowRightIcon, DownloadIcon } from "../icons";
 import { Chamfer } from "../ui";
 import { CountUp } from "./CountUp";
@@ -17,8 +18,19 @@ import { HeroArrows, HeroSliderProvider } from "./HeroSlider";
  */
 export async function HeroPhoto() {
   const [slides, brochureUrl] = await Promise.all([getHeroSlides(), getBrochureUrl()]);
+  // No active banner in the admin: no hero. Keep room for the fixed header and the page's one h1 (for Google and
+  // screen readers); the header turns solid when it finds no [data-hero] on the page (Header.tsx).
+  if (slides.length === 0) {
+    return (
+      <div id="main-content" className="h-[5.25rem] lg:h-[6rem]">
+        <h1 className="sr-only">
+          {site.name}: {site.tagline}
+        </h1>
+      </div>
+    );
+  }
   return (
-    <div className="mx-auto w-full sm:p-4">
+    <div className="mx-auto w-full sm:p-4" data-hero>
       <HeroSliderProvider count={slides.length}>
       <HeroStage className="anim-gate relative isolate flex min-h-[44rem] flex-col justify-end overflow-hidden bg-[#0c0c0e] text-white sm:min-h-[56rem] sm:rounded-[2rem] lg:h-[calc(100svh-2rem)] lg:max-h-[57rem] lg:min-h-[40rem] lg:rounded-br-none">
         {/* phones and tablets: the photo fills the upper part only, so the people stay above the text instead of behind it */}
