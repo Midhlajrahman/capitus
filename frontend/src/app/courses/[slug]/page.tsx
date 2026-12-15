@@ -25,6 +25,7 @@ import {
 import { getStrengths,
   courseTypes,
   getCourse,
+  getContact,
   getCourses,
   type Course,
   type CourseDetail,
@@ -517,7 +518,8 @@ function ModuleList({ modules }: { modules: CourseDetail["modules"] }) {
 }
 
 /** Phones: a one-line call / WhatsApp prompt after the introduction (the form is further down). */
-function QuickContact({ course }: { course: CourseDetail }) {
+async function QuickContact({ course }: { course: CourseDetail }) {
+  const contact = await getContact();
   return (
     <div className="mt-7 flex flex-wrap items-center justify-between gap-3 rounded-card border border-line px-4 py-3 lg:hidden">
       <p className="text-sm font-medium text-ink">
@@ -525,13 +527,14 @@ function QuickContact({ course }: { course: CourseDetail }) {
       </p>
       <div className="flex gap-2">
         <a
-          href={`tel:${site.phone.tel}`}
+          href={`tel:${contact.phone.tel}`}
           className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-2 text-sm font-semibold text-white"
         >
           <PhoneIcon className="h-4 w-4" /> Call
         </a>
         <a
           href={whatsappHref(
+            contact,
             `Hi Capitus, I'd like to know more about ${course.title}.`,
           )}
           target="_blank"
@@ -545,7 +548,8 @@ function QuickContact({ course }: { course: CourseDetail }) {
   );
 }
 
-function EnquiryCard({ course }: { course: CourseDetail }) {
+async function EnquiryCard({ course }: { course: CourseDetail }) {
+  const contact = await getContact();
   return (
     <div
       id="enquire"
@@ -564,14 +568,14 @@ function EnquiryCard({ course }: { course: CourseDetail }) {
         <p className="text-center text-xs font-medium text-muted">Prefer to talk? Reach us directly</p>
         <div className="mt-3 grid grid-cols-2 gap-2">
           <a
-            href={`tel:${site.phone.tel}`}
-            aria-label={`Call ${site.phone.display}`}
+            href={`tel:${contact.phone.tel}`}
+            aria-label={`Call ${contact.phone.display}`}
             className="inline-flex items-center justify-center gap-2 rounded-lg border border-line px-3 py-2.5 text-sm font-semibold text-ink transition hover:border-brand/40 hover:bg-surface"
           >
             <PhoneIcon className="h-4 w-4 text-secondary" /> Call us
           </a>
           <a
-            href={whatsappHref(`Hi Capitus, I'd like to know more about ${course.title}.`)}
+            href={whatsappHref(contact, `Hi Capitus, I'd like to know more about ${course.title}.`)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 rounded-lg border border-line px-3 py-2.5 text-sm font-semibold text-ink transition hover:border-[#25d366]/50 hover:bg-[#25d366]/5"

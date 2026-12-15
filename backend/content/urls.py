@@ -16,9 +16,11 @@ from .views import (
     InstagramReelList,
     TeamMemberList,
     PlacementList,
+    SiteSettingsDetail,
 )
 
 urlpatterns = [
+    path("settings/", SiteSettingsDetail.as_view(), name="settings"),
     path("hero/", HeroBannerList.as_view(), name="hero"),
     path("brochure/", BrochureDetail.as_view(), name="brochure"),
     path("results/", ResultsDetail.as_view(), name="results"),

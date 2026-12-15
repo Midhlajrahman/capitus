@@ -18,6 +18,7 @@ from .models import (
     Placement,
     TeamMember,
     Results,
+    SiteSettings,
     Testimonial,
 )
 
@@ -43,6 +44,28 @@ class BrochureSerializer(serializers.ModelSerializer):
             return None
         request = self.context.get("request")
         return request.build_absolute_uri(url) if request and url.startswith("/") else url
+
+
+class SiteSettingsSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = SiteSettings
+        fields = (
+            "phone",
+            "whatsapp",
+            "whatsapp_message",
+            "email",
+            "address",
+            "city",
+            "state",
+            "postal_code",
+            "short_address",
+            "map_url",
+            "opening_hours",
+            "instagram",
+            "facebook",
+            "linkedin",
+            "youtube",
+        )
 
 
 class ResultsSerializer(serializers.ModelSerializer):

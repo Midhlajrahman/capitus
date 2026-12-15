@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
 import { ArrowRightIcon, AwardIcon, BriefcaseIcon, ChevronDownIcon, PhoneIcon } from "./icons";
+import { useContact } from "./ContactProvider";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 
@@ -50,6 +51,7 @@ function HeaderWithPath({ courseMenu }: { courseMenu: CourseMenu }) {
 const releaseFocus = () => (document.activeElement as HTMLElement | null)?.blur();
 
 function CoursesDropdown({ menu }: { menu: CourseMenu }) {
+  const contact = useContact();
   const icons = [AwardIcon, BriefcaseIcon];
 
   return (
@@ -111,9 +113,9 @@ function CoursesDropdown({ menu }: { menu: CourseMenu }) {
 
         <div className="flex items-center justify-between gap-4 border-t border-line bg-surface px-5 py-3 text-sm">
           <span className="text-muted">Need help choosing a course?</span>
-          <a href={`tel:${site.phone.tel}`} className="inline-flex items-center gap-2 text-muted transition hover:text-ink">
+          <a href={`tel:${contact.phone.tel}`} className="inline-flex items-center gap-2 text-muted transition hover:text-ink">
             <PhoneIcon className="h-3.5 w-3.5 text-secondary" />
-            Call <span className="font-semibold text-ink">{site.phone.display}</span>
+            Call <span className="font-semibold text-ink">{contact.phone.display}</span>
           </a>
         </div>
       </div>
@@ -122,6 +124,7 @@ function CoursesDropdown({ menu }: { menu: CourseMenu }) {
 }
 
 function HeaderBar({ pathname, courseMenu }: { pathname: string | null; courseMenu: CourseMenu }) {
+  const contact = useContact();
   const isActive = (href: string) =>
     pathname !== null && (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
   const [scrolled, setScrolled] = useState(false);
@@ -235,7 +238,7 @@ function HeaderBar({ pathname, courseMenu }: { pathname: string | null; courseMe
           <div className="flex items-center justify-end gap-2 sm:gap-4">
             {/* phone link fades/slides in once morphed (wide screens) */}
             <a
-              href={`tel:${site.phone.tel}`}
+              href={`tel:${contact.phone.tel}`}
               tabIndex={solid ? undefined : -1}
               aria-hidden={!solid}
               className={`hidden items-center gap-2.5 overflow-hidden text-sm text-ink transition-all hover:text-secondary xl:inline-flex ${ease} ${
@@ -247,7 +250,7 @@ function HeaderBar({ pathname, courseMenu }: { pathname: string | null; courseMe
               </span>
               <span className="whitespace-nowrap leading-tight">
                 <span className="block text-[11px] text-muted">Call us</span>
-                <span className="block font-semibold">{site.phone.display}</span>
+                <span className="block font-semibold">{contact.phone.display}</span>
               </span>
             </a>
 

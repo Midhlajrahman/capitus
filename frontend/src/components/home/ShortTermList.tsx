@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { Course, CourseIcon } from "@/lib/cms";
-import { site } from "@/lib/site";
+import { useContact } from "../ContactProvider";
 import { SectionHead } from "../SectionHead";
 import { ArrowRightIcon, BookIcon, BriefcaseIcon, CalculatorIcon, ChartIcon, FileIcon, GlobeIcon, PhoneIcon } from "../icons";
 
@@ -42,6 +42,7 @@ export function ShortTermList({ courses, categories }: { courses: Course[]; cate
 
 /** Category filter pills + short-term course cards (with the counsellor card at the end). */
 export function ShortTermGrid({ courses, categories }: { courses: Course[]; categories: string[] }) {
+  const contact = useContact();
   const filters = ["All", ...categories];
   const [filter, setFilter] = useState("All");
   const active = filters.includes(filter) ? filter : "All";
@@ -133,8 +134,8 @@ export function ShortTermGrid({ courses, categories }: { courses: Course[]; cate
               </span>
             </Link>
             <a
-              href={`tel:${site.phone.tel}`}
-              aria-label={`Call ${site.phone.display}`}
+              href={`tel:${contact.phone.tel}`}
+              aria-label={`Call ${contact.phone.display}`}
               className="grid h-10 w-10 place-items-center rounded-inner ring-1 ring-white/30 transition hover:bg-white/10"
             >
               <PhoneIcon className="h-4 w-4" />

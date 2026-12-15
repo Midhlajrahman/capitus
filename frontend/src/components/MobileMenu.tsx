@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { site, whatsappHref } from "@/lib/site";
+import { whatsappHref } from "@/lib/site";
+import { useContact } from "./ContactProvider";
 import type { CourseMenu } from "./Header";
 import { ArrowRightIcon, MenuIcon, PhoneIcon, PlusIcon, WhatsAppIcon } from "./icons";
 import { Logo } from "./Logo";
@@ -26,6 +27,7 @@ export function MobileMenu({
   isActive: (href: string) => boolean;
   buttonClass: string;
 }) {
+  const contact = useContact();
   const panel = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const close = () => panel.current?.close();
@@ -127,13 +129,13 @@ export function MobileMenu({
             <p className="text-sm text-muted">Need help choosing a course?</p>
             <div className="mt-3 grid grid-cols-2 gap-2.5">
               <a
-                href={`tel:${site.phone.tel}`}
+                href={`tel:${contact.phone.tel}`}
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-inner bg-brand px-3 text-sm font-semibold text-white transition hover:bg-secondary"
               >
                 <PhoneIcon className="h-4 w-4" /> Call us
               </a>
               <a
-                href={whatsappHref()}
+                href={whatsappHref(contact)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-inner px-3 text-sm font-semibold ring-1 ring-line transition hover:bg-surface"

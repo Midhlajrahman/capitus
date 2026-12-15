@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getCourses } from "@/lib/cms";
+import { getContact, getCourses } from "@/lib/cms";
 import { fullAddress, site, whatsappHref } from "@/lib/site";
 import { Eyebrow } from "./Eyebrow";
 import { ArrowRightIcon, ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "./icons";
@@ -9,9 +9,6 @@ async function copyrightYear() {
   "use cache";
   return new Date().getFullYear();
 }
-
-/** Values still in [BRACKETS] are unfilled placeholders (see site.ts) and must never be shown. */
-const isSet = (v: string) => !v.startsWith("[");
 
 const explore = [
   { label: "About Us", href: "/about" },
@@ -47,6 +44,7 @@ function ContactItem({ icon, label, children }: { icon: React.ReactNode; label: 
 
 /** Site footer — also the page's contact section (#contact): CTA band, link columns, NAP, wordmark, legal bar. */
 export async function Footer() {
+  const contact = await getContact();
   const year = await copyrightYear();
   const { professional, shortTerm } = await getCourses();
   return (
@@ -65,18 +63,18 @@ export async function Footer() {
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
             <a
-              href={`tel:${site.phone.tel}`}
+              href={`tel:${contact.phone.tel}`}
               className="group inline-flex items-center justify-between gap-4 cut bg-accent py-3.5 px-6 font-semibold text-brand-dark transition hover:bg-accent-dark glass-btn"
             >
               <span className="flex items-center gap-2">
-                <PhoneIcon className="h-4 w-4" /> {site.phone.display}
+                <PhoneIcon className="h-4 w-4" /> {contact.phone.display}
               </span>
               <span aria-hidden className="grid place-items-center transition group-hover:translate-x-0.5">
                 <ArrowRightIcon className="h-4 w-4" />
               </span>
             </a>
             <a
-              href={whatsappHref()}
+              href={whatsappHref(contact)}
               target="_blank"
               rel="noopener noreferrer"
               className="cut inline-flex items-center justify-center gap-2 bg-white/10 px-6 py-3.5 font-semibold text-white transition hover:bg-white hover:text-ink glass-btn"
@@ -98,9 +96,9 @@ export async function Footer() {
             <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/[0.07] px-3.5 py-1.5 text-xs font-medium text-white ring-1 ring-white/15">
               <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" /> {site.certification}
             </p>
-            {site.social.length > 0 && (
+            {contact.social.length > 0 && (
               <ul className="mt-5 flex flex-wrap gap-2" aria-label="Social media">
-                {site.social.map((s) => (
+                {contact.social.map((s) => (
                   <li key={s.url}>
                     <a
                       href={s.url}
@@ -155,31 +153,31 @@ export async function Footer() {
             <address className="mt-4 space-y-3 not-italic">
               <ContactItem icon={<PinIcon className="h-4 w-4" />} label="Address">
                 <span className="block font-semibold text-white">{site.name}</span>
-                {fullAddress()}
-                {isSet(site.mapUrl) && (
+                {fullAddress(contact)}
+                {contact.mapUrl && (
                   <a
-                    href={site.mapUrl}
+                    href={contact.mapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-1 inline-flex items-center gap-1 font-semibold text-accent hover:underline"
+                    className="mt-1 flex w-fit items-center gap-1 font-semibold text-accent hover:underline"
                   >
                     Get directions <ArrowRightIcon className="h-3.5 w-3.5" />
                   </a>
                 )}
               </ContactItem>
               <ContactItem icon={<PhoneIcon className="h-4 w-4" />} label="Phone">
-                <a href={`tel:${site.phone.tel}`} className="font-semibold text-white hover:text-accent">
-                  {site.phone.display}
+                <a href={`tel:${contact.phone.tel}`} className="font-semibold text-white hover:text-accent">
+                  {contact.phone.display}
                 </a>
               </ContactItem>
               <ContactItem icon={<MailIcon className="h-4 w-4" />} label="Email">
-                <a href={`mailto:${site.email}`} className="hover:text-accent">
-                  {site.email}
+                <a href={`mailto:${contact.email}`} className="hover:text-accent">
+                  {contact.email}
                 </a>
               </ContactItem>
-              {isSet(site.openingHours) && (
+              {contact.openingHours && (
                 <ContactItem icon={<ClockIcon className="h-4 w-4" />} label="Hours">
-                  {site.openingHours}
+                  {contact.openingHours}
                 </ContactItem>
               )}
             </address>

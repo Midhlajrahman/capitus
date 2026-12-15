@@ -1,5 +1,6 @@
 from django.contrib import admin
 from django.db.models import Count
+from django.shortcuts import redirect
 from django.utils.html import format_html
 
 from .models import (
@@ -18,6 +19,7 @@ from .models import (
     PageSeo,
     TeamMember,
     Placement,
+    SiteSettings,
     Results,
     Testimonial,
 )
@@ -37,6 +39,44 @@ class BrochureAdmin(admin.ModelAdmin):
 
     def has_delete_permission(self, request, obj=None):
         return False
+
+
+@admin.register(SiteSettings)
+class SiteSettingsAdmin(admin.ModelAdmin):
+    """Contact details and social links of the whole website. One record: the menu opens its form directly."""
+
+    fieldsets = (
+        (
+            "Phone, WhatsApp and email",
+            {
+                "fields": ("phone", "whatsapp", "whatsapp_message", "email"),
+                "description": "Shown in the header, footer, contact page and every call / WhatsApp button. "
+                "The website updates by itself after you save.",
+            },
+        ),
+        (
+            "Address",
+            {"fields": ("address", "city", "state", "postal_code", "short_address", "map_url", "opening_hours")},
+        ),
+        ("Social media", {"fields": ("instagram", "facebook", "linkedin", "youtube")}),
+    )
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        field = super().formfield_for_dbfield(db_field, request, **kwargs)
+        if db_field.name in ("address", "whatsapp_message"):
+            field.widget.attrs["style"] = "width: min(100%, 46rem)"  # long text: show all of it
+        return field
+
+    def has_add_permission(self, request):
+        return not SiteSettings.objects.exists()
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def changelist_view(self, request, extra_context=None):
+        if self.has_view_or_change_permission(request) and SiteSettings.objects.filter(pk=1).exists():
+            return redirect("admin:content_sitesettings_change", 1)
+        return super().changelist_view(request, extra_context)
 
 
 @admin.register(Results)

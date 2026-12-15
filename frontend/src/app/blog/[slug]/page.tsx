@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageBanner } from "@/components/PageBanner";
 import { ArticleBody } from "@/components/blog/ArticleBody";
 import { ArrowRightIcon, ClockIcon, PhoneIcon, WhatsAppIcon } from "@/components/icons";
-import { formatDate, getBlogPost, getBlogPosts, getCourses, type BlogPost } from "@/lib/cms";
+import { formatDate, getBlogPost, getBlogPosts, getContact, getCourses, type BlogPost } from "@/lib/cms";
 import { blogPostingJsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 import { mentionedCourses, relatedPosts } from "@/lib/related";
 import { shareImages } from "@/lib/seo";
@@ -65,7 +65,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
   const post = slug === PLACEHOLDER ? null : await getBlogPost(slug);
   if (!post) notFound();
 
-  const [posts, { professional }] = await Promise.all([getBlogPosts(), getCourses()]);
+  const [posts, { professional }, contact] = await Promise.all([getBlogPosts(), getCourses(), getContact()]);
   const more = relatedPosts(post, posts);
   const courses = mentionedCourses(post, professional);
   const date = formatDate(post.publishedAt);
@@ -122,13 +122,13 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
               </p>
               <div className="mt-5 grid grid-cols-2 gap-2.5">
                 <a
-                  href={`tel:${site.phone.tel}`}
+                  href={`tel:${contact.phone.tel}`}
                   className="inline-flex items-center justify-center gap-2 rounded-inner bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-secondary"
                 >
                   <PhoneIcon className="h-4 w-4" /> Call us
                 </a>
                 <a
-                  href={whatsappHref()}
+                  href={whatsappHref(contact)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-inner border border-line px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-[#25d366]"

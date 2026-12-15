@@ -635,3 +635,57 @@ class PlacementApiTests(TestCase):
         from .models import PageSeo
 
         self.assertTrue(PageSeo.objects.filter(page="placements").exists())
+
+
+@override_settings(MEDIA_ROOT=MEDIA, FRONTEND_REVALIDATE_URL="", REVALIDATE_SECRET="")
+class SiteSettingsTests(TestCase):
+    def test_seeded_and_served(self):
+        data = self.client.get("/api/v1/settings/").json()
+        self.assertEqual(data["phone"], "+91 940-004-7567")
+        self.assertEqual(data["email"], "info@capitus.in")
+        self.assertEqual(data["postal_code"], "673004")
+
+    def test_seeded_values_are_valid(self):
+        from .models import SiteSettings
+
+        SiteSettings.objects.get(pk=1).full_clean()
+
+    def test_stays_one_record(self):
+        from .models import SiteSettings
+
+        s = SiteSettings.objects.get(pk=1)
+        s.pk, s.email = None, "new@capitus.in"
+        s.save()
+        self.assertEqual(SiteSettings.objects.get().email, "new@capitus.in")
+
+    def test_bad_phone_and_social_links_are_rejected(self):
+        from .models import SiteSettings
+
+        for field, value in (
+            ("phone", "9400047567"),
+            ("whatsapp", "+91 12"),
+            ("instagram", "https://example.com/instagram.com/"),
+            ("youtube", "https://notyoutube.com/x"),
+        ):
+            s = SiteSettings.objects.get(pk=1)
+            setattr(s, field, value)
+            with self.assertRaises(ValidationError) as e:
+                s.full_clean()
+            self.assertEqual(list(e.exception.message_dict), [field])
+
+    @override_settings(FRONTEND_REVALIDATE_URL="http://frontend/api/revalidate", REVALIDATE_SECRET="s3cret")
+    def test_saving_refreshes_the_website(self):
+        from unittest.mock import patch
+
+        from .models import SiteSettings
+
+        with patch("content.signals.revalidate") as revalidate, self.captureOnCommitCallbacks(execute=True):
+            SiteSettings.objects.get(pk=1).save()
+        revalidate.assert_called_once_with(("settings",))
+
+    def test_admin_menu_opens_the_form(self):
+        from django.contrib.auth import get_user_model
+
+        self.client.force_login(get_user_model().objects.create_superuser("admin", "a@example.com", "x"))
+        res = self.client.get("/admin/content/sitesettings/")
+        self.assertRedirects(res, "/admin/content/sitesettings/1/change/")

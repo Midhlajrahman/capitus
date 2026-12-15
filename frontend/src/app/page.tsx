@@ -10,13 +10,14 @@ import { ShortTerm } from "@/components/home/ShortTerm";
 import { Steps } from "@/components/home/Steps";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { WhyChoose } from "@/components/home/WhyChoose";
+import { getContact } from "@/lib/cms";
 import { organizationJsonLd, serializeJsonLd, websiteJsonLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/seo";
 
 export const generateMetadata = () => pageMetadata("home");
 
-export default function HomePage() {
-  const jsonLd = [organizationJsonLd(), websiteJsonLd()];
+export default async function HomePage() {
+  const jsonLd = [organizationJsonLd(await getContact()), websiteJsonLd()];
   return (
     <>
       {jsonLd.map((data, i) => (

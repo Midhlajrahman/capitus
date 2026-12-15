@@ -4,23 +4,25 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageBanner } from "@/components/PageBanner";
 import { Faq } from "@/components/home/Faq";
 import { ArrowRightIcon, ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/icons";
-import { getCourses } from "@/lib/cms";
+import { getContact, getCourses } from "@/lib/cms";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/seo";
-import { fullAddress, site, whatsappHref } from "@/lib/site";
+import { fullAddress, site, whatsappHref, type Contact } from "@/lib/site";
 
 export const generateMetadata = () => pageMetadata("contact");
 
-const isSet = (v: string) => !v.startsWith("[");
-const mapsQuery = encodeURIComponent(`${site.name}, ${fullAddress()}`);
-const directionsUrl = isSet(site.mapUrl) ? site.mapUrl : `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
+/** Text Google Maps searches for, and the "Get directions" link (the one from Site settings, if given). */
+function maps(contact: Contact) {
+  const query = encodeURIComponent(`${site.name}, ${fullAddress(contact)}`);
+  return { query, directionsUrl: contact.mapUrl || `https://www.google.com/maps/search/?api=1&query=${query}` };
+}
 
-const channels = [
+const channels = (contact: Contact) => [
   {
     label: "Call us",
-    value: site.phone.display,
+    value: contact.phone.display,
     note: "Speak to a counsellor",
-    href: `tel:${site.phone.tel}`,
+    href: `tel:${contact.phone.tel}`,
     icon: PhoneIcon,
     tone: "bg-brand text-white",
   },
@@ -28,24 +30,24 @@ const channels = [
     label: "WhatsApp",
     value: "Chat with our team",
     note: "Quick questions & details",
-    href: whatsappHref(),
+    href: whatsappHref(contact),
     external: true,
     icon: WhatsAppIcon,
     tone: "bg-[#25d366] text-white",
   },
   {
     label: "Email",
-    value: site.email,
+    value: contact.email,
     note: "We’ll reply by email",
-    href: `mailto:${site.email}`,
+    href: `mailto:${contact.email}`,
     icon: MailIcon,
     tone: "bg-secondary text-white",
   },
   {
     label: "Visit us",
-    value: "Stadium Junction, Kozhikode",
+    value: contact.address.short,
     note: "Get directions",
-    href: directionsUrl,
+    href: maps(contact).directionsUrl,
     external: true,
     icon: PinIcon,
     tone: "bg-accent text-brand-dark",
@@ -60,6 +62,7 @@ const nextSteps = [
 
 /** General enquiry form; the course list comes from the admin (active courses only). */
 async function Enquiry() {
+  const contact = await getContact();
   const { professional, shortTerm } = await getCourses();
   const pick = (list: typeof professional) => list.map((c) => ({ slug: c.slug, title: c.title }));
   const courses = [
@@ -97,8 +100,8 @@ async function Enquiry() {
 
           <p className="mt-8 max-w-md border-t border-line pt-5 text-sm text-muted">
             Prefer to talk now? Call{" "}
-            <a href={`tel:${site.phone.tel}`} className="font-semibold text-ink underline-offset-4 hover:text-secondary hover:underline">
-              {site.phone.display}
+            <a href={`tel:${contact.phone.tel}`} className="font-semibold text-ink underline-offset-4 hover:text-secondary hover:underline">
+              {contact.phone.display}
             </a>
             .
           </p>
@@ -123,7 +126,9 @@ async function Enquiry() {
   );
 }
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const contact = await getContact();
+  const { query: mapsQuery, directionsUrl } = maps(contact);
   return (
     <>
       <JsonLd data={[breadcrumbJsonLd([{ name: "Contact Us", path: "/contact" }])]} />
@@ -141,7 +146,7 @@ export default function ContactPage() {
             Ways to reach us
           </h2>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-            {channels.map((c) => (
+            {channels(contact).map((c) => (
               <li key={c.label}>
                 <a
                   href={c.href}
@@ -183,7 +188,7 @@ export default function ContactPage() {
                 </span>
                 <span className="text-sm leading-relaxed text-muted">
                   <span className="block font-semibold text-ink">{site.name}</span>
-                  {fullAddress()}
+                  {fullAddress(contact)}
                 </span>
               </p>
               <p className="flex gap-4">
@@ -192,19 +197,19 @@ export default function ContactPage() {
                 </span>
                 <span className="text-sm leading-relaxed text-muted">
                   <span className="block font-semibold text-ink">Phone</span>
-                  <a href={`tel:${site.phone.tel}`} className="hover:text-secondary">
-                    {site.phone.display}
+                  <a href={`tel:${contact.phone.tel}`} className="hover:text-secondary">
+                    {contact.phone.display}
                   </a>
                 </span>
               </p>
-              {isSet(site.openingHours) && (
+              {contact.openingHours && (
                 <p className="flex gap-4">
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-inner bg-white text-secondary ring-1 ring-line">
                     <ClockIcon className="h-5 w-5" />
                   </span>
                   <span className="text-sm leading-relaxed text-muted">
                     <span className="block font-semibold text-ink">Hours</span>
-                    {site.openingHours}
+                    {contact.openingHours}
                   </span>
                 </p>
               )}

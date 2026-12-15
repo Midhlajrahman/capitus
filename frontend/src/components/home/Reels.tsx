@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { preconnect } from "react-dom";
 import type { Reel } from "@/lib/cms";
-import { site } from "@/lib/site";
+import { useContact } from "../ContactProvider";
 import { SectionHead } from "../SectionHead";
 import { ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon, InstagramIcon, PlayIcon, PlusIcon } from "../icons";
 import { PHOTO_QUALITY } from "@/lib/images";
@@ -46,7 +46,6 @@ function ReelCard({ r }: { r: Reel }) {
 }
 
 const CARD_SIZES = "(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 62vw";
-const INSTAGRAM = site.social.find((s) => s.name === "Instagram")?.url ?? "https://www.instagram.com/";
 
 /**
  * "Reels" from the Capitus Instagram account: a row of tall cover cards that scrolls by itself (one card every few
@@ -63,6 +62,9 @@ const INSTAGRAM = site.social.find((s) => s.name === "Instagram")?.url ?? "https
  * Reels come from Django admin (Instagram reels): link + cover; see ReelsSection.tsx.
  */
 export function Reels({ reels }: { reels: Reel[] }) {
+  // the profile link from Site settings; its name is the "Follow" label
+  const instagram = useContact().social.find((s) => s.name === "Instagram")?.url;
+  const handle = instagram?.match(/instagram\.com\/([\w.]+)/)?.[1];
   const section = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState<Reel | null>(null);
@@ -241,7 +243,7 @@ export function Reels({ reels }: { reels: Reel[] }) {
             </>
           }
           description="Classes, events and student moments from our Instagram. Tap a reel to watch it here."
-          action={{ href: INSTAGRAM, label: "Follow @capitus_hub_", shortLabel: "Follow" }}
+          action={instagram ? { href: instagram, label: handle ? `Follow @${handle}` : "Follow us", shortLabel: "Follow" } : undefined}
         />
 
         <div

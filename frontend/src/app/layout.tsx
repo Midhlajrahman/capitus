@@ -3,7 +3,8 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { StickyContact } from "@/components/StickyContact";
 import { Header, type CourseMenu } from "@/components/Header";
-import { courseTypes, getCourses } from "@/lib/cms";
+import { courseTypes, getContact, getCourses } from "@/lib/cms";
+import { ContactProvider } from "@/components/ContactProvider";
 import { Analytics } from "@/components/Analytics";
 import { PageLoader } from "@/components/PageLoader";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
@@ -53,7 +54,7 @@ async function courseMenu(): Promise<CourseMenu> {
 }
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const menu = await courseMenu();
+  const [menu, contact] = await Promise.all([courseMenu(), getContact()]);
   return (
     // suppressHydrationWarning: browser extensions (e.g. GitMind, Grammarly, dark-mode tools) add attributes
     // to <html> before React loads. This only silences attribute diffs on this one element, not its children.
@@ -71,10 +72,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Header courseMenu={menu} />
-        <main className="flex-1">
-          {children}
-        </main>
+        <ContactProvider value={contact}>
+          <Header courseMenu={menu} />
+          <main className="flex-1">{children}</main>
+        </ContactProvider>
         <Footer />
         <StickyContact />
         <RevealOnScroll />

@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { Eyebrow } from "../Eyebrow";
 import { sectionTitle } from "../SectionHead";
-import { getFaqs } from "@/lib/cms";
+import { getContact, getFaqs } from "@/lib/cms";
 import { faqJsonLd, serializeJsonLd } from "@/lib/jsonld";
-import { site, whatsappHref } from "@/lib/site";
+import { whatsappHref } from "@/lib/site";
 import { MailIcon, PhoneIcon, PlusIcon, WhatsAppIcon } from "../icons";
 import { PHOTO_QUALITY } from "@/lib/images";
 
@@ -17,6 +17,7 @@ import { PHOTO_QUALITY } from "@/lib/images";
 export async function Faq({ jsonLd = false }: { jsonLd?: boolean } = {}) {
   const faqs = await getFaqs();
   if (faqs.length === 0) return null;
+  const contact = await getContact();
   return (
     <section id="faq" aria-labelledby="faq-title" className="glass-stage pb-12 sm:pb-16 lg:pb-20">
       {jsonLd && (
@@ -65,13 +66,13 @@ export async function Faq({ jsonLd = false }: { jsonLd?: boolean } = {}) {
 
             <div className="relative mt-6 flex max-w-[55%] flex-col gap-2.5 sm:max-w-[15rem]">
               <a
-                href={`tel:${site.phone.tel}`}
+                href={`tel:${contact.phone.tel}`}
                 className="cut inline-flex flex-1 items-center justify-center gap-2 bg-brand px-4 py-3 text-sm font-semibold text-white transition hover:bg-secondary glass-btn"
               >
                 <PhoneIcon className="h-4 w-4" /> Call us
               </a>
               <a
-                href={whatsappHref()}
+                href={whatsappHref(contact)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="cut inline-flex flex-1 items-center justify-center gap-2 bg-surface px-4 py-3 text-sm font-semibold text-ink transition hover:ring-[#25d366]"
@@ -81,11 +82,11 @@ export async function Faq({ jsonLd = false }: { jsonLd?: boolean } = {}) {
             </div>
 
             <div className="relative mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4 text-sm">
-              <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 text-muted hover:text-ink">
-                <MailIcon className="h-4 w-4 text-secondary" /> {site.email}
+              <a href={`mailto:${contact.email}`} className="inline-flex items-center gap-2 text-muted hover:text-ink">
+                <MailIcon className="h-4 w-4 text-secondary" /> {contact.email}
               </a>
-              <a href={`tel:${site.phone.tel}`} className="inline-flex items-center gap-2 font-semibold text-ink hover:text-secondary">
-                <PhoneIcon className="h-4 w-4 text-secondary" /> {site.phone.display}
+              <a href={`tel:${contact.phone.tel}`} className="inline-flex items-center gap-2 font-semibold text-ink hover:text-secondary">
+                <PhoneIcon className="h-4 w-4 text-secondary" /> {contact.phone.display}
               </a>
             </div>
           </div>

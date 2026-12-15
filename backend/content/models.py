@@ -90,6 +90,95 @@ class HeroBanner(BaseModel):
         return f"{self.title} {self.highlight}".strip()
 
 
+def validate_phone(value: str) -> None:
+    """A number people can call from anywhere: "+", country code, 8 to 15 digits (spaces and hyphens allowed)."""
+    if not re.fullmatch(r"\+[\d\s\-()]+", value) or not 8 <= len(re.sub(r"\D", "", value)) <= 15:
+        raise ValidationError("Enter the number with the country code, e.g. +91 940-004-7567.")
+
+
+class SiteSettings(BaseModel):
+    """The contact details and social links shown all over the website (one record for the whole site): header, footer,
+    contact page, call / WhatsApp buttons, and the business details Google reads."""
+
+    revalidate_tags = ("settings",)
+
+    phone = models.CharField(
+        "phone number",
+        max_length=30,
+        validators=[validate_phone],
+        help_text="With the country code, written as it should appear, e.g. +91 940-004-7567. Used by every “Call” button.",
+    )
+    whatsapp = models.CharField(
+        "WhatsApp number",
+        max_length=30,
+        validators=[validate_phone],
+        help_text="With the country code, e.g. +91 940-004-7567. Used by every WhatsApp button.",
+    )
+    whatsapp_message = models.CharField(
+        "WhatsApp message",
+        max_length=200,
+        blank=True,
+        help_text="Already typed in when a visitor opens the chat. They can change it before sending.",
+    )
+    email = models.EmailField()
+
+    address = models.CharField(
+        max_length=250,
+        help_text="Building, street and area, without the city. Keep it the same as on your Google Business Profile.",
+    )
+    city = models.CharField(max_length=60, help_text="“Kozhikode” is shown as “Kozhikode (Calicut)”.")
+    state = models.CharField(max_length=60)
+    postal_code = models.CharField("PIN code", max_length=12)
+    short_address = models.CharField(
+        max_length=60, help_text="Short version for the “Visit us” card on the contact page, e.g. “Stadium Junction, Kozhikode”."
+    )
+    map_url = models.URLField(
+        "Google Maps link",
+        max_length=500,
+        blank=True,
+        help_text="Optional: in Google Maps open your business → Share → Copy link. Used by “Get directions”. "
+        "Empty = Google searches for the address above.",
+    )
+    opening_hours = models.CharField(
+        max_length=120, blank=True, help_text="Optional, e.g. “Mon–Sat, 9:00 AM – 6:00 PM”. Empty = not shown."
+    )
+
+    instagram = models.URLField(blank=True, help_text="Profile link. Empty = not shown (the same for the others).")
+    facebook = models.URLField(blank=True)
+    linkedin = models.URLField("LinkedIn", blank=True)
+    youtube = models.URLField("YouTube", blank=True)
+
+    #: Social link field → the website its link must belong to.
+    SOCIAL_DOMAINS = {
+        "instagram": "instagram.com",
+        "facebook": "facebook.com",
+        "linkedin": "linkedin.com",
+        "youtube": "youtube.com",
+    }
+
+    class Meta:
+        verbose_name = "Site settings"
+        verbose_name_plural = "Site settings"
+
+    def clean(self):
+        super().clean()
+        errors = {}
+        for field, domain in self.SOCIAL_DOMAINS.items():
+            url = getattr(self, field)
+            if url and not re.match(rf"https?://([a-z0-9-]+\.)*{re.escape(domain)}/", url, re.IGNORECASE):
+                errors[field] = f"Paste a {domain} link, starting with https://."
+        if errors:
+            raise ValidationError(errors)
+
+    def save(self, *args, **kwargs):
+        # This is a site-wide singleton, edited in place from the admin.
+        self.pk = 1
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return "Site settings"
+
+
 class Brochure(BaseModel):
     """The single brochure linked from the home page hero."""
 

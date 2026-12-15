@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getCourses, getResults } from "@/lib/cms";
+import { getContact, getCourses, getResults } from "@/lib/cms";
 import { aboutCopy, heroStats, photos } from "@/lib/content";
 import { site } from "@/lib/site";
 import { Eyebrow } from "../Eyebrow";
@@ -28,6 +28,7 @@ const keyFigures = ({ students, success }: Awaited<ReturnType<typeof getResults>
  *  3. key figures — slim bar, four in a row
  */
 export async function About() {
+  const contact = await getContact();
   const [main] = photos.intro;
   const [{ professional, shortTerm }, results] = await Promise.all([getCourses(), getResults()]);
   const figures = keyFigures(results);
@@ -116,14 +117,14 @@ export async function About() {
                   <ArrowRightIcon className="h-4 w-4" />
                 </span>
               </Link>
-              <a href={`tel:${site.phone.tel}`} className="group flex items-center gap-3">
+              <a href={`tel:${contact.phone.tel}`} className="group flex items-center gap-3">
                 <span className="grid h-12 w-12 place-items-center rounded-inner bg-brand-soft text-secondary transition group-hover:bg-secondary group-hover:text-white">
                   <PhoneIcon className="h-5 w-5" />
                 </span>
                 <span className="leading-tight">
                   <span className="block text-xs font-medium uppercase tracking-wider text-muted">Talk to a counsellor</span>
                   <span className="block font-sans text-lg font-semibold text-ink group-hover:text-secondary">
-                    {site.phone.display}
+                    {contact.phone.display}
                   </span>
                 </span>
               </a>

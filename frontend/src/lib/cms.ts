@@ -17,10 +17,10 @@ import { cacheLife, cacheTag } from "next/cache";
 import { apiGet, type ApiImage } from "./api";
 import { heroResults, slot, strengths, type Photo, type Testimonial } from "./content";
 import { mediaPath } from "./media";
-import { site } from "./site";
+import { defaultContact, site, type Contact } from "./site";
 
 /** Cache tags the backend may revalidate. Keep in sync with `revalidate_tags` on the Django models. */
-export const CACHE_TAGS = ["hero", "brochure", "results", "seo", "courses", "gallery", "testimonials", "reels", "team", "placements", "faqs", "blog"] as const;
+export const CACHE_TAGS = ["settings", "hero", "brochure", "results", "seo", "courses", "gallery", "testimonials", "reels", "team", "placements", "faqs", "blog"] as const;
 export type CacheTag = (typeof CACHE_TAGS)[number];
 
 // ---------------------------------------------------------------- hero slides
@@ -79,6 +79,61 @@ export async function getBrochureUrl(): Promise<string> {
 
   const data = await apiGet<{ url?: string | null }>("brochure/");
   return typeof data?.url === "string" && data.url.trim() ? mediaPath(data.url.trim()) : site.brochureUrl;
+}
+
+// ---------------------------------------------------------------- site settings (contact details, social links)
+type SettingsResponse = {
+  phone: string;
+  whatsapp: string;
+  whatsapp_message: string;
+  email: string;
+  address: string;
+  city: string;
+  state: string;
+  postal_code: string;
+  short_address: string;
+  map_url: string;
+  opening_hours: string;
+  instagram: string;
+  facebook: string;
+  linkedin: string;
+  youtube: string;
+};
+
+/** Contact details from Django admin (Site settings); the built-in ones only if the backend has none or is unreachable. */
+export async function getContact(): Promise<Contact> {
+  "use cache";
+  cacheTag("settings");
+  cacheLife("content");
+
+  const data = await apiGet<SettingsResponse>("settings/", { mayBeMissing: true });
+  if (!data) {
+    cacheLife("minutes"); // check again soon
+    return defaultContact;
+  }
+  const digits = (v: string) => v.replace(/\D/g, "");
+  const link = (v: string) => (/^https?:\/\//.test(text(v)) ? text(v) : "");
+  return {
+    phone: { display: text(data.phone), tel: `+${digits(data.phone)}` },
+    whatsapp: { number: digits(data.whatsapp), message: text(data.whatsapp_message) },
+    email: text(data.email),
+    address: {
+      street: text(data.address),
+      locality: text(data.city),
+      region: text(data.state),
+      postalCode: text(data.postal_code),
+      country: "IN",
+      short: text(data.short_address),
+    },
+    mapUrl: link(data.map_url),
+    openingHours: text(data.opening_hours),
+    social: [
+      { name: "Instagram", url: link(data.instagram) },
+      { name: "Facebook", url: link(data.facebook) },
+      { name: "LinkedIn", url: link(data.linkedin) },
+      { name: "YouTube", url: link(data.youtube) },
+    ].filter((s) => s.url),
+  };
 }
 
 // ---------------------------------------------------------------- results (students, success rate)

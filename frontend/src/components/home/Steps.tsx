@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { steps } from "@/lib/content";
-import { site } from "@/lib/site";
+import { getContact } from "@/lib/cms";
 import { SectionHead } from "../SectionHead";
 import { ArrowRightIcon, AwardIcon, BookIcon, PhoneIcon, UsersIcon } from "../icons";
 
@@ -13,7 +13,8 @@ const rise = ["lg:mt-36", "lg:mt-24", "lg:mt-12", "lg:mt-0"];
  * "How it works" — four steps laid out as a rising staircase (desktop), climbing towards the goal card.
  * Each card shows a watermark number, icon, text and a 4-segment progress bar. Phone / tablet: stacked grid.
  */
-export function Steps() {
+export async function Steps() {
+  const contact = await getContact();
   return (
     <section aria-labelledby="steps-title" className="glass-stage pb-12 sm:pb-16 lg:pb-20">
       <div className="mx-auto w-full px-4 sm:px-14 lg:px-16">
@@ -99,11 +100,11 @@ export function Steps() {
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href={`tel:${site.phone.tel}`}
+              href={`tel:${contact.phone.tel}`}
               className="inline-flex items-center gap-2 rounded-inner bg-white px-4 py-2.5 text-sm font-semibold text-ink ring-1 ring-line transition hover:text-secondary hover:ring-secondary"
             >
               <PhoneIcon className="h-4 w-4" />
-              {site.phone.display}
+              {contact.phone.display}
             </a>
             <Link
               href="/contact"

@@ -1,4 +1,5 @@
 import { site, whatsappHref } from "@/lib/site";
+import { getContact } from "@/lib/cms";
 import { PhoneIcon, WhatsAppIcon } from "./icons";
 
 /**
@@ -10,12 +11,13 @@ import { PhoneIcon, WhatsAppIcon } from "./icons";
  *   number in the header). Delete that <a> if you don't want it.
  * Both pop in once the page loader has gone (.anim-gate).
  */
-export function StickyContact() {
+export async function StickyContact() {
+  const contact = await getContact();
   return (
     <div className="anim-gate fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] z-50 flex flex-col items-end gap-3 print:hidden sm:bottom-6 sm:right-6">
       {/* Call: phones only */}
       <a
-        href={`tel:${site.phone.tel}`}
+        href={`tel:${contact.phone.tel}`}
         aria-label={`Call ${site.name}`}
         className="grid h-12 w-12 animate-pop place-items-center rounded-card bg-brand text-white shadow-[0_10px_24px_-8px_rgba(4,0,76,0.6)] transition duration-200 hover:scale-105 hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand motion-reduce:transition-none sm:hidden"
       >
@@ -25,7 +27,7 @@ export function StickyContact() {
       {/* WhatsApp */}
       <div className="relative h-12 w-12 animate-pop sm:h-16 sm:w-16 [animation-delay:150ms]">
         <a
-          href={whatsappHref()}
+          href={whatsappHref(contact)}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat with us on WhatsApp (opens in a new tab)"

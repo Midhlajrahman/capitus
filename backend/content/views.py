@@ -7,7 +7,7 @@ from rest_framework.generics import CreateAPIView, ListAPIView, RetrieveAPIView
 from rest_framework.response import Response
 from rest_framework.throttling import SimpleRateThrottle
 
-from .models import BlogPost, Brochure, Course, Faq, Gallery, HeroBanner, InstagramReel, PageSeo, Placement, Results, TeamMember, Testimonial
+from .models import BlogPost, Brochure, Course, Faq, Gallery, HeroBanner, InstagramReel, PageSeo, Placement, Results, SiteSettings, TeamMember, Testimonial
 from .serializers import (
     BlogPostDetailSerializer,
     BlogPostSerializer,
@@ -24,6 +24,7 @@ from .serializers import (
     InstagramReelSerializer,
     TeamMemberSerializer,
     PlacementSerializer,
+    SiteSettingsSerializer,
 )
 
 
@@ -44,6 +45,15 @@ class BrochureDetail(RetrieveAPIView):
 
     def get_object(self):
         return get_object_or_404(Brochure, pk=1, is_active=True)
+
+
+class SiteSettingsDetail(RetrieveAPIView):
+    """The site-wide contact details and social links."""
+
+    serializer_class = SiteSettingsSerializer
+
+    def get_object(self):
+        return get_object_or_404(SiteSettings, pk=1)
 
 
 class ResultsDetail(RetrieveAPIView):

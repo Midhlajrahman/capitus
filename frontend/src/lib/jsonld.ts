@@ -1,13 +1,13 @@
 import type { BlogPostDetail, CourseDetail } from "./cms";
 import { publicMediaUrl } from "./media";
-import { site } from "./site";
+import { site, type Contact } from "./site";
 
 /** Serialise JSON-LD safely: escape `<` so content can never close the script tag. */
 export function serializeJsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
-export function organizationJsonLd() {
+export function organizationJsonLd(contact: Contact) {
   return {
     "@context": "https://schema.org",
     "@type": ["EducationalOrganization", "LocalBusiness"],
@@ -15,24 +15,24 @@ export function organizationJsonLd() {
     name: site.name,
     url: site.url,
     description: site.description,
-    telephone: site.phone.tel,
-    email: site.email,
+    telephone: contact.phone.tel,
+    email: contact.email,
     logo: `${site.url}/brand/capitus-logo.png`,
     image: `${site.url}${site.shareImage}`,
     address: {
       "@type": "PostalAddress",
-      streetAddress: site.address.street,
-      addressLocality: site.address.locality,
-      addressRegion: site.address.region,
-      postalCode: site.address.postalCode,
-      addressCountry: site.address.country,
+      streetAddress: contact.address.street,
+      addressLocality: contact.address.locality,
+      addressRegion: contact.address.region,
+      postalCode: contact.address.postalCode,
+      addressCountry: contact.address.country,
     },
     ...(site.geo.latitude !== null && site.geo.longitude !== null
       ? { geo: { "@type": "GeoCoordinates", latitude: site.geo.latitude, longitude: site.geo.longitude } }
       : {}),
     areaServed: ["Kozhikode", "Kerala"],
-    ...(site.social.length ? { sameAs: site.social.map((s) => s.url) } : {}),
-    // openingHoursSpecification: added once [WORKING_HOURS] is confirmed.
+    ...(contact.social.length ? { sameAs: contact.social.map((s) => s.url) } : {}),
+    // openingHoursSpecification: not sent; the opening hours in Site settings are free text.
     // No aggregateRating/review: never add unverified ratings.
   };
 }
